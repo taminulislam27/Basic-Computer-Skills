@@ -1,0 +1,1751 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Basic Computer Skills Week 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Concept: a computer-lab bench. Cool blue-grey paper, ink text, one teal signal colour, amber for "try this". Slides snap sideways like a lab handout deck; every slide has something to touch. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --surface2:#F4F7F8; --ink:#0D1A24; --muted:#546772; --line:#D2DBE0;
+  --accent:#0A7A74; --accent-ink:#FFFFFF; --accent-soft:#D6EEEC; --warm:#B85C0C; --warm-soft:#FBE6D2;
+  --good:#1B8A4B; --good-soft:#D9F0E2; --bad:#C0392B; --bad-soft:#F8DAD6;
+  --c-p:#F4C7BE; --c-r:#F6DCA2; --c-m:#CBE5B5; --c-i:#B4DAF0; --c-t:#D8CBF0;
+  --task:#16242D; --task-ink:#E9F1F4; --wall1:#0E8A83; --wall2:#1C3F63;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1319; --surface:#121E27; --surface2:#182732; --ink:#E7EFF3; --muted:#93A6B1;
+    --line:#273842; --accent:#3FCFC3; --accent-ink:#052725; --accent-soft:#12403F; --warm:#F0A24E; --warm-soft:#42301A;
+    --good:#4CC58A; --good-soft:#143A28; --bad:#FF7A66; --bad-soft:#44201C;
+    --c-p:#6B3A33; --c-r:#6B5530; --c-m:#3F5E35; --c-i:#2F5A70; --c-t:#52427A;
+    --task:#0A1015; --task-ink:#E9F1F4; --wall1:#0B6B66; --wall2:#14304D; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1319; --surface:#121E27; --surface2:#182732; --ink:#E7EFF3; --muted:#93A6B1; --line:#273842;
+  --accent:#3FCFC3; --accent-ink:#052725; --accent-soft:#12403F; --warm:#F0A24E; --warm-soft:#42301A;
+  --good:#4CC58A; --good-soft:#143A28; --bad:#FF7A66; --bad-soft:#44201C;
+  --c-p:#6B3A33; --c-r:#6B5530; --c-m:#3F5E35; --c-i:#2F5A70; --c-t:#52427A;
+  --task:#0A1015; --task-ink:#E9F1F4; --wall1:#0B6B66; --wall2:#14304D; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+
+/* top bar + progress */
+.bar{display:flex;align-items:center;gap:.9rem;padding-block:.55rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--surface);position:relative}
+.brand{font:700 1rem var(--display);letter-spacing:.01em;white-space:nowrap}
+.brand small{font:500 .75rem var(--body);color:var(--muted);margin-left:.5rem}
+.xpchip{margin-left:auto;font:700 .78rem var(--mono);padding:.25rem .65rem;border-radius:99px;background:var(--warm-soft);color:var(--warm);white-space:nowrap}
+.who{font-size:.78rem;color:var(--muted);text-align:right;line-height:1.25}
+.who b{color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:99px;font-weight:600;font-size:.88rem;z-index:50;animation:pop .3s both;pointer-events:none}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+
+/* deck */
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;padding-block:1.3rem 2rem}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:1.1rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap>*{min-width:0}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.slide.active .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+
+/* type */
+.kicker{margin:0;font:600 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.lead{font-size:1.06rem;color:var(--muted);max-width:62ch}
+.sh{display:flex;flex-direction:column;gap:.45rem}
+.hint{font-size:.82rem;color:var(--muted)}
+code,.mono{font-family:var(--mono)}
+
+/* components */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.5rem .9rem;font-weight:600;font-size:.9rem;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.on{background:var(--accent-soft);border-color:var(--accent)}
+.tag{display:inline-block;font:600 .7rem var(--body);letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:99px;background:var(--accent-soft);color:var(--accent);width:max-content}
+.tag.warm{background:var(--warm-soft);color:var(--warm)}
+.try{display:flex;gap:.6rem;align-items:flex-start;background:var(--warm-soft);border-radius:12px;padding:.7rem .9rem;font-size:.92rem}
+.try b{color:var(--warm);font:700 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;padding-top:.2rem;white-space:nowrap}
+.keycap{display:inline-flex;align-items:center;justify-content:center;min-width:2.3em;padding:.3em .6em;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--surface);font:700 .82rem var(--mono);color:var(--ink);line-height:1.2}
+.keycap.go{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.plus{color:var(--muted);font-weight:600;padding:0 .2rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:99px;padding:.25rem .7rem;font-size:.82rem;background:var(--surface)}
+.chip.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.chip.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.msg{min-height:1.6em;font-weight:500}
+.msg.good{color:var(--good)} .msg.bad{color:var(--bad)}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+.ic.fill{fill:currentColor;stroke:none}
+.meter{height:12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.meter i.hot{background:var(--bad)}
+
+/* title slide */
+.hero{padding-top:min(6vh,3rem);gap:1.3rem}
+.keys-demo{display:flex;gap:.5rem;flex-wrap:wrap}
+.keys-demo .keycap{font-size:1.5rem;min-width:2.1em;padding:.45em .6em}
+@keyframes press{0%,60%,100%{transform:none;border-bottom-width:3px}25%{transform:translateY(3px);border-bottom-width:0}}
+.keys-demo .keycap{animation:press 2.6s infinite;animation-delay:calc(var(--k)*.18s)}
+.presenter{display:flex;flex-direction:column;gap:.1rem;border-left:4px solid var(--accent);padding-left:.9rem}
+.presenter strong{font:700 1.3rem var(--display)}
+.presenter span{color:var(--muted)}
+
+/* roadmap */
+.rm{display:flex;flex-direction:column;gap:.5rem;text-align:left;height:100%}
+.rm .n{font:700 2rem var(--display);color:var(--accent);line-height:1}
+.rm p{font-size:.9rem;color:var(--muted)}
+.rm:hover{border-color:var(--accent)}
+
+/* hardware svg */
+.scene svg{width:100%;height:auto;display:block}
+.scene .o{fill:var(--surface2);stroke:var(--ink);stroke-width:2}
+.scene .scr{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.scene text{fill:var(--ink);font:600 11px var(--body);pointer-events:none}
+.hs{cursor:pointer;outline:none}
+.hs .o{transition:fill .2s,stroke .2s}
+.hs:hover .o,.hs:focus-visible .o{stroke:var(--accent);stroke-width:3}
+.hs.on .o{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+.info h3{margin:.4rem 0 .3rem}
+.info{min-height:11rem}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.pop{animation:pop .3s ease both}
+
+/* sort game */
+.sortcard{font:700 1.5rem var(--display);padding:1.2rem 1rem;text-align:center;border:2px dashed var(--line);border-radius:14px;background:var(--surface2)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fly{to{transform:translateY(-30px) scale(.9);opacity:0}}
+.shake{animation:shake .35s}.fly{animation:fly .3s forwards}
+
+/* ram sim */
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.slot{min-height:3rem;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;text-align:center;padding:.2rem;transition:background .3s,opacity .4s}
+.slot.full{background:var(--accent-soft);border:1px solid var(--accent);border-style:solid}
+.slot.unsaved{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+.slot.gone{opacity:0}
+.files{display:flex;flex-direction:column;gap:.35rem;min-height:3rem}
+.file{display:flex;gap:.5rem;align-items:center;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:.88rem}
+
+/* power */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.6rem;counter-reset:st}
+.step{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;background:var(--surface);font-size:.9rem;transition:all .3s;counter-increment:st}
+.step::before{content:counter(st);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--surface2);font:700 .8rem var(--mono);margin-right:.5rem}
+.step.lit{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-3px)}
+.step.lit::before{background:var(--accent);color:var(--accent-ink)}
+
+/* mouse stage */
+.stage{position:relative;height:250px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);overflow:hidden}
+.target{position:absolute;display:grid;place-items:center;gap:.2rem;border:0;border-radius:50%;width:92px;height:92px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.8rem;transition:left .35s cubic-bezier(.3,1.4,.5,1),top .35s cubic-bezier(.3,1.4,.5,1);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.target.folder{border-radius:14px;background:var(--warm);color:#fff}
+.target.card2{border-radius:12px;width:140px;height:80px;background:var(--surface);border:2px solid var(--ink);color:var(--ink)}
+.ctx{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--ink);border-radius:8px;padding:.3rem;display:flex;flex-direction:column;min-width:130px;box-shadow:0 8px 20px #0003}
+.ctx button{border:0;background:none;text-align:left;padding:.35rem .6rem;border-radius:5px;font-size:.88rem}
+.ctx button:hover{background:var(--accent-soft)}
+
+/* keyboard */
+.kb{--ks:clamp(25px,6vw,50px);display:flex;flex-direction:column;gap:6px;align-items:center;font-family:var(--mono)}
+.kr{display:flex;gap:6px}
+.k{width:var(--ks);height:var(--ks);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;display:grid;place-items:center;background:var(--surface);font:700 calc(var(--ks)*.34) var(--mono);text-transform:uppercase;transition:transform .08s,box-shadow .2s;cursor:default}
+.kb.col .f-p{background:var(--c-p)} .kb.col .f-r{background:var(--c-r)} .kb.col .f-m{background:var(--c-m)} .kb.col .f-i{background:var(--c-i)} .kb.col .f-t{background:var(--c-t)}
+.k.space{width:calc(var(--ks)*5.4)}
+.k.press{transform:translateY(2px);border-bottom-width:1px}
+.k.home::after{content:"";position:absolute}
+.k.hl{box-shadow:0 0 0 3px var(--accent)}
+.k.next{box-shadow:0 0 0 3px var(--warm);animation:nextpulse 1s infinite}
+@keyframes nextpulse{50%{box-shadow:0 0 0 6px transparent}}
+.kb.hm .k.hm{animation:homepulse 1.4s infinite}
+@keyframes homepulse{50%{transform:translateY(-4px)}}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.8rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{width:.9rem;height:.9rem;border-radius:4px;border:1px solid var(--line)}
+
+/* typing test */
+.ttext{font:500 1.25rem/1.9 var(--mono);padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;word-break:break-word}
+.ttext span{border-radius:3px;padding:1px 0}
+.ttext .ok{color:var(--good)} .ttext .bad{background:var(--bad-soft);color:var(--bad)} .ttext .cur{background:var(--warm-soft);box-shadow:inset 0 -3px var(--warm)}
+.blind #kb2{display:none}.blind .ttext:not(.fin) .ok,.blind .ttext:not(.fin) .bad{color:inherit;background:none}.blind #tp-in{color:transparent;caret-color:transparent}
+.stat{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;background:var(--surface);min-width:6.5rem}
+.stat b{font:700 1.6rem var(--display);line-height:1.1}.stat small{color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;background:var(--surface);}
+textarea{resize:vertical;min-height:7rem}
+
+/* desktop sim */
+.desk{position:relative;height:310px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--wall1),var(--wall2));color:#fff;border:1px solid var(--line)}
+.dicons{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:12px;padding:6px;border-radius:10px;border:2px solid transparent}
+.dicon{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;width:64px;background:none;border:0;color:#fff;pointer-events:none}
+.dicon .ic{width:30px;height:30px}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:42px;background:var(--task);color:var(--task-ink);display:flex;align-items:center;gap:.4rem;padding:0 .5rem}
+.taskbar>*{border:2px solid transparent;border-radius:8px}
+.tb-start{background:none;border:2px solid transparent;color:var(--task-ink);padding:.3rem .45rem;display:grid;place-items:center}
+.tb-search{flex:1;max-width:200px;background:#ffffff1c;padding:.28rem .6rem;font-size:.78rem;display:flex;gap:.4rem;align-items:center}
+.tb-apps{display:flex;gap:.3rem;padding:.2rem .35rem}
+.tb-app{width:30px;height:30px;display:grid;place-items:center;border-radius:6px;background:#ffffff18;border-bottom:3px solid #ffffff90}
+.tb-tray{margin-left:auto;display:flex;gap:.55rem;align-items:center;font-size:.76rem;padding:.2rem .4rem}
+.hl{border-color:var(--warm)!important;animation:ring 1.2s infinite}
+@keyframes ring{50%{box-shadow:0 0 0 6px #F0A24E55}}
+.smenu{position:absolute;left:8px;bottom:50px;width:230px;background:var(--task);color:var(--task-ink);border-radius:12px;padding:.7rem;display:flex;flex-direction:column;gap:.35rem;box-shadow:0 12px 30px #0006;transform-origin:bottom left;animation:pop .22s both}
+.smenu button{display:flex;gap:.6rem;align-items:center;background:none;border:0;color:inherit;padding:.4rem .5rem;border-radius:6px;text-align:left;font-size:.86rem}
+.smenu button:hover{background:#ffffff1c}
+.smenu .pw{display:flex;flex-direction:column;gap:.1rem;border-top:1px solid #ffffff30;padding-top:.35rem}
+
+/* explorer */
+.xp{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.xp-bar{display:flex;gap:.4rem;flex-wrap:wrap;padding:.5rem;border-bottom:1px solid var(--line);background:var(--surface2)}
+.xp-bar .btn{padding:.3rem .6rem;font-size:.82rem}
+.crumbs{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center;padding:.4rem .7rem;font-size:.84rem;border-bottom:1px solid var(--line)}
+.crumbs button{background:none;border:0;padding:.1rem .3rem;border-radius:5px;color:var(--accent);font-weight:600}
+.xp-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:.4rem;padding:.7rem;min-height:170px;align-content:start}
+.it{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.55rem .3rem;border:1px solid transparent;border-radius:9px;background:none;font-size:.8rem;text-align:center;word-break:break-word}
+.it .ic{width:34px;height:34px}
+.it.folder .ic{color:var(--warm)} .it.file .ic{color:var(--accent)}
+.it.sel{background:var(--accent-soft);border-color:var(--accent)}
+.it input{padding:.15rem .3rem;font-size:.78rem;text-align:center;border-radius:5px}
+.todo{display:flex;flex-direction:column;gap:.4rem;margin:0;padding:0;list-style:none}
+.todo li{display:flex;gap:.6rem;align-items:center;font-size:.92rem}
+.todo li::before{content:"";width:1.15rem;height:1.15rem;border:2px solid var(--line);border-radius:50%;flex:none;transition:all .3s}
+.todo li.done{color:var(--muted);text-decoration:line-through}
+.todo li.done::before{background:var(--good);border-color:var(--good);box-shadow:inset 0 0 0 3px var(--surface)}
+.binrow{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;font-size:.86rem}
+
+/* file types + zip */
+.ft{display:flex;flex-direction:column;gap:.25rem;text-align:left;min-height:6.2rem}
+.ft b{font:700 1.2rem var(--mono);color:var(--accent)}
+.ft span{font-size:.84rem;color:var(--muted)}
+.ft.flip{background:var(--accent-soft);border-color:var(--accent)}
+.zipstage{position:relative;display:flex;gap:.5rem;flex-wrap:wrap;min-height:5rem;align-items:center}
+.zf{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;background:var(--surface);font-size:.82rem;transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .5s}
+.zf small{color:var(--muted)}
+.zipstage.zipped .zf{transform:scale(.3) translateY(-10px);opacity:0;position:absolute}
+.zipbox{display:none;align-items:center;gap:.6rem;border:2px solid var(--warm);background:var(--warm-soft);border-radius:12px;padding:.6rem .9rem;font-weight:600}
+.zipstage.zipped .zipbox{display:flex;animation:pop .4s both}
+
+/* shortcuts / productivity */
+.sc-prompt{font:700 1.4rem var(--display)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.7rem}
+.pcard{display:flex;flex-direction:column;gap:.45rem}
+.pcard p{font-size:.88rem;color:var(--muted)}
+.snap{position:relative;height:150px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,var(--wall1),var(--wall2));overflow:hidden}
+.win{position:absolute;border-radius:8px;background:var(--surface);color:var(--ink);font-size:.74rem;font-weight:700;padding:.3rem .5rem;border:2px solid var(--ink);transition:all .45s cubic-bezier(.3,1,.4,1)}
+.win.a{left:6%;top:12%;width:46%;height:70%}
+.win.b{left:46%;top:24%;width:48%;height:66%;background:var(--warm-soft)}
+.win.a.L{left:0;top:0;width:50%;height:100%;border-radius:0}
+.win.a.R{left:50%;top:0;width:50%;height:100%;border-radius:0}
+
+/* browser mock */
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.b-tabs{display:flex;gap:.3rem;padding:.4rem .5rem 0;background:var(--surface2)}
+.b-nav{display:flex;gap:.3rem;padding:.4rem;align-items:center;border-bottom:1px solid var(--line)}
+.bx{border:2px solid transparent;background:none;border-radius:8px;padding:.25rem .5rem;display:inline-flex;gap:.3rem;align-items:center;font-size:.8rem}
+.bx.tab{background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-weight:600}
+.bx.addr{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:99px;font-family:var(--mono);font-size:.76rem;overflow:hidden;white-space:nowrap}
+.bx.on{border-color:var(--warm);background:var(--warm-soft)}
+.b-page{padding:1rem;min-height:110px;display:flex;flex-direction:column;gap:.4rem;font-size:.85rem;color:var(--muted)}
+.b-page b{color:var(--ink);font:700 1rem var(--display)}
+.opline{display:flex;gap:.5rem;align-items:baseline;font-size:.9rem}
+.opline code{color:var(--accent);font-weight:700;white-space:nowrap}
+.qout{font:600 1rem var(--mono);padding:.8rem 1rem;border-radius:12px;background:var(--task);color:var(--task-ink);word-break:break-all}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.8rem 1rem;font-size:.92rem;transition:border-color .2s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good)} .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+
+/* email */
+.mailbox{display:flex;flex-direction:column;gap:.55rem}
+.mailbox label{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.who-card{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:var(--surface);font-size:.86rem;display:flex;flex-direction:column;gap:.15rem}
+.who-card b{font-size:.92rem}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center;flex:none;transition:--p .4s}
+.ring span{width:72px;height:72px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 1.3rem var(--display)}
+.checks{display:flex;flex-direction:column;gap:.35rem}
+.checks div{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted)}
+.checks div.pass{color:var(--ink)} .checks div .ic{color:var(--line)} .checks div.pass .ic{color:var(--good)}
+
+/* quiz + wrap */
+.qprog{display:flex;gap:.3rem}
+.qprog i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.qprog i.d{background:var(--accent)}
+.tick{display:flex;gap:.7rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;width:100%}
+.tick .box{width:1.35rem;height:1.35rem;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;flex:none;color:transparent}
+.tick.on{background:var(--good-soft);border-color:var(--good)}
+.tick.on .box{background:var(--good);border-color:var(--good);color:#fff}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:.5rem;padding-block:.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--surface);border-top:1px solid var(--line)}
+.nav .arrow{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.nav .arrow:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.nav .arrow:disabled{opacity:.35;cursor:not-allowed}
+.chips{display:flex;gap:.3rem;flex:1;min-width:0;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:.25rem .7rem;font:600 .78rem var(--body);white-space:nowrap}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.count{font:600 .78rem var(--mono);color:var(--muted);min-width:3.8rem;text-align:right}
+@media (max-width:560px){.notesbtn{padding:.3rem .55rem}.bar{gap:.5rem}.brand{font-size:.9rem}.count{display:none}.who span{display:none}.brand small{display:none}}
+
+
+.mon{background:#0A1015;color:#7CF5D8;font:500 .82rem/1.7 var(--mono);border-radius:12px;padding:1rem;min-height:230px;border:6px solid var(--ink);overflow:hidden}
+.mon .ln{animation:pop .3s both}
+.lgn{margin:.6rem auto 0;width:min(100%,230px);background:#ffffff14;border-radius:12px;padding:.8rem;text-align:center;color:#fff;font-family:var(--body)}
+.lgn .av{width:46px;height:46px;border-radius:50%;background:#ffffff40;margin:0 auto .4rem}
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.7rem}
+.big{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:var(--surface)}
+.big b{font:700 1.7rem var(--display);line-height:1.1;color:var(--accent)}.big small{color:var(--muted);font-size:.78rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.bits{display:flex;gap:.35rem;flex-wrap:wrap}
+.bit{display:flex;flex-direction:column;align-items:center;gap:.15rem;font:700 .7rem var(--mono);color:var(--muted)}
+.bit button{width:2.6rem;height:2.9rem;border-radius:9px;border:1px solid var(--line);border-bottom-width:3px;background:var(--surface);font:700 1.2rem var(--mono)}
+.bit button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chr{font:700 3rem var(--display);line-height:1;min-width:3rem;text-align:center}
+.bn-row{display:flex;gap:.6rem;align-items:center;font:600 .86rem var(--mono);padding:.3rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.bn-row b{font:700 1.1rem var(--display);min-width:1.4rem}
+.tm{width:100%;border-collapse:collapse;font-size:.86rem}
+.tm th,.tm td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+.tm th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm .num{font-family:var(--mono);text-align:right}
+.tm .hot{color:var(--bad);font-weight:700}
+.tmwrap{overflow-x:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lag{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin var(--sp,1s) linear infinite}
+
+
+.fw-stage{position:relative;height:300px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);overflow:hidden}
+.fw-w{position:absolute;font:700 1rem var(--mono);padding:.2rem .6rem;border-radius:99px;background:var(--surface);border:1px solid var(--ink);white-space:nowrap}
+.fw-w.m{background:var(--warm-soft);border-color:var(--warm)}
+.fw-w b{color:var(--warm)}
+.fw-floor{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--bad)}
+.fw-over{position:absolute;inset:0;display:none;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 88%,transparent);text-align:center;padding:1rem}
+.fw-over.on{display:flex}
+.chart{width:100%;height:auto;display:block}
+.chart .ax{stroke:var(--line);stroke-width:1}.chart .lb{fill:var(--muted);font:600 11px var(--body)}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.chart .dt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.chart .band{fill:var(--good-soft)}.chart .tg{stroke:var(--good);stroke-dasharray:5 4;stroke-width:1.5}
+.chart.ex .ln{stroke:var(--muted);stroke-dasharray:2 6}.chart.ex .dt{fill:var(--muted)}
+.pv{position:relative;height:210px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#0E8A83,#1C3F63);transition:background .4s}
+.pv .wnd{position:absolute;left:12%;top:14%;width:60%;height:50%;border-radius:8px;background:#fff;color:#111;padding:.4rem .6rem;font-size:.78rem;font-weight:700;transition:background .3s,color .3s;box-shadow:0 8px 20px #0004}
+.pv.dark .wnd{background:#1c2630;color:#eee}
+.pv .ov{position:absolute;inset:0;background:#FF9A2E;mix-blend-mode:multiply;opacity:0;transition:opacity .4s;pointer-events:none}
+.pv .dim{position:absolute;inset:0;background:#000;pointer-events:none;transition:opacity .2s}
+.pv .tb2{position:absolute;left:0;right:0;bottom:0;height:30px;background:#16242D;color:#E9F1F4;display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:0 .7rem;font:600 .72rem var(--mono)}
+.swatch{width:3rem;height:2.2rem;border-radius:8px;border:2px solid var(--line);padding:0}
+.swatch.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.sw-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.tg-btn{width:3rem;height:1.7rem;border-radius:99px;border:1px solid var(--line);background:var(--surface2);position:relative;transition:background .2s}
+.tg-btn::after{content:"";position:absolute;top:2px;left:2px;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.tg-btn.on{background:var(--accent-soft);border-color:var(--accent)}.tg-btn.on::after{transform:translateX(1.3rem);background:var(--accent)}
+
+
+.seg{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center;font:600 .92rem var(--mono)}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.35rem .6rem;font:inherit}
+.seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg span{color:var(--muted)}
+.tree{display:flex;flex-direction:column;gap:.15rem;font:500 .86rem var(--mono)}
+.tree div{padding:.2rem .5rem;border-radius:6px;display:flex;gap:.4rem;align-items:center}
+.tree div.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.fl{width:100%;border-collapse:collapse;font-size:.86rem}
+.fl th,.fl td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+.fl th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fl tbody tr{cursor:pointer}.fl tbody tr:hover{background:var(--surface2)}
+.fl tr.right{background:var(--good-soft)}.fl tr.wrong{background:var(--bad-soft)}
+.md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.4rem;min-height:140px;padding:.7rem;border:1px dashed var(--line);border-radius:12px;background:var(--surface2);align-content:start}
+.md-fold{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:.5rem}
+.md-fold button{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.7rem .4rem;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;font-size:.85rem}
+.md-fold button .ic{width:32px;height:32px;color:var(--warm)}
+.md-fold button:hover{border-color:var(--accent)}
+
+
+.usbf{display:flex;gap:.5rem;flex-wrap:wrap}
+.usbf .file.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.rule{display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .3s}
+.rule b{font:700 1.6rem var(--display);min-width:2rem;color:var(--muted)}
+.rule.pass{background:var(--good-soft);border-color:var(--good)}.rule.pass b{color:var(--good)}
+.pick{display:flex;gap:.6rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.92rem;text-align:left;width:100%}
+.pick.on{background:var(--accent-soft);border-color:var(--accent)}
+.pick:disabled{opacity:.7;cursor:default}
+.doc{min-height:150px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.8rem 1rem;font-size:.95rem;white-space:pre-wrap}
+.clip{display:flex;flex-direction:column;gap:.35rem}
+.clip button{text-align:left;padding:.5rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:.86rem}
+.clip button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.race-n{font:700 clamp(2.4rem,9vw,4rem) var(--display);line-height:1}
+
+
+.net{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;padding-top:1.4rem}
+.node{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;font:600 .7rem/1.25 var(--body);padding:.6rem .2rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .3s}
+.node .ic{width:26px;height:26px}
+.node.lit{border-color:var(--warm);background:var(--warm-soft);transform:translateY(-3px)}
+.node.err{border-color:var(--bad);background:var(--bad-soft)}
+.pkt{position:absolute;top:.15rem;width:16px;height:16px;border-radius:50%;background:var(--warm);transform:translateX(-50%);transition:left .8s ease-in-out;left:10%}
+.wf{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);width:100%;text-align:left}
+.wf:hover{border-color:var(--accent)}
+.wf.conn{background:var(--good-soft);border-color:var(--good)}
+.sig{font:700 .9rem var(--mono);color:var(--accent);letter-spacing:-.1em}
+.sticker{border:2px dashed var(--warm);background:var(--warm-soft);border-radius:10px;padding:.5rem .8rem;font-size:.84rem}
+.adpage{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.adbar{padding:.4rem .8rem;background:var(--surface2);border-bottom:1px solid var(--line);font:600 .76rem var(--mono);display:flex;gap:.4rem;align-items:center}
+.adbody{padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.7rem}
+.adb{border:0;border-radius:8px;padding:.9rem .7rem;font-weight:800;font-size:.95rem;color:#fff;position:relative}
+.adb .ad{position:absolute;top:2px;right:4px;font:600 .55rem var(--body);opacity:.7}
+.adb.a1{background:#16A34A}.adb.a2{background:#DC2626;animation:ring 1.2s infinite}.adb.a3{background:#7C3AED}
+.adb.real{background:var(--surface2);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.res{padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.85rem}
+.res b{color:var(--accent);display:block}.res small{color:var(--muted)}
+
+
+.mailh{display:flex;flex-direction:column;gap:.15rem;font-size:.86rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.mailh b{font-size:.95rem}
+.blast{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
+.blast i{height:20px;border-radius:5px;background:var(--bad-soft);border:1px solid var(--bad);animation:pop .3s both}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.5rem}
+.bk button{padding:.7rem;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;display:flex;flex-direction:column;gap:.1rem;align-items:center}
+.bk button small{font-weight:500;color:var(--muted)}
+.bk button:hover{border-color:var(--accent)}
+.mi{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.86rem}
+.mi b{font-size:.88rem}.mi span{color:var(--muted)}
+.mi.sel{background:var(--accent-soft);border-color:var(--accent)}
+
+
+.myth{font:700 clamp(1.3rem,3.6vw,1.8rem)/1.25 var(--display);text-wrap:balance}
+.stars{font-size:2rem;color:var(--warm);letter-spacing:.2rem}
+.bdg{display:flex;flex-direction:column;gap:.15rem;align-items:flex-start;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);opacity:.55;transition:all .3s}
+.bdg b{font-size:.88rem}.bdg small{color:var(--muted);font-size:.74rem}
+.bdg.on{opacity:1;background:var(--good-soft);border-color:var(--good)}
+.bdg .ic{width:20px;height:20px;color:var(--muted)}.bdg.on .ic{color:var(--good)}
+.lvl{font:700 clamp(1.6rem,5vw,2.4rem) var(--display)}
+
+
+.notesbtn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:.3rem .75rem;font:600 .76rem var(--body);white-space:nowrap}
+.notesbtn[aria-expanded="true"]{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+.notes{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;max-height:42vh;overflow:auto;background:var(--surface);border:1px solid var(--warm);border-radius:14px;padding:.9rem 1rem;box-shadow:0 14px 36px #0003;z-index:40;font-size:.92rem;animation:pop .25s both}
+
+
+.pwin{font:700 1.4rem var(--mono);letter-spacing:.04em}
+.timebig{font:700 clamp(1.5rem,4.5vw,2.4rem) var(--display);line-height:1.1}
+.phone{width:168px;border:6px solid var(--ink);border-radius:24px;padding:.9rem .6rem;text-align:center;background:var(--surface);flex:none}
+.phone .cd{font:700 2rem var(--mono);letter-spacing:.12em;color:var(--accent)}
+.phone small{color:var(--muted);font-size:.7rem;display:block}
+.login{border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface);display:flex;flex-direction:column;gap:.5rem}
+.wchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.wchip{font:700 .95rem var(--mono);padding:.35rem .7rem;border:1px solid var(--ink);border-radius:99px;background:var(--surface);animation:pop .3s both}
+.audit{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .3s}
+.audit.ok{background:var(--good-soft);border-color:var(--good)}
+.audit.bad{background:var(--bad-soft);border-color:var(--bad)}
+.audit b{display:block;font-size:.92rem}.audit small{color:var(--muted)}
+
+
+.email{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:1rem;display:flex;flex-direction:column;gap:.7rem;font-size:.92rem}
+.email .eh{border-bottom:1px solid var(--line);padding-bottom:.6rem;display:flex;flex-direction:column;gap:.2rem}
+.email p{margin:0}
+.hot{cursor:pointer;border-radius:4px;padding:0 3px;border-bottom:2px dotted var(--muted);transition:background .2s}
+.hot:hover{background:var(--warm-soft)}
+.hot.found{background:var(--bad-soft);border-bottom:2px solid var(--bad)}
+.hot.okp{background:var(--good-soft);border-bottom:2px solid var(--good)}
+.btnlike{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.4rem .9rem;border-radius:8px;font-weight:700;border:0}
+.flagrow{display:flex;gap:.5rem;align-items:flex-start;font-size:.88rem;padding:.4rem .6rem;border-radius:9px;background:var(--bad-soft);animation:pop .3s both}
+.flagrow b{white-space:nowrap}
+.urlbox{font:600 .88rem var(--mono);padding:.7rem .9rem;border-radius:10px;background:var(--task);color:var(--task-ink);word-break:break-all}
+.urlbox b{color:#FFD27A;text-decoration:underline}
+.bubble{max-width:34rem;padding:.8rem 1rem;border-radius:16px 16px 16px 4px;background:var(--surface2);border:1px solid var(--line);font-size:.98rem}
+.bubble small{display:block;color:var(--muted);margin-bottom:.2rem;font-weight:600}
+
+
+.updrow{display:flex;flex-direction:column;gap:.25rem;font-size:.86rem}
+.updrow .meter{height:8px}
+.reboot{position:absolute;inset:0;background:#05080B;color:#fff;display:none;flex-direction:column;gap:.8rem;align-items:center;justify-content:center;border-radius:14px;z-index:5;text-align:center;padding:1rem}
+.reboot.on{display:flex}
+.reboot .lag{border-color:#ffffff40;border-top-color:#fff}
+.scanfile{font:500 .78rem var(--mono);color:var(--muted);min-height:1.2rem;word-break:break-all}
+.threat{border:2px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:.7rem .9rem;display:flex;flex-direction:column;gap:.5rem}
+.drow{display:flex;gap:.7rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.9rem;flex-wrap:wrap}
+.drow.safe{background:var(--good-soft);border-color:var(--good)}.drow.lost{background:var(--bad-soft);border-color:var(--bad)}
+.drow .why{flex-basis:100%;font-size:.82rem;color:var(--muted)}
+.prof{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:1rem;display:flex;flex-direction:column;gap:.5rem;font-size:.9rem}
+.prof .av{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font:700 1.1rem var(--display);color:var(--accent)}
+.prof .line{display:flex;gap:.5rem;align-items:center;padding:.35rem .6rem;border-radius:8px;background:var(--surface2)}
+.prof .line.risk{background:var(--bad-soft);color:var(--bad)}
+
+
+.rb-tabs{display:flex;gap:.2rem;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.rb-tabs button{border:0;background:none;padding:.5rem .9rem;font-weight:600;font-size:.9rem;border-bottom:3px solid transparent;margin-bottom:-2px}
+.rb-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.rb-tabs button.bad{background:var(--bad-soft)}.rb-tabs button.good{background:var(--good-soft)}
+.rb-body{display:flex;gap:.6rem;flex-wrap:wrap;padding:.8rem 0}
+.rb-g{border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:var(--surface2);min-width:130px;flex:1}
+.rb-g b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.rb-g span{font-size:.86rem}
+.cmp{width:100%;border-collapse:collapse;font-size:.86rem}.cmp th,.cmp td{padding:.4rem .6rem;border-bottom:1px solid var(--line);text-align:left}.cmp th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dlg{border:1px solid var(--ink);border-radius:12px;background:var(--surface);overflow:hidden}
+.dlg-t{background:var(--surface2);padding:.45rem .8rem;font-weight:700;font-size:.86rem;border-bottom:1px solid var(--line)}
+.dlg-b{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;min-height:200px}
+.dlg-b>div{padding:.6rem}
+.dlg-l{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:.15rem;font-size:.86rem}
+.dlg-l button{display:flex;gap:.4rem;align-items:center;text-align:left;border:0;background:none;padding:.3rem .5rem;border-radius:6px}
+.dlg-l button:hover{background:var(--surface2)}.dlg-l button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.tool{display:flex;gap:.3rem;flex-wrap:wrap;padding:.4rem;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--surface2);align-items:center}
+.tool button{min-width:2.1rem;height:2.1rem;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-weight:700}
+.tool button.on,.tool button:hover{background:var(--accent-soft);border-color:var(--accent)}
+.tool select{width:auto;padding:.3rem .5rem;border-radius:7px}
+#fm-ed{min-height:220px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--surface);padding:1rem;font-size:1rem;line-height:1.35;outline:none}
+#fm-ed:focus{box-shadow:0 0 0 2px var(--accent)}
+.sp-e{border-bottom:2px wavy var(--bad);cursor:pointer}
+.sp-s{cursor:pointer;border-radius:3px}.sp-s:hover{background:var(--warm-soft)}
+.sp-ok{background:var(--good-soft);border-radius:3px}
+.sugg{display:flex;gap:.4rem;flex-wrap:wrap}
+.docp{font-size:1.05rem;line-height:1.9;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+
+
+.hd-l{display:flex;gap:.5rem;align-items:center;padding:.4rem .5rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.hd-l select{width:9.5rem;padding:.3rem .4rem;font-size:.82rem;flex:none}
+.hd-l .tx{flex:1;min-width:0}
+.hd-l.good{background:var(--good-soft);border-color:var(--good)}.hd-l.bad{background:var(--bad-soft);border-color:var(--bad)}
+.st-T{font:700 1.5rem var(--display)}.st-H1{font:700 1.2rem var(--display)}.st-H2{font:600 1.02rem var(--display);color:var(--muted)}.st-N{font-size:.88rem}
+.navp{display:flex;flex-direction:column;gap:.25rem;font-size:.86rem}
+.navp div{padding:.2rem .4rem;border-radius:6px;background:var(--surface2)}
+.lst{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:560px){.lst{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(6,1.7rem);gap:3px;width:max-content}
+.pgrid button{width:1.7rem;height:1.7rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:0}
+.pgrid button.on{background:var(--accent-soft);border-color:var(--accent)}
+.wtab{border-collapse:collapse;width:100%}
+.wtab td{border:1px solid var(--ink);padding:.4rem .5rem;min-width:3rem;outline:none}
+.wtab.hdr tr:first-child td{background:var(--accent-soft);font-weight:700}
+.sheet{border:1px solid var(--line);border-radius:6px;background:#fff;color:#111;padding:1rem 1.2rem;font-size:.84rem;line-height:1.5;overflow:hidden;box-shadow:0 2px 8px #0002}
+.sheet figure{margin:.3rem 0}.sheet figcaption{font-size:.74rem;color:#555;text-align:center;margin-top:.2rem}
+.pic{display:block;transition:width .3s}
+.pic.sq{float:left;margin:0 .8rem .3rem 0}
+.pic svg{width:100%;height:auto;display:block}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.8rem}
+.pagep{position:relative;aspect-ratio:3/4;background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;padding:1.6rem 1rem;font-size:.7rem;box-shadow:0 2px 8px #0002;display:flex;flex-direction:column;gap:.3rem}
+.pagep .hd{position:absolute;top:.5rem;left:1rem;color:#555;font-size:.62rem}
+.pagep .pn{position:absolute;font:700 .7rem var(--mono)}
+.pagep .cv{margin:auto;text-align:center;font:700 1.1rem var(--display)}
+
+
+.cover{aspect-ratio:3/4;max-width:340px;width:100%;margin:0 auto;background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 10px #0003;padding:2.2rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.cover h4{margin:0;font:700 1.45rem/1.15 var(--display);text-wrap:balance}
+.cover .sub{font-size:.95rem;color:#555;margin-top:.5rem;letter-spacing:.08em;text-transform:uppercase}
+.cover .rule{height:3px;width:56px;background:#0A7A74;margin:.9rem auto 0}
+.cover .meta{font-size:.84rem;line-height:1.7;text-align:left}
+.cover .ph{color:#aaa}
+.cover.serif{font-family:Georgia,"Times New Roman",serif}.cover.serif h4{font-family:Georgia,"Times New Roman",serif}
+.tocp{border:1px solid var(--line);border-radius:6px;background:#fff;color:#111;padding:1rem 1.2rem;font-size:.9rem}
+.tocp h4{margin:0 0 .5rem;font:700 1.1rem var(--display)}
+.toc-r{display:flex;gap:.4rem;align-items:baseline;padding:.1rem 0}
+.toc-r i{flex:1;border-bottom:1px dotted #888;transform:translateY(-3px)}
+.toc-r.l2{padding-left:1.2rem;color:#444}
+.stale{border:2px solid var(--warm);background:var(--warm-soft);border-radius:10px;padding:.5rem .8rem;font-size:.86rem}
+.refout{padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.92rem;line-height:1.5}
+.refout i{font-style:italic}
+
+
+.secrow{display:flex;gap:.6rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .25s}
+.secrow.good{background:var(--good-soft);border-color:var(--good)}.secrow.bad{background:var(--bad-soft);border-color:var(--bad)}
+.secrow .t{flex:1;min-width:0}.secrow .t b{display:block}.secrow .t small{color:var(--muted)}
+.secrow .mv{display:flex;flex-direction:column;gap:.15rem}.secrow .mv button{width:1.9rem;height:1.5rem;border:1px solid var(--line);border-radius:6px;background:var(--surface2);font-size:.7rem;padding:0}
+.secrow .num{font:700 1.2rem var(--display);color:var(--muted);width:1.6rem;text-align:center}
+.vw{min-height:210px}
+.vw .sheet.shift{font-family:"Courier New",monospace;letter-spacing:.04em;font-size:.9rem}
+.vw .fig{height:70px;border:2px dashed #999;border-radius:6px;display:grid;place-items:center;font-size:.74rem;color:#666;margin:.4rem 0}
+.pill{display:inline-block;font:700 .72rem var(--body);padding:.2rem .6rem;border-radius:99px}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.good{background:var(--good-soft);color:var(--good)}
+
+
+.cl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding-top:1.4rem}
+.cl .nd{display:flex;flex-direction:column;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:12px;padding:.7rem .4rem;background:var(--surface);text-align:center;font-size:.78rem;transition:all .3s}
+.cl .nd .ic{width:30px;height:30px}.cl .nd.lit{border-color:var(--accent);background:var(--accent-soft)}.cl .nd.off{opacity:.45}
+.cl .nd .fl2{font:600 .72rem var(--mono);color:var(--accent);min-height:1.1rem}
+.cl .pk{position:absolute;top:.15rem;left:16.6%;width:16px;height:16px;border-radius:50%;background:var(--warm);transform:translateX(-50%);transition:left .7s ease-in-out}
+.drv{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.drv-b{display:flex;gap:.4rem;flex-wrap:wrap;padding:.5rem;border-bottom:1px solid var(--line);background:var(--surface2)}
+.drv-b .btn{padding:.3rem .65rem;font-size:.82rem}
+.drv-c{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;padding:.4rem .7rem;font-size:.84rem;border-bottom:1px solid var(--line)}
+.drv-c button{background:none;border:0;color:var(--accent);font-weight:600;padding:.1rem .3rem}
+.drv-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.4rem;padding:.7rem;min-height:130px;align-content:start}
+.shd{border:1px solid var(--ink);border-radius:12px;background:var(--surface);padding:.9rem;display:flex;flex-direction:column;gap:.55rem;animation:pop .25s both}
+.ppl{display:flex;justify-content:space-between;gap:.5rem;align-items:center;font-size:.86rem;padding:.35rem .5rem;border-radius:8px;background:var(--surface2)}
+
+
+.scan{position:relative;height:280px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#5A4636,#3B2E24);display:grid;place-items:center;perspective:700px;border:1px solid var(--line)}
+.scan .pg2{position:relative;width:62%;aspect-ratio:3/4;max-height:90%;background:linear-gradient(100deg,#e8dfc8 0,#f4eddb 40%,#efe6d1 100%);color:#2b2b3a;padding:.8rem;font:500 .72rem/1.5 "Segoe Print","Comic Sans MS",cursive;transform:rotateX(38deg) rotateZ(-8deg) translateY(10px);transition:transform .9s cubic-bezier(.3,.8,.3,1),filter .5s,width .6s,max-height .6s;box-shadow:0 14px 30px #0008;overflow:hidden}
+.scan .pg2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0006,transparent 50%);transition:opacity .5s;pointer-events:none}
+.scan.flat{background:#222}
+.scan.flat .pg2{transform:none;width:70%;box-shadow:none}
+.scan.clean .pg2::after{opacity:0}
+.scan.doc .pg2{filter:grayscale(1) contrast(1.7) brightness(1.15)}
+.scan.board .pg2{filter:contrast(1.4) saturate(1.5)}
+.scan .edge{position:absolute;inset:6%;border:3px dashed #3FCFC3;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .4s}
+.scan.edges .edge{opacity:1}.scan.flat .edge{opacity:0}
+.vh{display:flex;flex-direction:column;gap:.2rem;text-align:left;width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.86rem}
+.vh small{color:var(--muted)}.vh.sel{background:var(--accent-soft);border-color:var(--accent)}.vh.cur{border-left:4px solid var(--warm)}
+.vdoc p{margin:0 0 .5rem}.vdoc .miss{padding:.4rem .6rem;border:2px dashed var(--bad);border-radius:8px;color:var(--bad);font-size:.85rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand">Basic Computer Skills<small>Week 2</small></div>
+    <div class="xpchip" id="xpchip" title="Experience points">0 XP</div>
+    <div class="who"><b>Taminul Islam</b><br><span>Dept. of CSE, University of Barishal</span></div>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  </header>
+
+  <main class="deck" id="deck" tabindex="-1" aria-label="Slides">
+
+    <section class="slide" data-s="0" aria-label="Title">
+      <div class="wrap hero">
+        <p class="kicker">Week 2 · Safety, Word, cloud</p>
+        <h1>Basic Computer Skills</h1>
+        <p class="lead">Week 2 keeps you safe online, teaches you to write a proper assignment in Word, and puts your files in the cloud. Every slide has something to click, type or try.</p>
+        <div class="keys-demo" aria-hidden="true"><span class="keycap" style="--k:0">S</span><span class="keycap" style="--k:1">A</span><span class="keycap" style="--k:2">F</span><span class="keycap" style="--k:3">E</span></div>
+        <div class="presenter"><strong>Taminul Islam</strong><span>Dept. of CSE, University of Barishal</span></div>
+        <div class="row"><button class="btn primary" data-go="1">Start Week 2</button><span class="hint">Use the arrow keys, the buttons below, or swipe</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="0" aria-label="Roadmap">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">The plan</p><h2>Six sessions, one hour each</h2><p class="lead">Keep the 10-minute typing warm-up every day. Tap a session to jump to it.</p></div>
+        <div class="grid3" id="roadmap"></div>
+      </div>
+    </section>
+
+    
+    <!-- S7 CRACK -->
+    <section class="slide" data-s="7" aria-label="Password crack timer">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 7 · The hacker's mindset</p><h2>How fast can a hacker guess your password?</h2><p class="lead">Attackers do not guess by hand. Software tries billions of guesses a second, starting with the most common passwords. Type one below. This demo runs only on your screen and sends nothing anywhere.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
+            <label for="ck-in"><b>Try a password</b> (use made-up ones, never your real password)</label>
+            <input type="text" id="ck-in" class="pwin" value="123456" autocomplete="off" spellcheck="false">
+            <div class="wchips" id="ck-ch"></div>
+            <div class="meter"><i id="ck-m"></i></div>
+            <div><div class="hint">Estimated time to crack</div><div class="timebig" id="ck-t"></div></div>
+            <p class="msg" id="ck-w" aria-live="polite"></p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>What makes it strong?</h3>
+            <div class="opline"><code>Length</code><span>Every extra character multiplies the work. Length beats clever symbols.</span></div>
+            <div class="opline"><code>Unpredictable</code><span>Names, birth years and words with a 1 at the end fall first.</span></div>
+            <div class="opline"><code>Unique</code><span>Reuse one password and a single leak opens all your accounts.</span></div>
+            <p class="hint">Estimate assumes 10 billion guesses per second against a stolen password database. Real speeds vary.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7 PASSPHRASE -->
+    <section class="slide" data-s="7" aria-label="Passphrase builder">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 7 · A better way</p><h2>Build a passphrase you can remember</h2><p class="lead">Four random words are easy to remember and very hard to guess. Roll some words, picture a silly scene that links them, then hide them and type them back from memory.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
+            <div class="wchips" id="pp-w"></div>
+            <div class="row"><button class="btn primary" id="pp-roll">Roll 4 words</button><button class="btn" id="pp-hide">Hide words</button></div>
+            <div><div class="hint">Estimated time to crack</div><div class="timebig" id="pp-t"></div></div>
+            <p class="hint" id="pp-s"></p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Memory test</h3>
+            <label for="pp-in" class="hint">Type the passphrase with dashes between the words</label>
+            <input type="text" id="pp-in" class="pwin" autocomplete="off" spellcheck="false" disabled placeholder="Hide the words first">
+            <p class="msg" id="pp-m" aria-live="polite"></p>
+            <div class="try"><b>Tip</b><span>Never use a famous quote, song line or your own name. Pick random words.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7 2FA -->
+    <section class="slide" data-s="7" aria-label="Two-factor login">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 7 · A second lock</p><h2>Why two-factor authentication stops thieves</h2><p class="lead">Suppose a scam page already stole your password. Switch two-factor on and off, then see what the attacker gets.</p></div>
+        <div class="row"><button class="btn on" id="tf-off">Two-factor OFF</button><button class="btn" id="tf-on">Two-factor ON</button></div>
+        <div class="grid2">
+          <div class="login"><h3>Mail login</h3><div class="hint">Email: student@mail.example</div><div class="hint">Password: <span class="mono">ali2008</span> (stolen)</div>
+            <div id="tf-code" hidden style="display:flex;flex-direction:column;gap:.4rem"><label for="tf-in" class="hint">6-digit code from the phone</label><input type="text" id="tf-in" inputmode="numeric" maxlength="6" autocomplete="off" class="pwin"></div>
+            <div class="row"><button class="btn primary" id="tf-att">Attacker signs in</button><button class="btn" id="tf-me">I sign in (owner)</button></div>
+            <p class="msg" id="tf-m" aria-live="polite"></p></div>
+          <div class="row" style="align-items:flex-start;gap:1rem"><div class="phone"><small>Authenticator app</small><div class="cd" id="tf-c">000000</div><small id="tf-s">Refreshes in 30 s</small></div>
+            <div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:.5rem"><h3>Ways to get the code</h3><p class="hint"><b>Authenticator app:</b> best choice.</p><p class="hint"><b>SMS text:</b> better than nothing.</p><p class="hint"><b>Backup codes:</b> print and keep safe, for lost phones.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7 CHECKUP -->
+    <section class="slide" data-s="7" aria-label="Account security checkup">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 7 · Practice task</p><h2>Security checkup</h2><p class="lead">This account has four problems. Fix each one and watch the safety score rise. On your real accounts, do exactly this.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.5rem" id="sc2-l"></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem;align-items:flex-start">
+            <div class="row"><div class="ring" id="sc2-r"><span id="sc2-n">0%</span></div><div><h3>Safety score</h3><p class="msg" id="sc2-m" aria-live="polite"></p></div></div>
+            <div id="sc2-box" style="width:100%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- S8 PHISH -->
+    <section class="slide" data-s="8" aria-label="Spot the phishing email">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 8 · Phishing</p><h2>Find the red flags</h2><p class="lead">This email is a scam. Tap the parts that look suspicious. Tap anything that looks normal too, to check your judgement. There are seven red flags.</p></div>
+        <div class="grid2">
+          <div class="email" id="ph-e">
+            <div class="eh"><span class="hot" data-f="sender"><b>Banglapay Support</b> &lt;support@banglapay-secure.example&gt;</span><span class="hot" data-f="subject">URGENT!!! Your account will be CLOSED in 24 hours</span><span class="hot hint" data-f="ok">Today, 9:41 AM</span></div>
+            <p><span class="hot" data-f="greet">Dear Customer,</span></p>
+            <p>We noticed unusual activity on your account. <span class="hot" data-f="cred">Reply with your password and PIN to verify your identity</span> or you will lose all your money. <span class="hot" data-f="spell">Please do the needful imediatly.</span></p>
+            <p><span class="hot btnlike" data-f="link">Verify Now</span> <span class="hint">goes to http://banglapay-verify.example/login</span></p>
+            <p><span class="hot" data-f="attach">Statement.pdf.exe (attachment)</span></p>
+            <p class="hint"><span class="hot" data-f="ok">Banglapay Ltd. · Dhaka</span></p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.5rem"><div class="row" style="justify-content:space-between"><h3>What you found</h3><span class="chip" id="ph-n">0 / 7</span></div><div id="ph-l" style="display:flex;flex-direction:column;gap:.4rem"><span class="hint">Tap parts of the email.</span></div><p class="msg" id="ph-m" aria-live="polite"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8 LINKS -->
+    <section class="slide" data-s="8" aria-label="Fake link detective">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 8 · Links</p><h2>Where does this link really go?</h2><p class="lead">The text of a link can say anything. The real owner is the last two parts of the address, just before the first single slash. Check the address, then decide.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
+          <div class="row" style="justify-content:space-between"><span class="chip" id="lk-n"></span><span class="chip" id="lk-s"></span></div>
+          <p id="lk-c" style="font-size:1.02rem"></p>
+          <div class="row"><button class="btn" id="lk-show">Check the real address</button></div>
+          <div class="urlbox" id="lk-u" hidden></div>
+          <div class="row"><button class="btn" data-a="1">Safe</button><button class="btn" data-a="0">Fake</button></div>
+          <p class="msg" id="lk-m" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8 SCAM MSG -->
+    <section class="slide" data-s="8" aria-label="Real or scam message">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 8 · Messages and calls</p><h2>Real message or scam?</h2><p class="lead">Scams also arrive by SMS and chat. Judge each one, then read the warning signs.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
+          <div class="row" style="justify-content:space-between"><span class="chip" id="sm-n"></span><span class="chip" id="sm-s"></span></div>
+          <div class="bubble" id="sm-b"></div>
+          <div class="row"><button class="btn" data-a="1">Real</button><button class="btn" data-a="0">Scam</button></div>
+          <p class="msg" id="sm-m" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- S8 UPDATES -->
+    <section class="slide" data-s="8" aria-label="Updates and antivirus">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 8 · Keep Windows healthy</p><h2>Update, then scan</h2><p class="lead">Updates fix security holes that attackers use. Windows Security scans for malware. Complete all three tasks in the simulator.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem;position:relative">
+            <div class="reboot" id="up-rb"><div class="lag"></div><div id="up-rbt">Working on updates</div></div>
+            <h3>Windows Update</h3>
+            <p class="msg" id="up-st">Updates are available.</p>
+            <div id="up-l" style="display:flex;flex-direction:column;gap:.5rem"></div>
+            <div class="row"><button class="btn primary" id="up-go">Check and install</button><button class="btn" id="up-rs" hidden>Restart now</button></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
+            <h3>Windows Security</h3>
+            <p class="msg" id="av-st">Last scan: never.</p>
+            <div class="meter"><i id="av-m"></i></div>
+            <div class="scanfile" id="av-f"></div>
+            <div id="av-t"></div>
+            <div class="row"><button class="btn primary" id="av-go">Run quick scan</button></div>
+          </div>
+        </div>
+        <ul class="todo" id="up-todo"><li data-f="chk">Check for updates and let them install</li><li data-f="rst">Restart to finish the updates</li><li data-f="scan">Scan and remove the threat</li></ul>
+      </div>
+    </section>
+
+    <!-- S8 DISASTER -->
+    <section class="slide" data-s="8" aria-label="Disaster day">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 8 · Backups</p><h2>Disaster day</h2><p class="lead">Your assignment is due tomorrow. Choose how it is backed up, then trigger four disasters and see whether it survives.</p></div>
+        <div class="row" id="ds-s"></div>
+        <div style="display:flex;flex-direction:column;gap:.5rem" id="ds-l"></div>
+        <p class="msg" id="ds-m" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- S8 PRIVACY -->
+    <section class="slide" data-s="8" aria-label="Social media privacy">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 8 · Privacy</p><h2>What can a stranger see?</h2><p class="lead">Change the privacy settings of this example profile and watch the stranger's view. Make every risky setting safe.</p></div>
+        <div class="grid2">
+          <div class="card">
+            <div class="sw-row"><b>Who can see my posts</b><select id="pv-p" style="width:auto"><option value="pub">Public</option><option value="fr">Friends only</option></select></div>
+            <div class="sw-row"><b>Show my phone number</b><button class="tg-btn on" data-k="ph" role="switch" aria-checked="true" aria-label="Show phone number"></button></div>
+            <div class="sw-row"><b>Show my birthday</b><button class="tg-btn on" data-k="bd" role="switch" aria-checked="true" aria-label="Show birthday"></button></div>
+            <div class="sw-row"><b>Add location to my posts</b><button class="tg-btn on" data-k="lc" role="switch" aria-checked="true" aria-label="Add location to posts"></button></div>
+            <div class="sw-row"><b>Find me by phone number</b><button class="tg-btn on" data-k="fd" role="switch" aria-checked="true" aria-label="Find me by phone number"></button></div>
+            <div class="sw-row" style="border:0"><b>Who can message me</b><select id="pv-m" style="width:auto"><option value="all">Everyone</option><option value="fr">Friends only</option></select></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.8rem">
+            <div class="prof" id="pv-v"></div>
+            <div class="row"><div class="ring" id="pv-r"><span id="pv-n">0%</span></div><p class="msg" id="pv-msg" aria-live="polite"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- S9 RIBBON -->
+    <section class="slide" data-s="9" aria-label="Word ribbon">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 9 · Meet Word</p><h2>The ribbon: where every tool lives</h2><p class="lead">Word and Google Docs do the same job. Word is a program with a ribbon of tabs. Tap the tabs to explore, then take the find-the-tab challenge.</p></div>
+        <div class="card">
+          <div class="rb-tabs" id="rb-t"></div>
+          <div class="rb-body" id="rb-b"></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.6rem">
+          <div class="row" style="justify-content:space-between"><h3>Challenge: which tab?</h3><span class="chip" id="rb-s">0 / 6</span></div>
+          <p style="font-size:1.05rem" id="rb-q"></p>
+          <p class="msg" id="rb-m" aria-live="polite">Tap the tab above that holds this tool.</p>
+        </div>
+        <div class="tmwrap"><table class="cmp"><thead><tr><th></th><th>Microsoft Word</th><th>Google Docs</th></tr></thead><tbody><tr><td>Cost</td><td>Paid, or free with some colleges</td><td>Free with a Google account</td></tr><tr><td>Works offline</td><td>Yes</td><td>Needs setup</td></tr><tr><td>Sharing and editing together</td><td>Possible via OneDrive</td><td>Built in</td></tr><tr><td>Saves automatically</td><td>With OneDrive, otherwise press Ctrl + S</td><td>Always</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- S9 SAVE AS -->
+    <section class="slide" data-s="9" aria-label="Save As dialog">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 9 · Saving</p><h2>Save your first document properly</h2><p class="lead">Save the document into the <b>Assignments</b> folder, give it a clear name, and keep the type as a Word document. Press Ctrl + S every few minutes.</p></div>
+        <div class="grid2">
+          <div class="dlg"><div class="dlg-t">Save As</div><div class="dlg-b"><div class="dlg-l" id="sv-f"></div><div style="display:flex;flex-direction:column;gap:.5rem"><label for="sv-n" class="hint">File name</label><input type="text" id="sv-n" value="Document1" autocomplete="off"><label for="sv-t" class="hint">Save as type</label><select id="sv-t"><option value="docx">Word Document (.docx)</option><option value="pdf">PDF (.pdf)</option><option value="txt">Plain Text (.txt)</option></select><button class="btn primary" id="sv-b" style="align-self:flex-start;margin-top:.3rem">Save</button></div></div></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><div class="checks" id="sv-c"></div><p class="msg" id="sv-m" aria-live="polite"></p>
+            <div class="try"><b>Name tip</b><span>Use subject, topic and version: <span class="mono">Chemistry-Acids-Report-v1</span>. You will find it in seconds a month later.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9 FORMAT -->
+    <section class="slide" data-s="9" aria-label="Formatting lab">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 9 · Practice task</p><h2>Formatting lab: your half-page about yourself</h2><p class="lead">Select text, then use the toolbar. Complete the five formatting tasks. You can also type anything you like.</p></div>
+        <div class="grid2">
+          <div>
+            <div class="tool" id="fm-t"><button data-c="bold" aria-label="Bold"><b>B</b></button><button data-c="italic" aria-label="Italic"><i>I</i></button><button data-c="underline" aria-label="Underline"><u>U</u></button>
+              <select id="fm-font" aria-label="Font"><option value="">Font</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Courier New</option></select>
+              <select id="fm-size" aria-label="Size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Huge</option></select>
+              <button data-c="justifyLeft" aria-label="Align left">L</button><button data-c="justifyCenter" aria-label="Centre">C</button><button data-c="justifyRight" aria-label="Align right">R</button><button data-c="insertUnorderedList" aria-label="Bullets">&bull;</button>
+              <select id="fm-ls" aria-label="Line spacing"><option value="1.35">Spacing 1.0</option><option value="1.8">1.5</option><option value="2.4">2.0</option></select></div>
+            <div id="fm-ed" contenteditable="true" spellcheck="false" aria-label="Document"><div>About Me</div><div>My name is Ali. I am studying in the science group at HSC. I enjoy physics and I want to learn how computers work.</div><div>My goals</div><div>Finish HSC with a strong result</div><div>Learn to type fast</div><div>Build a computer one day</div></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Tasks <span class="chip" id="fm-p">0 / 5</span></h3>
+            <ul class="todo" id="fm-todo"><li data-f="bold">Make the title <b>bold</b></li><li data-f="center">Centre the title</li><li data-f="font">Change the font of the whole page</li><li data-f="list">Turn the three goals into a bulleted list</li><li data-f="space">Set line spacing to 1.5</li></ul>
+            <p class="hint">Tip: click once in a line to format that whole line, or drag across words to format only those words. Ctrl + A selects everything.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9 SPELL -->
+    <section class="slide" data-s="9" aria-label="Spell check and proofreading">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 9 · Review tab</p><h2>Spell check helps. It does not read for you.</h2><p class="lead">Fix every red-underlined word. When spell check goes quiet, read carefully: two more words are still wrong.</p></div>
+        <div class="grid2">
+          <div class="docp" id="sp-d"></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="row" style="justify-content:space-between"><h3>Suggestions</h3><span class="chip" id="sp-n">0 / 7 fixed</span></div><div id="sp-s" class="sugg"><span class="hint">Tap an underlined word.</span></div><p class="msg" id="sp-m" aria-live="polite"></p></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- S10 HEADINGS -->
+    <section class="slide" data-s="10" aria-label="Headings and styles">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 10 · Structure</p><h2>Headings and styles</h2><p class="lead">Styles tell Word what each line is. Real headings build a navigation pane and, later, an automatic table of contents. Give every line its style, then check.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.5rem" id="hd-d"></div>
+          <div style="display:flex;flex-direction:column;gap:.8rem"><div class="card"><h3 style="margin-bottom:.4rem">Navigation pane</h3><div class="navp" id="hd-n"></div></div>
+            <div class="row"><button class="btn primary" id="hd-c">Check my styles</button></div><p class="msg" id="hd-m" aria-live="polite"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10 LISTS -->
+    <section class="slide" data-s="10" aria-label="Bullets and numbering">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 10 · Lists</p><h2>Bullets or numbers?</h2><p class="lead">Use numbers when order matters. Use bullets when it does not. Use plain paragraphs when you are explaining. Try the list tool, then sort the examples.</p></div>
+        <div class="lst">
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Try it</h3><label for="ls-t" class="hint">One item per line</label><textarea id="ls-t" rows="4">Beaker
+Litmus paper
+Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</button><button class="btn" data-k="ul">Bullets</button><button class="btn" data-k="ol">Numbers</button></div><div class="sheet" id="ls-p"></div></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><div class="row" style="justify-content:space-between"><h3>Which format?</h3><span class="chip" id="ls-s"></span></div><p id="ls-q" style="font-size:1rem"></p><div class="row"><button class="btn" data-a="ul">Bullets</button><button class="btn" data-a="ol">Numbers</button><button class="btn" data-a="p">Paragraph</button></div><p class="msg" id="ls-m" aria-live="polite"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10 TABLE -->
+    <section class="slide" data-s="10" aria-label="Table builder">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 10 · Tables</p><h2>Insert a table</h2><p class="lead">On the Insert tab, drag across the grid to pick the size. Make a results table with 3 columns and 4 rows, turn on the header row, and type into at least six cells.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="hint" id="tb-h">Pick a size: 0 x 0</div><div class="pgrid" id="tb-g"></div></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="row"><button class="btn" id="tb-r">Add row</button><button class="btn" id="tb-c">Add column</button><button class="btn" id="tb-hd">Header row: off</button><button class="btn" id="tb-x">Delete table</button></div><div id="tb-t"><span class="hint">No table yet. Pick a size on the left.</span></div>
+            <ul class="todo" id="tb-todo"><li data-f="size">Table is at least 3 columns by 4 rows</li><li data-f="hdr">Header row is on</li><li data-f="fill">Six or more cells filled in</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10 PICTURE -->
+    <section class="slide" data-s="10" aria-label="Pictures and layout">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 10 · Pictures</p><h2>Place a picture so it helps the reader</h2><p class="lead">Resize, align and caption the picture, and describe it for people using screen readers. Complete the four tasks and watch the page change.</p></div>
+        <div class="grid2">
+          <div class="sheet" id="pc-pg"><div class="pic" id="pc-i"><figure><svg viewBox="0 0 120 120" role="img" aria-label="Conical flask"><path d="M45 10h30v30l30 60a8 8 0 0 1-7 12H22a8 8 0 0 1-7-12l30-60z" fill="#E8F4F3" stroke="#0D1A24" stroke-width="4" stroke-linejoin="round"/><path d="M28 84h64l10 20a5 5 0 0 1-4 8H22a5 5 0 0 1-4-8z" fill="#0A7A74" opacity=".75"/><circle cx="50" cy="96" r="4" fill="#fff"/><circle cx="68" cy="90" r="3" fill="#fff"/></svg><figcaption id="pc-c" hidden>Figure 1: Titration flask</figcaption></figure></div>
+            <p>In a titration, an acid is added slowly to a base until the indicator changes colour. The flask is swirled gently after every few drops so that the liquids mix evenly. When the colour change stays for thirty seconds, the volume of acid used is recorded from the burette. Repeating the experiment three times gives results that can be compared and averaged for a reliable answer.</p></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
+            <label for="pc-w" class="hint">Size: <span id="pc-wv">100</span>%</label><input type="range" id="pc-w" min="20" max="100" value="100">
+            <div class="row"><button class="btn" data-a="left">Left</button><button class="btn" data-a="center">Centre</button><button class="btn" data-a="right">Right</button></div>
+            <div class="row"><button class="btn" id="pc-wrap">Text wrapping: in line</button><button class="btn" id="pc-cap">Add caption</button></div>
+            <label for="pc-alt" class="hint">Alt text (describe the picture)</label><input type="text" id="pc-alt" placeholder="A conical flask half full of green liquid" autocomplete="off">
+            <ul class="todo" id="pc-todo"><li data-f="size">Make the picture 50% or smaller</li><li data-f="center">Centre it (in line mode)</li><li data-f="cap">Add a caption</li><li data-f="alt">Write alt text of at least 15 characters</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10 PAGE NUMBERS -->
+    <section class="slide" data-s="10" aria-label="Page numbers and header">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 10 · Header and footer</p><h2>Page numbers and a header</h2><p class="lead">A tidy document has page numbers at the bottom centre, a short header, and no number on the cover page. Set all three and watch both pages.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><label for="pn-p" class="hint">Page number position</label><select id="pn-p"><option value="none">No page numbers</option><option value="bc">Bottom centre</option><option value="br">Bottom right</option><option value="tr">Top right</option></select>
+            <label for="pn-h" class="hint">Header text</label><input type="text" id="pn-h" autocomplete="off" placeholder="Chemistry | Acids and Bases">
+            <label class="row" style="font-size:.92rem"><input type="checkbox" id="pn-f"> Different first page (cover has no number)</label>
+            <ul class="todo" id="pn-todo"><li data-f="pos">Page numbers at the bottom centre</li><li data-f="hdr">Header text added</li><li data-f="first">Cover page left without a number</li></ul></div>
+          <div class="pages"><div class="pagep" id="pn-1"><div class="cv">Acids and Bases<br><span style="font:500 .7rem var(--body)">Cover page</span></div></div><div class="pagep" id="pn-2"><b>Introduction</b><span>Acids release hydrogen ions in water. Bases accept them. Indicators change colour to show which is present.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- S11 COVER -->
+    <section class="slide" data-s="11" aria-label="Cover page designer">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 11 · The assignment</p><h2>Design the cover page</h2><p class="lead">Teachers see the cover first. Fill in all six details and watch the page build. In Word, use Insert, then Cover Page.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.5rem">
+            <label for="cv-t" class="hint">Title</label><input type="text" id="cv-t" placeholder="Acids and Bases in Daily Life" autocomplete="off">
+            <label for="cv-s" class="hint">Subject</label><input type="text" id="cv-s" placeholder="Chemistry" autocomplete="off">
+            <label for="cv-n" class="hint">Your name</label><input type="text" id="cv-n" placeholder="Your full name" autocomplete="off">
+            <label for="cv-c" class="hint">Class and roll</label><input type="text" id="cv-c" placeholder="HSC Science, Roll 14" autocomplete="off">
+            <label for="cv-te" class="hint">Teacher</label><input type="text" id="cv-te" placeholder="Mr. Karim" autocomplete="off">
+            <label for="cv-d" class="hint">Date</label><input type="text" id="cv-d" placeholder="5 December 2026" autocomplete="off">
+            <div class="row"><button class="btn on" data-f="sans">Sans-serif</button><button class="btn" data-f="serif">Serif</button></div>
+            <p class="msg" id="cv-m" aria-live="polite"></p>
+          </div>
+          <div class="cover" id="cv-p"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11 TOC -->
+    <section class="slide" data-s="11" aria-label="Table of contents">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 11 · References tab</p><h2>An automatic table of contents</h2><p class="lead">Word builds the contents page from your headings, with page numbers. When you change the headings, the table goes out of date until you update it. Insert it, add a heading, then update.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><h3>Your headings</h3><div id="tc-h" style="display:flex;flex-direction:column;gap:.3rem"></div>
+            <div class="row"><input type="text" id="tc-i" placeholder="New heading, e.g. Safety precautions" style="flex:1;min-width:150px" autocomplete="off"><button class="btn" id="tc-a">Add heading</button></div></div>
+          <div style="display:flex;flex-direction:column;gap:.7rem"><div class="row"><button class="btn primary" id="tc-ins">Insert table of contents</button><button class="btn" id="tc-up" disabled>Update table</button></div><div id="tc-s"></div><div class="tocp" id="tc-t"><span class="hint">No contents page yet.</span></div>
+            <ul class="todo" id="tc-todo"><li data-f="ins">Insert the table of contents</li><li data-f="add">Add a new heading</li><li data-f="upd">Update the table so it matches</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11 CITATIONS -->
+    <section class="slide" data-s="11" aria-label="Citations and references">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 11 · Give credit</p><h2>Cite your sources</h2><p class="lead">Every idea, number or quote you did not create yourself needs a source. Build a reference in the common APA style, then decide what needs a citation.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.5rem">
+            <label for="ct-a" class="hint">Author (Surname, Initial.)</label><input type="text" id="ct-a" value="Khan, S." autocomplete="off">
+            <label for="ct-y" class="hint">Year</label><input type="text" id="ct-y" value="2023" autocomplete="off">
+            <label for="ct-t" class="hint">Title of page</label><input type="text" id="ct-t" value="Acids, bases and pH" autocomplete="off">
+            <label for="ct-w" class="hint">Website name</label><input type="text" id="ct-w" value="Example Science Hub" autocomplete="off">
+            <label for="ct-u" class="hint">Web address</label><input type="text" id="ct-u" value="https://www.example.edu/ph" autocomplete="off">
+            <div class="hint">Reference list entry</div><div class="refout" id="ct-r"></div><div class="hint">In-text citation</div><div class="refout" id="ct-i"></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="row" style="justify-content:space-between"><h3>Does it need a citation?</h3><span class="chip" id="ct-s"></span></div><p id="ct-q" style="font-size:1.02rem"></p><div class="row"><button class="btn" data-a="1">Yes, cite it</button><button class="btn" data-a="0">No</button></div><p class="msg" id="ct-m" aria-live="polite"></p>
+            <div class="try"><b>AI tools</b><span>If AI helped you understand a topic, still check the facts in a real source, write in your own words, and cite the real source, not the AI.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- S11 STRUCTURE -->
+    <section class="slide" data-s="11" aria-label="Assignment structure">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 11 · Plan before you write</p><h2>Put the sections in order</h2><p class="lead">A two-page science assignment follows a standard structure. Move the sections into the right order using the arrows, then check.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.5rem" id="as-l"></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><h3>Word budget</h3><div class="meter"><i id="as-m"></i></div><p class="hint" id="as-w"></p><div class="row"><button class="btn primary" id="as-c">Check the order</button><button class="btn" id="as-s">Shuffle</button></div><p class="msg" id="as-msg" aria-live="polite"></p>
+            <p class="hint">Plan about 500 to 600 words plus one table or picture. With a cover page and headings, that fills two pages.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11 PDF -->
+    <section class="slide" data-s="11" aria-label="Save as PDF">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 11 · Submitting</p><h2>Export to PDF</h2><p class="lead">A .docx can look different on another device if fonts are missing. A PDF looks identical everywhere. Export your file, then compare how the teacher sees each version.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><h3>File, Save As, PDF</h3>
+            <label for="pd-t" class="hint">Save as type</label><select id="pd-t"><option>Word Document (.docx)</option><option>PDF (.pdf)</option></select>
+            <label for="pd-o" class="hint">Optimise for</label><select id="pd-o"><option>Standard (publishing online and printing)</option><option>Minimum size (publishing online)</option></select>
+            <div class="row"><button class="btn primary" id="pd-go">Publish</button></div><div class="meter"><i id="pd-m"></i></div><p class="msg" id="pd-msg" aria-live="polite"></p><div id="pd-f"></div>
+            <ul class="todo" id="pd-todo"><li data-f="ex">Export the document as a PDF</li><li data-f="v1">View it on the teacher's phone as .docx</li><li data-f="v2">View it on the teacher's phone as PDF</li></ul></div>
+          <div class="card vw" style="display:flex;flex-direction:column;gap:.6rem"><div class="row"><button class="btn on" data-v="lap">My laptop</button><button class="btn" data-v="doc">Teacher's phone: .docx</button><button class="btn" data-v="pdf">Teacher's phone: PDF</button></div><div id="pd-v"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11 CHECKLIST -->
+    <section class="slide" data-s="11" aria-label="Submission checklist">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 11 · Practice task</p><h2>Check before you submit</h2><p class="lead">Your 2-page science assignment is ready when every box is ticked. Keep this list for every assignment.</p></div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;max-width:640px" id="ck-l"></div>
+        <p class="msg" id="ck-m" aria-live="polite"></p>
+      </div>
+    </section>
+
+    
+    <!-- S12 CLOUD -->
+    <section class="slide" data-s="12" aria-label="What is the cloud">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 12 · The cloud</p><h2>The cloud is somebody else's computer</h2><p class="lead">Cloud storage keeps a copy of your files on the internet, so every device you sign in on sees the same file. Run the three steps to watch it sync.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.9rem">
+          <div class="row"><button class="btn primary" id="cs-up">1. Upload from laptop</button><button class="btn" id="cs-ed">2. Edit on phone</button><button class="btn" id="cs-wf">Internet: on</button></div>
+          <div class="cl" id="cs-n"><div class="pk" id="cs-pk"></div></div>
+          <p class="msg" id="cs-m" aria-live="polite">Start by uploading the assignment from your laptop.</p>
+          <ul class="todo" id="cs-todo"><li data-f="up">Upload from the laptop and see it reach the phone</li><li data-f="ed">Edit on the phone and see the laptop update</li><li data-f="off">Turn the internet off, make an edit, then turn it back on</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12 DRIVE -->
+    <section class="slide" data-s="12" aria-label="Drive simulator">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 12 · Practice task</p><h2>Upload and share your assignment</h2><p class="lead">Do what you will do for real: make an Assignments folder, upload the PDF into it, and share it with your teacher with edit access while keeping general access restricted.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.7rem"><div class="drv"><div class="drv-b"><button class="btn" id="dr-nf">New folder</button><button class="btn" id="dr-up">Upload file</button><button class="btn" id="dr-sh" disabled>Share</button></div><div class="drv-c" id="dr-c"></div><div class="drv-i" id="dr-i"></div></div><div id="dr-s"></div></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Tasks <span class="chip" id="dr-p">0 / 3</span></h3><ul class="todo" id="dr-todo"><li data-f="fold">Create a folder called Assignments</li><li data-f="up">Upload Chemistry-Acids-Report-v1.pdf into it</li><li data-f="share">Share it with Mr. Karim as Editor, general access Restricted</li></ul><p class="msg" id="dr-m" aria-live="polite"></p><p class="hint">In Google Drive: New, then Folder; New, then File upload; right-click the file, then Share. OneDrive works the same way.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12 PERMISSIONS -->
+    <section class="slide" data-s="12" aria-label="Sharing permissions">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 12 · Who can do what</p><h2>Choose the right permission</h2><p class="lead">Viewer can only look. Commenter can suggest. Editor can change anything. Give the least access that gets the job done.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
+          <div class="row" style="justify-content:space-between"><span class="chip" id="pm-n"></span><span class="chip" id="pm-s"></span></div>
+          <p id="pm-q" style="font-size:1.05rem"></p>
+          <div class="row"><button class="btn" data-a="view">Viewer</button><button class="btn" data-a="comment">Commenter</button><button class="btn" data-a="edit">Editor</button><button class="btn" data-a="none">Keep restricted</button></div>
+          <p class="msg" id="pm-m" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- S12 PHONE TO PC -->
+    <section class="slide" data-s="12" aria-label="Phone to PC">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 12 · Phone to computer</p><h2>Moving files between your phone and PC</h2><p class="lead">There are five common ways: cloud app, email to yourself, a chat app, a USB cable, and nearby sharing. Pick the best one for each situation.</p></div>
+        <div class="grid3"><div class="card"><h3>Cloud app</h3><p class="hint">Drive or OneDrive. Best for many files. Needs internet.</p></div><div class="card"><h3>Email yourself</h3><p class="hint">Good for one or two small files.</p></div><div class="card"><h3>Chat to yourself</h3><p class="hint">Great for links and text between devices.</p></div><div class="card"><h3>USB cable</h3><p class="hint">Fast, works with no internet, good for big files.</p></div><div class="card"><h3>Nearby sharing</h3><p class="hint">Phone Link or Nearby Share. Quick and wireless.</p></div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.8rem"><div class="row" style="justify-content:space-between"><span class="chip" id="pp2-n"></span><span class="chip" id="pp2-s"></span></div><p id="pp2-q" style="font-size:1.03rem"></p><div style="display:flex;flex-direction:column;gap:.5rem" id="pp2-o"></div><p class="msg" id="pp2-m" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <!-- S12 SCAN -->
+    <section class="slide" data-s="12" aria-label="Scan with your phone">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 12 · Practice task</p><h2>Scan a page with your phone</h2><p class="lead">A photo is crooked and shadowy. A scan is flat and readable. Step through what a scanning app does. Use the Drive app's Scan button, Microsoft Lens, or your phone's Notes app.</p></div>
+        <div class="grid2">
+          <div class="scan" id="sc3"><div class="pg2" id="sc3-p"><b>Titration notes</b><br>Burette reading start: 0.0 mL<br>End: 24.6 mL<br>Colour change: pink<br>Repeat 3 times and average.<br>Safety: wear goggles.</div><div class="edge"></div></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><div class="row"><button class="btn primary" id="sc3-1">1. Detect edges</button><button class="btn" id="sc3-2" disabled>2. Crop and straighten</button></div><div class="row"><button class="btn" data-fl="doc" disabled>3. Document filter</button><button class="btn" data-fl="board" disabled>3. Colour boost</button><button class="btn" id="sc3-4" disabled>4. Save as PDF</button></div><p class="msg" id="sc3-m" aria-live="polite">Press Detect edges.</p><div id="sc3-f"></div>
+            <div class="try"><b>Good scan</b><span>Good light, flat page, dark background, all four corners in view, hold steady.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12 VERSIONS -->
+    <section class="slide" data-s="12" aria-label="Version history">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Session 12 · Undo for the whole file</p><h2>Rescue with version history</h2><p class="lead">Your group partner accidentally deleted the Results paragraph. Cloud files remember every version. Find the newest version that still has Results, and restore it without losing your Conclusion.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="row" style="justify-content:space-between"><h3>Preview</h3><span class="chip" id="vs-t"></span></div><div class="vdoc" id="vs-d"></div><div class="row"><button class="btn primary" id="vs-r">Restore this version</button></div><p class="msg" id="vs-m" aria-live="polite"></p></div>
+          <div style="display:flex;flex-direction:column;gap:.4rem" id="vs-l"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- QUIZ -->
+    <section class="slide" data-s="13" aria-label="Week 2 quiz">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Check yourself</p><h2>Week 2 quiz</h2></div>
+        <div class="qprog" id="qz-prog"></div>
+        <div class="card" id="qz-box" style="display:flex;flex-direction:column;gap:.8rem"></div>
+      </div>
+    </section>
+
+    <!-- BOSS -->
+    <section class="slide" data-s="13" aria-label="Boss level">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Final challenge</p><h2>Boss level</h2><p class="lead">Seven quick tasks that mix safety, Word and the cloud. The timer starts at your first answer.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.9rem" id="bs-box"></div>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="slide" data-s="13" aria-label="Badges and XP">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Your progress</p><h2>Badges and XP</h2><p class="lead">Every simulation you finish earns points and unlocks a badge. Saved in this browser.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
+          <div class="row" style="justify-content:space-between"><div><div class="lvl" id="bd-lvl"></div><div class="hint" id="bd-next"></div></div><div class="stat"><b id="bd-xp">0</b><small id="bd-of">XP</small></div></div>
+          <div class="meter"><i id="bd-m"></i></div>
+        </div>
+        <div class="grid3" id="bd-g"></div>
+        <div class="row"><button class="btn" id="bd-reset">Reset all progress</button></div>
+      </div>
+    </section>
+
+    <!-- WRAP -->
+    <section class="slide" data-s="13" aria-label="Wrap-up">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Wrap-up</p><h2>What you can do after Week 2</h2><p class="lead">Tick each skill once you can do it without help.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.5rem" id="wr-list"></div>
+          <div style="display:flex;flex-direction:column;gap:.8rem">
+            <div class="card"><h3>Homework assignment</h3><p class="hint" style="margin-top:.4rem">Write a 2-page science assignment with a cover page, headings, a table or picture, contents, citations and page numbers. Export it as a PDF, upload it to your cloud drive, share it with your teacher as Editor, and scan one handwritten page with your phone.</p></div>
+            <div class="card"><h3>Keep typing</h3><p class="hint" style="margin-top:.4rem">15 minutes a day. Target by the end of Week 2: 25 to 30 WPM at 93% accuracy.</p></div>
+            <div class="card"><h3>Next: Week 3</h3><p class="hint" style="margin-top:.4rem">Spreadsheets, presentations and design.</p></div>
+            <div class="presenter"><strong>Taminul Islam</strong><span>Dept. of CSE, University of Barishal</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- END -->
+  </main>
+  <aside class="notes" id="notes" hidden aria-label="Teacher notes"></aside>
+
+  <nav class="nav" aria-label="Slide navigation">
+    <button class="arrow" id="prev" aria-label="Previous slide"><i data-ic="back"></i></button>
+    <div class="chips" id="chips"></div>
+    <button class="notesbtn" id="notesbtn" aria-expanded="false" aria-controls="notes">Teacher notes</button>
+    <span class="count" id="count">1 / 21</span>
+    <button class="arrow" id="next" aria-label="Next slide"><i data-ic="fwd"></i></button>
+  </nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+var qs=function(s,r){return (r||document).querySelector(s)};
+var qsa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ICONS={
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+ bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.500 0 18M12 3c-3.500 3.500-3.500 14.500 0 18"/>',
+ gear:'<circle cx="12" cy="12" r="3.200"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ power:'<path d="M12 3v9"/><path d="M7 6.500a8 8 0 1 0 10 0"/>',
+ wifi:'<path d="M3 9a14 14 0 0 1 18 0M6 12.500a9 9 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',
+ speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
+ win:'<path d="M3 5l8-1.200v7.700H3zM13 3.600L21 2.400v9.100h-8zM3 13h8v7.700L3 19.500zM13 13h8v9.200l-8-1.200z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>', fwd:'<path d="M9 5l7 7-7 7"/>',
+ reload:'<path d="M20 12a8 8 0 1 1-3-6.200M20 4v5h-5"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ star:'<path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>',
+ clip:'<path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.500 3.500 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/>',
+ moon:'<path d="M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z"/>',
+ restart:'<path d="M20 12a8 8 0 1 1-3-6.200M20 4v5h-5"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ zip:'<path d="M6 3h8l5 5v13H6z"/><path d="M10 6h2M10 9h2M10 12h2"/><rect x="9" y="14" width="4" height="4" rx="1"/>'
+};
+function ic(n,sz,fill){return '<svg class="ic'+(fill?' fill':'')+'" viewBox="0 0 24 24" aria-hidden="true"'+(sz?' style="width:'+sz+'px;height:'+sz+'px"':'')+'>'+(ICONS[n]||'')+'</svg>'}
+function icons(root){qsa('i[data-ic]',root).forEach(function(el){el.outerHTML=ic(el.getAttribute('data-ic'),el.getAttribute('data-sz'),el.getAttribute('data-fill'))})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- XP CORE ---------- */
+var BCS={xp:0,done:{}};
+try{var sv=JSON.parse(localStorage.getItem('bcs2-xp')||'{}');BCS.xp=sv.xp||0;BCS.done=sv.done||{}}catch(e){}
+function xpDraw(){qs('#xpchip').textContent=BCS.xp+' XP';document.dispatchEvent(new CustomEvent('xp'))}
+function award(id,pts,label){if(BCS.done[id])return;BCS.done[id]=pts;BCS.xp+=pts;try{localStorage.setItem('bcs2-xp',JSON.stringify(BCS))}catch(e){}xpDraw();
+  var t=document.createElement('div');t.className='toast';t.textContent='+'+pts+' XP'+(label?' · '+label:'');document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+xpDraw();
+/* ---------- DECK NAVIGATION ---------- */
+var deck=qs('#deck'),slides=qsa('.slide',deck),cur=-1;
+var SESS=[[7,'Session 7','Passwords','Crack-time demo, passphrases, two-factor codes'],[8,'Session 8','Scams and updates','Phishing, links, updates, backups, privacy'],[9,'Session 9','Word basics','Ribbon, saving, formatting, spell check'],[10,'Session 10','Word layout','Headings, lists, tables, pictures, page numbers'],[11,'Session 11','The assignment','Cover page, contents, citations, PDF'],[12,'Session 12','Cloud and phone','Drive, sharing, scanning, version history']];
+slides.forEach(function(s){qsa('.wrap>*',s).forEach(function(c,i){c.classList.add('rise');c.style.setProperty('--i',Math.min(i,8))})});
+var chips=qs('#chips');
+SESS.forEach(function(s){var b=document.createElement('button');b.textContent='S'+s[0];b.title=s[2];b.setAttribute('data-s',s[0]);b.addEventListener('click',function(){go(firstOf(s[0]))});chips.appendChild(b)});
+(function(){var b=document.createElement('button');b.textContent='Quiz';b.setAttribute('data-s',13);b.addEventListener('click',function(){go(firstOf(13))});chips.appendChild(b)})();
+function firstOf(s){for(var i=0;i<slides.length;i++){if(+slides[i].getAttribute('data-s')===s)return i}return 0}
+function go(i,instant){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:(instant||reduce)?'auto':'smooth'});setCur(i)}
+function setCur(i){
+  if(i===cur)return;
+  cur=i;
+  slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+  qs('#prog').style.width=(i/(slides.length-1)*100)+'%';
+  qs('#count').textContent=(i+1)+' / '+slides.length;
+  qs('#prev').disabled=i===0;qs('#next').disabled=i===slides.length-1;
+  var sn=+slides[i].getAttribute('data-s');
+  qsa('button',chips).forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===sn)});
+  document.dispatchEvent(new CustomEvent('slidechange',{detail:slides[i].id||i}));
+}
+var st;
+deck.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){setCur(Math.round(deck.scrollLeft/deck.clientWidth))},90)},{passive:true});
+window.addEventListener('resize',function(){deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'})});
+qs('#prev').addEventListener('click',function(){go(cur-1)});
+qs('#next').addEventListener('click',function(){go(cur+1)});
+document.addEventListener('keydown',function(e){
+  if(e.target.matches&&e.target.matches('input,textarea,select,[contenteditable]'))return;
+  if(slides[cur]&&slides[cur].hasAttribute('data-keys'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(cur+1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1);e.preventDefault()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+});
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go],[data-gos]');if(!g)return;if(g.hasAttribute('data-go'))go(+g.getAttribute('data-go'));else go(firstOf(+g.getAttribute('data-gos')))});
+
+/* roadmap cards */
+(function(){var h='';SESS.forEach(function(s){h+='<button class="card rm" data-gos="'+s[0]+'"><span class="n">'+s[0]+'</span><h3>'+s[2]+'</h3><p>'+s[3]+'</p></button>'});qs('#roadmap').innerHTML=h})();
+icons(document);
+
+/* ---------- W2 ---------- */
+
+
+/* ---------- PASSWORD HELPERS ---------- */
+var COMMON=['123456','password','12345678','qwerty','111111','iloveyou','abc123','admin','welcome','123456789','password1','password123','p@ssw0rd','p@ssw0rd!','letmein','bangladesh','dhaka123','bd123456','000000','1234567890','qwerty123','12345','ali2008'];
+function crackSec(p){if(!p)return 0;if(COMMON.indexOf(p.toLowerCase())>-1)return 1e-7;var pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/[0-9]/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=33;
+  var sec=Math.pow(pool,p.length)/2/1e10;if(/^[A-Za-z]{2,10}[0-9]{1,4}[!@#$%&*]?$/.test(p)&&p.length<=14)sec=Math.min(sec,5400);if(/^[A-Za-z]{2,8}$/.test(p))sec=Math.min(sec,60);return sec}
+function fmtSec(x){function n(v){return Math.round(v).toLocaleString('en-US')}if(x<1)return 'Instantly (under 1 second)';if(x<60)return n(x)+' seconds';if(x<3600)return n(x/60)+' minutes';if(x<86400)return n(x/3600)+' hours';var y=x/31536000;if(y<1)return n(x/86400)+' days';if(y<1e3)return n(y)+' years';if(y<1e6)return n(y/1e3)+' thousand years';if(y<1e9)return n(y/1e6)+' million years';if(y<1e12)return n(y/1e9)+' billion years';return 'Trillions of years'}
+function meterW(x){var L=Math.log10(Math.max(x,0.001));return Math.max(4,Math.min(100,(L+3)/19.5*100))}
+/* ---------- CRACK ---------- */
+(function(){
+  var inp=qs('#ck-in'),flags={weak:0,strong:0},tried={};
+  var CH=['123456','ali2008','P@ssw0rd!','Tr0ub4dor&3','purple tiger drinks cold tea'];
+  qs('#ck-ch').innerHTML=CH.map(function(c){return '<button class="wchip" data-p="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  function draw(){var p=inp.value,x=crackSec(p);qs('#ck-t').textContent=p?fmtSec(x):'Type something';var m=qs('#ck-m');m.style.width=meterW(p?x:0)+'%';m.className=x<3.15e7?'hot':'';
+    var w=qs('#ck-w');if(!p){w.textContent=''}else if(x<1){w.className='msg bad';w.textContent='This is on every attacker\'s list of common passwords. It falls immediately.'}else if(x<3.15e7){w.className='msg bad';w.textContent='Too short or too predictable. Words followed by numbers are tried first.'}else if(x<3.15e9){w.className='msg';w.textContent='Better, but still weak against a determined attacker. Add length.'}else{w.className='msg good';w.textContent='Strong. Length does the work, not weird symbols.'}
+    if(p){tried[p]=1;if(x<3.15e7)flags.weak=1;if(x>3.15e9)flags.strong=1;if(flags.weak&&flags.strong&&Object.keys(tried).length>=3)award('crack',15,'Password strength')}}
+  inp.addEventListener('input',draw);qs('#ck-ch').addEventListener('click',function(e){var b=e.target.closest('button');if(b){inp.value=b.getAttribute('data-p');draw()}});draw();
+})();
+/* ---------- PASSPHRASE ---------- */
+(function(){
+  var W=['purple','tiger','drinks','cold','tea','river','lamp','orange','bicycle','window','cloud','garden','pencil','rocket','mango','thunder','candle','monkey','forest','silver','pillow','bridge','planet','cactus','ladder','violin','pepper','castle','dragon','spoon','island','magnet','button','hammer','jungle','kettle','marble','needle','oyster','parrot','quartz','ribbon','saddle','turtle','umbrella','velvet','walnut','yogurt','zebra','anchor'];
+  var cur=[],hidden=false,won=false,box=qs('#pp-w'),inp=qs('#pp-in');
+  function roll(){cur=[];for(var i=0;i<4;i++)cur.push(W[Math.floor(Math.random()*W.length)]);hidden=false;inp.disabled=true;inp.value='';inp.placeholder='Hide the words first';qs('#pp-m').textContent='';qs('#pp-m').className='msg';draw()}
+  function draw(){box.innerHTML=hidden?'<span class="hint">Words hidden. Type them from memory.</span>':cur.map(function(w){return '<span class="wchip">'+w+'</span>'}).join('');var p=cur.join('-');var x=crackSec(p);qs('#pp-t').textContent=fmtSec(x);qs('#pp-s').textContent=p.length+' characters. Picture '+cur.join(', then ')+' in one silly scene.';qs('#pp-hide').textContent=hidden?'Show words':'Hide words'}
+  qs('#pp-roll').addEventListener('click',roll);
+  qs('#pp-hide').addEventListener('click',function(){hidden=!hidden;inp.disabled=!hidden;inp.placeholder=hidden?'word-word-word-word':'Hide the words first';if(hidden)inp.focus();draw()});
+  inp.addEventListener('keydown',function(e){e.stopPropagation()});
+  inp.addEventListener('input',function(){var m=qs('#pp-m');if(inp.value.trim().toLowerCase()===cur.join('-')){m.className='msg good';m.textContent='Perfect recall. You can remember it and a hacker cannot guess it.';if(!won){won=true;award('phrase',15,'Passphrase')}}else{m.className='msg';m.textContent=''}});
+  roll();
+})();
+/* ---------- 2FA ---------- */
+(function(){
+  var on=false,code='',left=30,hid=qs('#tf-code'),m=qs('#tf-m'),f={};
+  function gen(){code=String(Math.floor(Math.random()*900000)+100000);left=30;qs('#tf-c').textContent=code}
+  function tick(){left--;if(left<=0)gen();qs('#tf-s').textContent='Refreshes in '+left+' s'}
+  gen();setInterval(tick,1000);
+  function mode(v){on=v;qs('#tf-on').classList.toggle('on',v);qs('#tf-off').classList.toggle('on',!v);hid.hidden=!v;m.textContent='';m.className='msg'}
+  qs('#tf-off').addEventListener('click',function(){mode(false)});qs('#tf-on').addEventListener('click',function(){mode(true)});
+  qs('#tf-att').addEventListener('click',function(){if(!on){m.className='msg bad';m.textContent='The attacker is in. Mail, saved passwords, photos, and password resets for your other accounts.';return}
+    var v=qs('#tf-in').value.trim();m.className='msg good';m.textContent='Blocked. The attacker has your password but not your phone, so the code is wrong.';f.block=1;chk()});
+  qs('#tf-me').addEventListener('click',function(){if(!on){m.className='msg';m.textContent='Signed in. Turn two-factor on to see the difference.';return}
+    if(qs('#tf-in').value.trim()===code){m.className='msg good';m.textContent='Welcome back. You had the phone, so the code matched.';f.me=1;chk()}else{m.className='msg bad';m.textContent='Wrong code. Read the 6 digits shown on the phone.'}});
+  qs('#tf-in').addEventListener('keydown',function(e){e.stopPropagation()});
+  function chk(){if(f.block&&f.me)award('2fa',20,'Two-factor')}
+  mode(false);
+})();
+/* ---------- CHECKUP ---------- */
+(function(){
+  var st={pw:0,tf:0,rec:0,dev:0};
+  var I=[['pw','Password: ali2008','Weak and easy to guess','Change'],['tf','Two-step verification','Off','Turn on'],['rec','Recovery email and phone','Not set','Add'],['dev','Unknown device sign-in','Windows PC, far away','Remove']];
+  var box=qs('#sc2-box'),l=qs('#sc2-l');
+  function draw(){l.innerHTML=I.map(function(i){var k=i[0],ok=st[k];return '<div class="audit '+(ok?'ok':'bad')+'"><span><b>'+i[1]+'</b><small>'+(ok?'Fixed':i[2])+'</small></span>'+(ok?ic('check'):'<button class="btn" data-k="'+k+'">'+i[3]+'</button>')+'</div>'}).join('');
+    var n=Object.keys(st).filter(function(k){return st[k]}).length,p=n*25;qs('#sc2-r').style.setProperty('--p',p);qs('#sc2-n').textContent=p+'%';var m=qs('#sc2-m');m.className='msg '+(p===100?'good':'');m.textContent=p===100?'Fully protected.':(4-n)+' problem'+(4-n>1?'s':'')+' left.';if(p===100)award('checkup',20,'Security checkup')}
+  l.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');
+    if(k==='pw'){box.innerHTML='<label for="sc2-p" class="hint">New password or passphrase</label><input type="text" id="sc2-p" class="pwin" autocomplete="off" spellcheck="false"><p class="msg" id="sc2-pm"></p><button class="btn primary" id="sc2-s" style="margin-top:.4rem">Save password</button>';var pi=qs('#sc2-p');pi.addEventListener('keydown',function(ev){ev.stopPropagation()});pi.addEventListener('input',function(){var x=crackSec(pi.value),pm=qs('#sc2-pm');pm.className='msg '+(x>3.15e9?'good':'bad');pm.textContent=pi.value?fmtSec(x)+' to crack':''});
+      qs('#sc2-s').addEventListener('click',function(){if(crackSec(pi.value)>3.15e9){st.pw=1;box.innerHTML='';draw()}else{qs('#sc2-pm').className='msg bad';qs('#sc2-pm').textContent='Needs to take over 100 years to crack. Use four random words.'}})}
+    else{st[k]=1;box.innerHTML='';draw()}});
+  draw();
+})();
+
+
+/* ---------- PHISH FLAGS ---------- */
+(function(){
+  var F={sender:['Sender address','The name says Banglapay but the domain is banglapay-secure.example. Real companies use their own exact domain.'],subject:['Urgency and threats','Scammers rush you so you do not think. Real banks do not threaten to close accounts in 24 hours.'],greet:['Generic greeting','"Dear Customer" means a mass email. Your real bank uses your name.'],cred:['Asks for secrets','No genuine bank asks for your password or PIN by email. Ever.'],spell:['Spelling mistakes','"Imediatly" and "do the needful" suggest a careless or foreign mass mailer.'],link:['Suspicious link','The button goes to banglapay-verify.example, not the official site.'],attach:['Dangerous attachment','A file ending .pdf.exe is a program disguised as a PDF. Never open it.']};
+  var found={},e=qs('#ph-e'),L=qs('#ph-l'),m=qs('#ph-m');
+  e.addEventListener('click',function(ev){var h=ev.target.closest('.hot');if(!h)return;var k=h.getAttribute('data-f');
+    if(k==='ok'){h.classList.add('okp');m.className='msg';m.textContent='That part looks normal. A date or company footer proves nothing either way.';return}
+    if(found[k])return;found[k]=1;h.classList.add('found');var n=Object.keys(found).length;qs('#ph-n').textContent=n+' / 7';
+    if(n===1)L.innerHTML='';L.insertAdjacentHTML('beforeend','<div class="flagrow"><b>'+F[k][0]+'</b><span>'+F[k][1]+'</span></div>');
+    m.className='msg'+(n===7?' good':'');m.textContent=n===7?'All seven found. When in doubt, do not click: open the official site yourself.':'';if(n===7)award('phish',20,'Phishing spotter')});
+})();
+/* ---------- LINK DETECTIVE ---------- */
+(function(){
+  var D=[['Google','google.com','"Reset your password"','https://accounts.google.com.','security-check.example','/reset',0,'Everything before security-check.example is just decoration. The owner is security-check.example, not Google.'],['ExamplePost','examplepost.example','"Track your parcel"','https://tracking.','examplepost.example','/parcel/BD48',1,'The owner is examplepost.example, matching the official site. Subdomains like tracking. are fine.'],['ExamplePost','examplepost.example','"Claim your reward"','http://','examplepost-rewards.example','/win',0,'Adding a word with a dash makes a different website. Rewards you never entered for are always a trap.'],['ExampleBank','examplebank.example','"Log in to view your statement"','https://www.','examp1ebank.example','/login',0,'Look closely: the l in examplebank was swapped for the number 1. Lookalike spellings are a classic trick.'],['ExampleBank','examplebank.example','"Download your statement"','https://','examplebank.example','/statements',1,'The domain matches the official one exactly and the connection uses https.']];
+  var i=0,sc=0,shown=false,lock=false;
+  function show(){var d=D[i];shown=false;lock=false;qs('#lk-n').textContent='Link '+(i+1)+' of '+D.length;qs('#lk-s').textContent='Correct: '+sc;qs('#lk-c').innerHTML='Message from <b>'+d[0]+'</b>. Official site: <span class="mono">'+d[1]+'</span><br>Link text: <b>'+esc(d[2])+'</b>';qs('#lk-u').hidden=true;qs('#lk-m').textContent='';qs('#lk-m').className='msg';qs('#lk-show').disabled=false}
+  qs('#lk-show').addEventListener('click',function(){var d=D[i],u=qs('#lk-u');u.hidden=false;u.innerHTML=esc(d[3])+'<b>'+esc(d[4])+'</b>'+esc(d[5]);shown=true;qs('#lk-show').disabled=true});
+  qs('[aria-label="Fake link detective"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;var d=D[i],m=qs('#lk-m');
+    if(!shown){m.className='msg bad';m.textContent='Check the real address first. That is the whole skill.';return}lock=true;var ok=+b.getAttribute('data-a')===d[6];if(ok)sc++;
+    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Correct. ':'Not quite. ')+d[7]+' <button class="btn" id="lk-x" style="margin-left:.4rem">'+(i<D.length-1?'Next link':'Finish')+'</button>';
+    qs('#lk-x').addEventListener('click',function(){if(i<D.length-1){i++;show()}else{qs('#lk-c').textContent='You judged '+sc+' of '+D.length+' correctly.';qs('#lk-u').hidden=true;qs('#lk-show').hidden=true;m.className='msg good';m.innerHTML=(sc>=4?'Sharp eyes. ':'Practise reading the domain. ')+'<button class="btn" id="lk-a" style="margin-left:.4rem">Again</button>';if(sc>=4)award('links',15,'Link detective');qs('#lk-a').addEventListener('click',function(){i=0;sc=0;qs('#lk-show').hidden=false;show()})}})});
+  show();
+})();
+/* ---------- SCAM MESSAGES ---------- */
+(function(){
+  var M=[['Unknown number','Congratulations! You won 50,000 Taka in the Dhaka Lucky Draw. Send your bKash PIN to claim your prize.',0,'You never entered a draw, and nobody legitimate asks for your PIN.'],['ExampleBank','Your OTP is 482913. Do not share this code with anyone. It expires in 5 minutes.',1,'You just asked to sign in, it asks for nothing, and it warns you not to share it. Never read an OTP out to a caller.'],['Unknown number','Hi, it\'s your cousin. I lost my phone, this is my new number. Send 5,000 Taka urgently, I will explain later.',0,'Impersonation plus urgency. Call the old number or ask a question only your cousin could answer.'],['ExamplePost','Your parcel is held. Pay 99 Taka at http://examplepost-fee.example to release it.',0,'A small fee and a lookalike link. Go to the official site yourself.'],['Mr. Karim','Class reminder: Chemistry practical moved to 10 AM tomorrow. Bring your lab coat.',1,'Known sender, useful information, and no request for money or secrets.'],['Unknown number','We are hiring! Earn 20,000 Taka a day from home. Pay a 1,000 Taka registration fee to start.',0,'Real jobs never charge you to start, and no easy job pays this much.']];
+  var i=0,sc=0,lock=false;
+  function show(){var m=M[i];lock=false;qs('#sm-n').textContent='Message '+(i+1)+' of '+M.length;qs('#sm-s').textContent='Correct: '+sc;qs('#sm-b').innerHTML='<small>'+esc(m[0])+'</small>'+esc(m[1]);qs('#sm-m').textContent='';qs('#sm-m').className='msg'}
+  qs('[aria-label="Real or scam message"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;lock=true;var m=M[i],ok=+b.getAttribute('data-a')===m[2],o=qs('#sm-m');if(ok)sc++;
+    o.className='msg '+(ok?'good':'bad');o.innerHTML=(ok?'Correct. ':'Not quite. ')+m[3]+' <button class="btn" id="sm-x" style="margin-left:.4rem">'+(i<M.length-1?'Next':'Finish')+'</button>';
+    qs('#sm-x').addEventListener('click',function(){if(i<M.length-1){i++;show()}else{qs('#sm-b').textContent='You judged '+sc+' of '+M.length+' correctly.';o.className='msg good';o.innerHTML=(sc>=5?'Scam-proof. ':'Slow down and look for pressure and requests for money or secrets. ')+'<button class="btn" id="sm-a" style="margin-left:.4rem">Again</button>';if(sc>=5)award('scammsg',15,'Scam messages');qs('#sm-a').addEventListener('click',function(){i=0;sc=0;show()})}})});
+  show();
+})();
+
+
+/* ---------- UPDATES + SECURITY ---------- */
+(function(){
+  var U=['Security update for Windows','Update for Microsoft Defender','Cumulative update (monthly)'];
+  var f={},busy=false;
+  function chk(){qsa('#up-todo li').forEach(function(li){li.classList.toggle('done',!!f[li.getAttribute('data-f')])});if(f.chk&&f.rst&&f.scan)award('updates',20,'Update and scan')}
+  qs('#up-l').innerHTML=U.map(function(u,i){return '<div class="updrow"><span>'+u+'</span><div class="meter"><i id="up-b'+i+'"></i></div></div>'}).join('');
+  qs('#up-go').addEventListener('click',function(){if(busy||f.chk)return;busy=true;qs('#up-go').disabled=true;qs('#up-st').className='msg';qs('#up-st').textContent='Downloading and installing ...';
+    U.forEach(function(u,i){setTimeout(function(){qs('#up-b'+i).style.width='100%'},300+i*1100)});
+    setTimeout(function(){busy=false;f.chk=1;qs('#up-st').className='msg bad';qs('#up-st').textContent='Restart required to finish installing.';qs('#up-rs').hidden=false;chk()},300+U.length*1100)});
+  qs('#up-rs').addEventListener('click',function(){var rb=qs('#up-rb');rb.classList.add('on');var n=0;qs('#up-rbt').textContent='Restarting ... save your work first next time';setTimeout(function(){rb.classList.remove('on');f.rst=1;qs('#up-rs').hidden=true;qs('#up-st').className='msg good';qs('#up-st').textContent='You are up to date.';chk()},2400)});
+  var FILES=['C:\\Windows\\System32\\drivers\\etc','C:\\Users\\Student\\Documents\\Notes.docx','C:\\Users\\Student\\Pictures\\Lab-photo.jpg','C:\\Program Files\\Browser\\app.dll','C:\\Users\\Student\\Downloads\\FreeReader-setup.exe','C:\\Users\\Student\\Desktop\\Report.docx'];
+  var sbusy=false;
+  qs('#av-go').addEventListener('click',function(){if(sbusy)return;sbusy=true;qs('#av-t').innerHTML='';qs('#av-m').style.width='0';var p=0,iv=setInterval(function(){p+=4;qs('#av-m').style.width=Math.min(p,100)+'%';qs('#av-f').textContent='Scanning '+FILES[Math.floor(p/100*FILES.length*0.999)%FILES.length];
+      if(p>=100){clearInterval(iv);qs('#av-f').textContent='';sbusy=false;qs('#av-st').className='msg bad';qs('#av-st').textContent='1 threat found.';
+        qs('#av-t').innerHTML='<div class="threat"><b>Trojan:Win32/FakeInstaller</b><span class="hint" style="color:var(--ink)">C:\\Users\\Student\\Downloads\\FreeReader-setup.exe</span><div class="row"><button class="btn primary" data-t="rm">Remove</button><button class="btn" data-t="al">Allow on device</button></div></div>'}},120)});
+  qs('#av-t').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.getAttribute('data-t')==='rm'){qs('#av-t').innerHTML='';qs('#av-st').className='msg good';qs('#av-st').textContent='Threat removed. Your device is protected.';f.scan=1;chk()}else{qs('#av-st').className='msg bad';qs('#av-st').textContent='Never allow a threat. Choose Remove.'}});
+  chk();
+})();
+/* ---------- DISASTER DAY ---------- */
+(function(){
+  var S=[['No backup'],['USB drive in my laptop bag'],['Cloud copy + USB drive at home']];
+  var D=[['Laptop stolen from a bus',[0,0,1],['Everything on the laptop is gone.','The USB was in the same bag, so it was stolen too.','The cloud copy is untouched.']],['Laptop dropped, disk broken',[0,1,1],['The only copy was on the broken disk.','The USB drive was not damaged.','Cloud and USB both fine.']],['Ransomware locks every file',[0,1,1],['Files are locked and you cannot open them.','The USB was unplugged, so it was not infected.','Restore an earlier version from the cloud.']],['Bag lost with laptop and USB',[0,0,1],['Nothing left.','Laptop and USB were together. Both gone.','The cloud and the USB at home survive.']]];
+  var cur=0,ran={};
+  qs('#ds-s').innerHTML=S.map(function(s,i){return '<button class="btn'+(i===0?' on':'')+'" data-s="'+i+'">'+s[0]+'</button>'}).join('');
+  function draw(){qs('#ds-l').innerHTML=D.map(function(d,i){var r=ran[cur+'-'+i];return '<div class="drow'+(r===undefined?'':r?' safe':' lost')+'"><span><b>'+d[0]+'</b></span>'+(r===undefined?'<button class="btn" data-d="'+i+'">Trigger</button>':'<span class="chip '+(r?'ok':'no')+'">'+(r?'File survives':'File lost')+'</span>')+(r===undefined?'':'<span class="why">'+d[2][cur]+'</span>')+'</div>'}).join('');
+    var all=[0,1,2,3].every(function(i){return ran['2-'+i]!==undefined});var m=qs('#ds-m');
+    if(all){m.className='msg good';m.textContent='With a cloud copy and a USB at home, nothing took your assignment. That is the 3-2-1 idea.';award('disaster',15,'Disaster day')}else{m.className='msg';m.textContent='Try each disaster with each backup strategy. Then run all four with the cloud and USB option.'}}
+  qs('#ds-s').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.getAttribute('data-s');qsa('#ds-s .btn').forEach(function(x){x.classList.toggle('on',x===b)});draw()});
+  qs('#ds-l').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;var i=+b.getAttribute('data-d');ran[cur+'-'+i]=D[i][1][cur];draw()});
+  draw();
+})();
+/* ---------- PRIVACY ---------- */
+(function(){
+  var st={ph:1,bd:1,lc:1,fd:1,p:'pub',m:'all'};
+  function draw(){var risk=0;[st.ph,st.bd,st.lc,st.fd].forEach(function(x){if(x)risk++});if(st.p==='pub')risk++;if(st.m==='all')risk++;
+    var h='<div class="row"><div class="av">AR</div><div><b>Ayesha R.</b><br><span class="hint">Stranger\'s view</span></div></div>';
+    h+='<div class="line'+(st.p==='pub'?' risk':'')+'">'+(st.p==='pub'?'Posts visible: "Outside my college gate this morning"':'Posts hidden. Only friends can see them.')+'</div>';
+    h+='<div class="line'+(st.lc?' risk':'')+'">'+(st.lc?(st.p==='pub'?'Location on posts: Barishal University Road':'Location is added to posts, but only friends see them'):'No location on posts.')+'</div>';
+    h+='<div class="line'+(st.ph?' risk':'')+'">'+(st.ph?'Phone: 017XX-XXXXXX':'Phone number hidden')+'</div>';
+    h+='<div class="line'+(st.bd?' risk':'')+'">'+(st.bd?'Birthday: 12 March 2005':'Birthday hidden')+'</div>';
+    h+='<div class="line'+(st.fd?' risk':'')+'">'+(st.fd?'Anyone with her number can find this profile':'Cannot be found by phone number')+'</div>';
+    h+='<div class="line'+(st.m==='all'?' risk':'')+'">'+(st.m==='all'?'Any stranger can send her messages':'Only friends can message her')+'</div>';
+    qs('#pv-v').innerHTML=h;var safe=6-risk,p=Math.round(safe/6*100);qs('#pv-r').style.setProperty('--p',p);qs('#pv-n').textContent=p+'%';var m=qs('#pv-msg');m.className='msg '+(p===100?'good':'');
+    m.textContent=p===100?'Locked down. Friends still see everything; strangers see almost nothing.':risk+' risky setting'+(risk>1?'s':'')+' left. Red lines are what a stranger can use.';if(p===100)award('privacy',15,'Privacy settings')}
+  qsa('[aria-label="Social media privacy"] .tg-btn').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k'),on=b.classList.toggle('on');b.setAttribute('aria-checked',on);st[k]=on?1:0;draw()})});
+  qs('#pv-p').addEventListener('change',function(){st.p=this.value;draw()});qs('#pv-m').addEventListener('change',function(){st.m=this.value;draw()});
+  draw();
+})();
+
+
+/* ---------- RIBBON ---------- */
+(function(){
+  var T={Home:[['Clipboard','Cut, Copy, Paste'],['Font','Bold, italic, underline, size, colour'],['Paragraph','Bullets, alignment, line spacing'],['Styles','Headings and normal text']],Insert:[['Pages','Cover page, page break'],['Tables','Insert a table'],['Illustrations','Pictures and shapes'],['Header and footer','Page numbers']],Layout:[['Page setup','Margins, orientation, size'],['Paragraph','Spacing before and after'],['Arrange','Position pictures']],References:[['Table of contents','Auto-built contents page'],['Citations and bibliography','Sources and reference list'],['Captions','Label tables and figures']],Review:[['Proofing','Spelling and grammar, word count'],['Comments','Notes in the margin'],['Tracking','Track changes']],View:[['Views','Print layout, read mode'],['Zoom','Make the page bigger or smaller'],['Show','Ruler, navigation pane']]};
+  var Q=[['Add page numbers','Insert'],['Insert a table of contents','References'],['Check the word count','Review'],['Make text bold','Home'],['Change the page margins','Layout'],['Zoom in on the page','View']];
+  var tabs=qs('#rb-t'),body=qs('#rb-b'),cur='Home',qi=0,sc=0,order=shuffle(Q);
+  tabs.innerHTML=Object.keys(T).map(function(k){return '<button data-t="'+k+'" class="'+(k==='Home'?'on':'')+'">'+k+'</button>'}).join('');
+  function draw(){qsa('button',tabs).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===cur)});body.innerHTML=T[cur].map(function(g){return '<div class="rb-g"><b>'+g[0]+'</b><span>'+g[1]+'</span></div>'}).join('');pop(body)}
+  function q(){qs('#rb-q').innerHTML=qi<order.length?'Where do you find: <b>'+order[qi][0]+'</b>?':'All six found.';qs('#rb-s').textContent=sc+' / '+order.length}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.getAttribute('data-t');cur=t;draw();if(qi>=order.length)return;var m=qs('#rb-m');
+    if(t===order[qi][1]){sc++;qi++;m.className='msg good';m.textContent='Correct.';q();if(qi>=order.length){m.textContent='All six found. You know your way around the ribbon.';award('ribbon',15,'Ribbon explorer')}}else{m.className='msg bad';m.textContent='Not under '+t+'. Peek at the other tabs.'}});
+  draw();q();
+})();
+/* ---------- SAVE AS ---------- */
+(function(){
+  var F=[['Desktop',0],['Documents',0],['Documents / Physics',1],['Documents / Assignments',2],['Downloads',0]];
+  var cur=0,l=qs('#sv-f'),n=qs('#sv-n'),done=false;
+  var C=[['Folder is Documents / Assignments',function(){return cur===3}],['Name is clear, not "Document1"',function(){var v=n.value.trim();return v.length>=6&&!/^(document\d*|untitled\d*|new)/i.test(v)}],['Type is Word Document (.docx)',function(){return qs('#sv-t').value==='docx'}]];
+  l.innerHTML=F.map(function(f,i){return '<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+ic('folder',16)+f[0]+'</button>'}).join('');
+  var ck=qs('#sv-c');ck.innerHTML=C.map(function(c){return '<div>'+ic('check')+'<span>'+c[0]+'</span></div>'}).join('');
+  function upd(){C.forEach(function(c,i){ck.children[i].classList.toggle('pass',c[1]())})}
+  l.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.getAttribute('data-i');qsa('button',l).forEach(function(x){x.classList.toggle('on',x===b)});upd()});
+  n.addEventListener('input',upd);qs('#sv-t').addEventListener('change',upd);
+  qs('#sv-b').addEventListener('click',function(){var m=qs('#sv-m');upd();var bad=C.filter(function(c){return !c[1]()});
+    if(bad.length){m.className='msg bad';m.textContent='Not yet: '+bad[0][0].toLowerCase()+'.';return}
+    m.className='msg good';m.textContent='Saved as '+n.value.trim()+'.docx in Documents / Assignments. Now press Ctrl + S every few minutes.';if(!done){done=true;award('saveas',10,'Saved properly')}});
+  upd();
+})();
+/* ---------- FORMAT LAB ---------- */
+(function(){
+  var ed=qs('#fm-ed'),f={},saved=null,ls='1.35';
+  function inEd(n){return n&&ed.contains(n)}
+  document.addEventListener('selectionchange',function(){var s=getSelection();if(s.rangeCount&&inEd(s.anchorNode))saved=s.getRangeAt(0).cloneRange()});
+  function restore(){if(!saved)return;var s=getSelection();s.removeAllRanges();s.addRange(saved)}
+  function exec(c,v){ed.focus();restore();try{document.execCommand('styleWithCSS',false,true)}catch(e){}document.execCommand(c,false,v||null);scan()}
+  qs('#fm-t').addEventListener('mousedown',function(e){var b=e.target.closest('button');if(b){e.preventDefault();exec(b.getAttribute('data-c'))}});
+  qs('#fm-font').addEventListener('change',function(){if(this.value)exec('fontName',this.value);this.selectedIndex=0});
+  qs('#fm-size').addEventListener('change',function(){if(this.value)exec('fontSize',this.value);this.selectedIndex=0});
+  qs('#fm-ls').addEventListener('change',function(){ls=this.value;ed.style.lineHeight=ls;scan()});
+  function scan(){var h=ed.innerHTML,first=ed.firstElementChild;
+    f.bold=!!(first&&(/<(b|strong)\b|font-weight:\s*(bold|700)/i.test(first.innerHTML+first.getAttribute('style'))||first.querySelector('b,strong')));
+    f.center=!!(first&&/center/i.test(first.getAttribute('style')||first.getAttribute('align')||''));
+    f.font=/font-family|<font[^>]*face/i.test(h);f.list=ed.querySelectorAll('li').length>=2;f.space=ls==='1.8';
+    var n=0;qsa('#fm-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)n++});qs('#fm-p').textContent=n+' / 5';if(n===5)award('format',20,'Formatting lab')}
+  ed.addEventListener('input',scan);ed.addEventListener('keyup',scan);ed.addEventListener('keydown',function(e){e.stopPropagation()});
+  ed.style.lineHeight=ls;scan();
+})();
+/* ---------- SPELL ---------- */
+(function(){
+  var P=['Our chemistry teacher gave us an ',['asignment','assignment',['assignmnet','assignment','assingment'],1],' about acids. We must submit it ',['befor','before',['before','beefore','bifor'],1],' Friday. The ',['labratory','laboratory',['laboratory','labortory','labrotory'],1],' report should include a clear ',['tabel','table',['tabel','table','tabble'],1],' of results. I ',['wont','won\'t',['wont','won\'t','wount'],1],' forget to put ',['there','their',['there','their','they\'re'],0],' names on the cover page, and I got the data ',['form','from',['form','from','farm'],0],' the lab.'];
+  var items=[],html='',id=0;P.forEach(function(p){if(typeof p==='string')html+=esc(p);else{items.push({k:id,w:p[0],c:p[1],o:p[2],red:p[3],fixed:0});html+='<span class="'+(p[3]?'sp-e':'sp-s')+'" data-k="'+id+'">'+esc(p[0])+'</span>';id++}});
+  var d=qs('#sp-d');d.innerHTML=html;
+  function prog(){var n=items.filter(function(x){return x.fixed}).length;qs('#sp-n').textContent=n+' / '+items.length+' fixed';var redLeft=items.filter(function(x){return x.red&&!x.fixed}).length,m=qs('#sp-m');
+    if(n===items.length){m.className='msg good';m.textContent='All fixed. Spell check caught five; your eyes caught two. Always proofread before submitting.';award('spell',15,'Proofreading')}else if(!redLeft){m.className='msg';m.textContent='Spell check shows no more errors. But "there" and "form" are real words, so it cannot tell they are wrong. Read the sentences and tap them.'}}
+  d.addEventListener('click',function(e){var sp=e.target.closest('[data-k]');if(!sp)return;var it=items[+sp.getAttribute('data-k')];if(it.fixed)return;
+    var box=qs('#sp-s');box.innerHTML=it.o.map(function(o){return '<button class="btn" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join('');
+    qsa('button',box).forEach(function(b){b.addEventListener('click',function(){var m=qs('#sp-m');if(b.getAttribute('data-o')===it.c){it.fixed=1;sp.textContent=it.c;sp.className='sp-ok';sp.removeAttribute('data-k');box.innerHTML='<span class="hint">Fixed.</span>';m.className='msg good';m.textContent='Correct.';prog()}else{m.className='msg bad';m.textContent='Not that spelling. Try another suggestion.'}})})});
+  prog();
+})();
+
+
+/* ---------- HEADINGS ---------- */
+(function(){
+  var L=[['Acids and Bases','T'],['Introduction','H1'],['Acids taste sour and turn blue litmus red.','N'],['What is an acid?','H2'],['An acid releases hydrogen ions in water.','N'],['What is a base?','H2'],['Experiment results','H1'],['We tested five household liquids with litmus paper.','N']];
+  var cur=L.map(function(){return 'N'}),box=qs('#hd-d'),checked=false;
+  var NM={N:'Normal',T:'Title',H1:'Heading 1',H2:'Heading 2'};
+  function draw(){box.innerHTML=L.map(function(l,i){return '<div class="hd-l" data-i="'+i+'"><span class="tx st-'+cur[i]+'">'+esc(l[0])+'</span><select data-i="'+i+'" aria-label="Style for line '+(i+1)+'">'+['N','T','H1','H2'].map(function(k){return '<option value="'+k+'"'+(cur[i]===k?' selected':'')+'>'+NM[k]+'</option>'}).join('')+'</select></div>'}).join('');
+    qs('#hd-n').innerHTML=L.map(function(l,i){var k=cur[i];return k==='N'?'':'<div style="margin-left:'+(k==='H2'?18:k==='H1'?9:0)+'px;font-weight:'+(k==='T'?700:500)+'">'+esc(l[0])+'</div>'}).join('')||'<span class="hint">Empty. Give some lines a heading style.</span>'}
+  box.addEventListener('change',function(e){var s=e.target.closest('select');if(!s)return;cur[+s.getAttribute('data-i')]=s.value;draw()});
+  qs('#hd-c').addEventListener('click',function(){var bad=0;draw();qsa('.hd-l',box).forEach(function(r,i){var ok=cur[i]===L[i][1];if(!ok)bad++;r.classList.add(ok?'good':'bad')});var m=qs('#hd-m');
+    if(!bad){m.className='msg good';m.textContent='Perfect structure. The navigation pane now shows a clean outline, and Word could build a contents page from it.';award('headings',20,'Headings and styles')}else{m.className='msg bad';m.textContent=bad+' line'+(bad>1?'s':'')+' wrong. The title is the document name, Heading 1 is a main section, Heading 2 is a part of a section.'}});
+  draw();
+})();
+/* ---------- LISTS ---------- */
+(function(){
+  var kind='none',t=qs('#ls-t'),p=qs('#ls-p');
+  function draw(){var lines=t.value.split('\n').filter(function(x){return x.trim()});var items=lines.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');p.innerHTML=kind==='ul'?'<ul style="margin:.2rem 0 .2rem 1.2rem;padding:0">'+items+'</ul>':kind==='ol'?'<ol style="margin:.2rem 0 .2rem 1.3rem;padding:0">'+items+'</ol>':lines.map(esc).join('<br>')}
+  t.addEventListener('input',draw);t.addEventListener('keydown',function(e){e.stopPropagation()});
+  qs('[aria-label="Bullets and numbering"]').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;kind=b.getAttribute('data-k');qsa('[data-k]',this).forEach(function(x){x.classList.toggle('on',x===b)});draw()});
+  draw();
+  var Q=[['Items to pack for the lab: goggles, gloves, apron.','ul','The order does not matter, so bullets.'],['How to light a Bunsen burner, step by step.','ol','The steps must be done in order, so numbers.'],['Explain in two sentences why the sky is blue.','p','An explanation reads better as a normal paragraph.'],['Ranking the five fastest runners in the class.','ol','A ranking has an order, so numbers.'],['Topics covered in this term\'s syllabus.','ul','Topics have no order. Use bullets.']];
+  var i=0,sc=0,lock=false;
+  function show(){lock=false;qs('#ls-s').textContent=(i+1)+' of '+Q.length+' · '+sc+' right';qs('#ls-q').textContent=Q[i][0];qs('#ls-m').textContent='';qs('#ls-m').className='msg'}
+  qs('[aria-label="Bullets and numbering"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;lock=true;var ok=b.getAttribute('data-a')===Q[i][1],m=qs('#ls-m');if(ok)sc++;
+    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+Q[i][2]+' <button class="btn" id="ls-x" style="margin-left:.4rem">'+(i<Q.length-1?'Next':'Finish')+'</button>';
+    qs('#ls-x').addEventListener('click',function(){if(i<Q.length-1){i++;show()}else{qs('#ls-q').textContent='You chose correctly '+sc+' of '+Q.length+' times.';m.className='msg good';m.innerHTML='<button class="btn" id="ls-a">Again</button>';if(sc>=4)award('lists',10,'Lists');qs('#ls-a').addEventListener('click',function(){i=0;sc=0;show()})}})});
+  show();
+})();
+/* ---------- TABLE ---------- */
+(function(){
+  var R=0,C=0,hdr=false,g=qs('#tb-g'),box=qs('#tb-t'),h='';
+  for(var r=1;r<=5;r++)for(var c=1;c<=6;c++)h+='<button data-r="'+r+'" data-c="'+c+'" aria-label="'+c+' columns by '+r+' rows"></button>';
+  g.innerHTML=h;
+  g.addEventListener('mouseover',function(e){var b=e.target.closest('button');if(!b)return;var r=+b.getAttribute('data-r'),c=+b.getAttribute('data-c');qs('#tb-h').textContent='Pick a size: '+c+' x '+r;qsa('button',g).forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-r')<=r&&+x.getAttribute('data-c')<=c)})});
+  g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;R=+b.getAttribute('data-r');C=+b.getAttribute('data-c');build(true)});
+  function build(fresh){var old=[];if(!fresh)qsa('#tb-t td').forEach(function(td){old.push(td.textContent)});
+    var oldC=fresh?0:+box.getAttribute('data-c'),html='<table class="wtab'+(hdr?' hdr':'')+'">';
+    for(var r=0;r<R;r++){html+='<tr>';for(var c=0;c<C;c++){var v=(!fresh&&c<oldC&&old[r*oldC+c])||'';html+='<td contenteditable="true">'+esc(v)+'</td>'}html+='</tr>'}
+    box.innerHTML=R?html+'</table>':'<span class="hint">No table yet. Pick a size on the left.</span>';box.setAttribute('data-c',C);chk()}
+  box.addEventListener('keydown',function(e){e.stopPropagation()});box.addEventListener('input',chk);
+  qs('#tb-r').addEventListener('click',function(){if(R){R++;build(false)}});qs('#tb-c').addEventListener('click',function(){if(C&&C<8){C++;build(false)}});
+  qs('#tb-hd').addEventListener('click',function(){hdr=!hdr;qs('#tb-hd').textContent='Header row: '+(hdr?'on':'off');var t=qs('#tb-t .wtab');if(t)t.classList.toggle('hdr',hdr);chk()});
+  qs('#tb-x').addEventListener('click',function(){R=0;C=0;build(true)});
+  function chk(){var f={};f.size=R>=4&&C>=3;f.hdr=hdr&&R>0;var n=0;qsa('#tb-t td').forEach(function(td){if(td.textContent.trim())n++});f.fill=n>=6;var k=0;
+    qsa('#tb-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)k++});if(k===3)award('table',15,'Table builder')}
+  chk();
+})();
+/* ---------- PICTURE ---------- */
+(function(){
+  var st={w:100,a:'left',wrap:0,cap:0},f={},pic=qs('#pc-i');
+  function draw(){pic.style.width=st.w+'%';pic.classList.toggle('sq',!!st.wrap);pic.style.margin=st.wrap?'':(st.a==='center'?'.3rem auto':st.a==='right'?'.3rem 0 .3rem auto':'.3rem auto .3rem 0');qs('#pc-c').hidden=!st.cap;qs('#pc-wv').textContent=st.w;
+    qs('#pc-wrap').textContent='Text wrapping: '+(st.wrap?'square':'in line');qs('#pc-cap').textContent=st.cap?'Remove caption':'Add caption';
+    f.size=st.w<=50;f.center=!st.wrap&&st.a==='center';f.cap=!!st.cap;f.alt=qs('#pc-alt').value.trim().length>=15;
+    var k=0;qsa('#pc-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)k++});if(k===4)award('picture',15,'Picture layout')}
+  qs('#pc-w').addEventListener('input',function(){st.w=+this.value;draw()});
+  qs('[aria-label="Pictures and layout"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b){st.a=b.getAttribute('data-a');draw()}});
+  qs('#pc-wrap').addEventListener('click',function(){st.wrap=!st.wrap;draw()});qs('#pc-cap').addEventListener('click',function(){st.cap=!st.cap;draw()});
+  qs('#pc-alt').addEventListener('input',draw);qs('#pc-alt').addEventListener('keydown',function(e){e.stopPropagation()});
+  draw();
+})();
+/* ---------- PAGE NUMBERS ---------- */
+(function(){
+  var p1=qs('#pn-1'),p2=qs('#pn-2');
+  function mk(p,n,show,pos){var old=qsa('.pn,.hd',p);old.forEach(function(x){x.remove()});var h=qs('#pn-h').value.trim();
+    if(h&&!(n===1&&qs('#pn-f').checked))p.insertAdjacentHTML('beforeend','<div class="hd">'+esc(h)+'</div>');
+    if(show&&pos!=='none'){var sty=pos==='bc'?'bottom:.5rem;left:0;right:0;text-align:center':pos==='br'?'bottom:.5rem;right:1rem':'top:.5rem;right:1rem';p.insertAdjacentHTML('beforeend','<div class="pn" style="'+sty+'">'+n+'</div>')}}
+  function draw(){var pos=qs('#pn-p').value,first=qs('#pn-f').checked;mk(p1,1,!first,pos);mk(p2,2,true,pos);
+    var f={pos:pos==='bc',hdr:qs('#pn-h').value.trim().length>=3,first:first&&pos!=='none'},k=0;
+    qsa('#pn-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)k++});if(k===3)award('pagenum',15,'Header and page numbers')}
+  ['#pn-p','#pn-f'].forEach(function(s){qs(s).addEventListener('change',draw)});qs('#pn-h').addEventListener('input',draw);qs('#pn-h').addEventListener('keydown',function(e){e.stopPropagation()});
+  draw();
+})();
+
+
+/* ---------- COVER ---------- */
+(function(){
+  var F=[['cv-t','Acids and Bases in Daily Life'],['cv-s','Chemistry'],['cv-n','Your full name'],['cv-c','HSC Science, Roll 14'],['cv-te','Mr. Karim'],['cv-d','5 December 2026']],font='sans',pg=qs('#cv-p');
+  function v(id,ph){var x=qs('#'+id).value.trim();return x?esc(x):'<span class="ph">'+esc(ph)+'</span>'}
+  function draw(){pg.className='cover'+(font==='serif'?' serif':'');pg.innerHTML='<div><h4>'+v('cv-t',F[0][1])+'</h4><div class="rule"></div><div class="sub">'+v('cv-s',F[1][1])+'</div></div><div class="meta"><b>Submitted by:</b> '+v('cv-n',F[2][1])+'<br><b>Class:</b> '+v('cv-c',F[3][1])+'<br><b>Teacher:</b> '+v('cv-te',F[4][1])+'<br><b>Date:</b> '+v('cv-d',F[5][1])+'</div>';
+    var n=F.filter(function(f){return qs('#'+f[0]).value.trim()}).length,m=qs('#cv-m');m.className='msg '+(n===6?'good':'');m.textContent=n===6?'Complete. Title, subject, name, class, teacher and date are all there.':n+' of 6 details filled in.';if(n===6)award('cover',15,'Cover page')}
+  F.forEach(function(f){var e=qs('#'+f[0]);e.addEventListener('input',draw);e.addEventListener('keydown',function(ev){ev.stopPropagation()})});
+  qs('[aria-label="Cover page designer"]').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;font=b.getAttribute('data-f');qsa('[data-f]',this).forEach(function(x){x.classList.toggle('on',x===b)});draw()});
+  draw();
+})();
+/* ---------- TOC ---------- */
+(function(){
+  var H=[['Introduction',1],['Method',1],['Acids',2],['Bases',2],['Results',1],['Conclusion',1]],snap=null,f={};
+  function pages(list){return list.map(function(h,i){return [h[0],h[1],1+Math.floor(i/3)+1]})}
+  function drawH(){qs('#tc-h').innerHTML=H.map(function(h){return '<div class="hd-l"><span class="tx st-'+(h[1]===1?'H1':'H2')+'">'+esc(h[0])+'</span><span class="chip">Heading '+h[1]+'</span></div>'}).join('')}
+  function drawT(){var t=qs('#tc-t');if(!snap){t.innerHTML='<span class="hint">No contents page yet.</span>';qs('#tc-s').innerHTML='';return}
+    t.innerHTML='<h4>Contents</h4>'+snap.map(function(r){return '<div class="toc-r'+(r[1]===2?' l2':'')+'"><span>'+esc(r[0])+'</span><i></i><span>'+r[2]+'</span></div>'}).join('');
+    var stale=JSON.stringify(snap)!==JSON.stringify(pages(H));qs('#tc-s').innerHTML=stale?'<div class="stale"><b>Out of date.</b> The headings changed. Click the table, then choose Update Table.</div>':'';qs('#tc-up').disabled=!stale}
+  function chk(){var k=0;qsa('#tc-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)k++});if(k===3)award('toc',15,'Table of contents')}
+  qs('#tc-ins').addEventListener('click',function(){if(snap)return;snap=pages(H);f.ins=1;drawT();chk()});
+  qs('#tc-a').addEventListener('click',function(){var i=qs('#tc-i'),v=i.value.trim();if(!v||H.length>=10)return;H.splice(H.length-1,0,[v,1]);i.value='';f.add=1;drawH();drawT();chk()});
+  qs('#tc-i').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')qs('#tc-a').click()});
+  qs('#tc-up').addEventListener('click',function(){snap=pages(H);if(f.add)f.upd=1;drawT();chk()});
+  drawH();drawT();
+})();
+/* ---------- CITATIONS ---------- */
+(function(){
+  var ids=['ct-a','ct-y','ct-t','ct-w','ct-u'],touched=false,passed=false,awarded=false;
+  function draw(){var a=qs('#ct-a').value.trim(),y=qs('#ct-y').value.trim(),t=qs('#ct-t').value.trim(),w=qs('#ct-w').value.trim(),u=qs('#ct-u').value.trim();
+    qs('#ct-r').innerHTML=esc(a||'Author, A.')+' ('+esc(y||'Year')+'). <i>'+esc(t||'Title of page')+'</i>. '+esc(w||'Website name')+'. '+esc(u||'URL');
+    var sn=(a.split(',')[0]||'Author').trim();qs('#ct-i').textContent='('+sn+', '+(y||'Year')+')';}
+  ids.forEach(function(id){var e=qs('#'+id);e.addEventListener('input',function(){touched=true;if(passed&&!awarded){awarded=true;award('cite',15,'Citations')}draw()});e.addEventListener('keydown',function(ev){ev.stopPropagation()})});draw();
+  var Q=[['Water boils at 100 degrees Celsius at sea level.',0,'This is common knowledge that nearly everyone accepts, so no citation is needed.'],['Bangladesh\'s population is about 170 million.',1,'Statistics come from a source and change over time, so cite where you found them.'],['"pH is a measure of hydrogen ion concentration," the textbook states.',1,'A direct quote needs quotation marks and a citation.'],['I think the titration experiment was the most interesting part of the term.',0,'Your own opinion is yours. No citation needed.'],['Explaining, in your own words, an idea you read on a website.',1,'A paraphrase is still someone else\'s idea. Cite it.']];
+  var i=0,sc=0,lock=false;
+  function show(){lock=false;qs('#ct-s').textContent=(i+1)+' of '+Q.length+' · '+sc+' right';qs('#ct-q').textContent=Q[i][0];qs('#ct-m').textContent='';qs('#ct-m').className='msg'}
+  qs('[aria-label="Citations and references"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;lock=true;var m=qs('#ct-m'),ok=+b.getAttribute('data-a')===Q[i][1];if(ok)sc++;
+    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+Q[i][2]+' <button class="btn" id="ct-x" style="margin-left:.4rem">'+(i<Q.length-1?'Next':'Finish')+'</button>';
+    qs('#ct-x').addEventListener('click',function(){if(i<Q.length-1){i++;show()}else{qs('#ct-q').textContent='You judged '+sc+' of '+Q.length+' correctly.';m.className='msg good';m.innerHTML=(touched?'':'Edit the reference fields on the left too. ')+'<button class="btn" id="ct-a2" style="margin-left:.4rem">Again</button>';if(sc>=4){passed=true;if(touched&&!awarded){awarded=true;award('cite',15,'Citations')}}qs('#ct-a2').addEventListener('click',function(){i=0;sc=0;show()})}})});
+  show();
+})();
+
+
+/* ---------- STRUCTURE ---------- */
+(function(){
+  var S=[['Introduction','What the topic is and why it matters',80],['Method','What you did, so someone could repeat it',100],['Results','What you found, with a table or chart',120],['Discussion','What the results mean and any problems',150],['Conclusion','A short answer to the question',70],['References','Every source you cited',0]];
+  var order,l=qs('#as-l'),checked=false;
+  function shuf(){do{order=shuffle([0,1,2,3,4,5])}while(order.every(function(x,i){return x===i}));checked=false;draw();qs('#as-msg').textContent=''}
+  function draw(){l.innerHTML=order.map(function(k,i){var s=S[k],cls=checked?(k===i?' good':' bad'):'';return '<div class="secrow'+cls+'"><span class="num">'+(i+1)+'</span><span class="t"><b>'+s[0]+'</b><small>'+s[1]+(s[2]?' · about '+s[2]+' words':'')+'</small></span><span class="mv"><button data-i="'+i+'" data-d="-1" aria-label="Move up">&#9650;</button><button data-i="'+i+'" data-d="1" aria-label="Move down">&#9660;</button></span></div>'}).join('');
+    var t=S.reduce(function(a,s){return a+s[2]},0);qs('#as-m').style.width=Math.min(100,t/600*100)+'%';qs('#as-w').textContent=t+' words planned of about 600 for two pages.'}
+  l.addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;var i=+b.getAttribute('data-i'),d=+b.getAttribute('data-d'),j=i+d;if(j<0||j>=order.length)return;var t=order[i];order[i]=order[j];order[j]=t;checked=false;draw()});
+  qs('#as-s').addEventListener('click',shuf);
+  qs('#as-c').addEventListener('click',function(){checked=true;draw();var bad=order.filter(function(k,i){return k!==i}).length,m=qs('#as-msg');
+    if(!bad){m.className='msg good';m.textContent='Correct order: say what, how, what you found, what it means, the answer, then your sources.';award('structure',15,'Assignment structure')}else{m.className='msg bad';m.textContent=bad+' section'+(bad>1?'s are':' is')+' in the wrong place. Think: what, how, found, meaning, answer, sources.'}});
+  shuf();
+})();
+/* ---------- PDF ---------- */
+(function(){
+  var f={},view='lap',vis={lap:1},box=qs('#pd-v');
+  function doc(shift){return '<div class="sheet'+(shift?' shift':'')+'"><b>Acids and Bases in Daily Life</b><p>In this experiment we tested five household liquids with litmus paper and recorded the colour change in a table.</p>'+(shift?'<p><span class="pill bad">Figure 1 moved to page 3</span></p>':'<div class="fig">Figure 1: Litmus results</div>')+'<p>Vinegar and lemon juice turned blue litmus red, which shows that they are acids.</p></div>'}
+  function draw(){qsa('[data-v]',qs('[aria-label="Save as PDF"]')).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===view)});
+    box.innerHTML=(view==='doc'?'<p style="margin-bottom:.5rem"><span class="pill bad">Fonts missing. Layout shifted.</span></p>':view==='pdf'?'<p style="margin-bottom:.5rem"><span class="pill good">Looks exactly like yours</span></p>':'<p style="margin-bottom:.5rem"><span class="pill good">Your original</span></p>')+doc(view==='doc');pop(box)}
+  function chk(){var k=0;qsa('#pd-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)k++});if(k===3)award('pdf',15,'PDF export')}
+  qs('[aria-label="Save as PDF"]').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;view=b.getAttribute('data-v');if(view==='doc')f.v1=1;if(view==='pdf')f.v2=1;draw();chk()});
+  qs('#pd-go').addEventListener('click',function(){var m=qs('#pd-msg');if(qs('#pd-t').selectedIndex!==1){m.className='msg bad';m.textContent='Change "Save as type" to PDF first.';return}
+    m.className='msg';m.textContent='Creating PDF ...';var p=0,iv=setInterval(function(){p+=8;qs('#pd-m').style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(iv);m.className='msg good';m.textContent='Published.';qs('#pd-f').innerHTML='<div class="file">'+ic('file')+' Chemistry-Acids-Report-v1.pdf <span class="hint">184 KB</span></div>';f.ex=1;chk()}},90)});
+  draw();
+})();
+/* ---------- SUBMISSION CHECKLIST ---------- */
+(function(){
+  var L=['Spell check passed and I proofread the real-word mistakes','Headings use Word styles, not just big bold text','Page numbers are on, and the cover page has none','The table of contents is updated','Pictures have captions and alt text','Every source is cited and listed in References','The file name is clear: Subject-Topic-Version','I exported a PDF and opened it to check'];
+  var on={},box=qs('#ck-l');
+  box.innerHTML=L.map(function(t,i){return '<button class="tick" data-i="'+i+'" aria-pressed="false"><span class="box">'+ic('check')+'</span><span>'+t+'</span></button>'}).join('');
+  box.addEventListener('click',function(e){var b=e.target.closest('.tick');if(!b)return;var i=b.getAttribute('data-i');on[i]=!on[i];b.classList.toggle('on',!!on[i]);b.setAttribute('aria-pressed',!!on[i]);var n=Object.keys(on).filter(function(k){return on[k]}).length,m=qs('#ck-m');
+    m.className='msg '+(n===L.length?'good':'');m.textContent=n===L.length?'Ready to submit. Email it or upload it, and keep a backup copy.':n+' of '+L.length+' checked.';if(n===L.length)award('checklist',10,'Submission checklist')});
+})();
+
+
+/* ---------- CLOUD SYNC ---------- */
+(function(){
+  var online=true,ver=0,f={},busy=false,pend=false,nd;
+  var N=[['laptop','Laptop'],['file','Cloud'],['speaker','Phone']];
+  var box=qs('#cs-n');box.insertAdjacentHTML('beforeend',N.map(function(n,i){return '<div class="nd" id="cs-d'+i+'">'+ic(n[0])+n[1]+'<span class="fl2" id="cs-f'+i+'"></span></div>'}).join(''));
+  var pk=qs('#cs-pk'),m=qs('#cs-m');
+  function say(t,c){m.textContent=t;m.className='msg '+(c||'')}
+  function at(i){pk.style.left=((i+.5)/3*100)+'%'}
+  function lit(i){[0,1,2].forEach(function(k){qs('#cs-d'+k).classList.toggle('lit',k===i)})}
+  function show(i,t){qs('#cs-f'+i).textContent=t}
+  function chk(){qsa('#cs-todo li').forEach(function(li){li.classList.toggle('done',!!f[li.getAttribute('data-f')])});if(f.up&&f.ed&&f.off)award('cloud',15,'Cloud sync')}
+  function run(from,v,done){busy=true;var path=from===0?[0,1,2]:[2,1,0];at(path[0]);lit(path[0]);
+    setTimeout(function(){at(path[1]);lit(path[1]);show(1,'Assignment v'+v);say('The file reaches the cloud.','')},800);
+    setTimeout(function(){at(path[2]);lit(path[2]);show(path[2],'Assignment v'+v);say('Synced to every device.','good');busy=false;if(done)done();lit(-1)},1700)}
+  qs('#cs-up').addEventListener('click',function(){if(busy||ver)return;if(!online){say('No internet. The file waits on the laptop until you are back online.','bad');return}ver=1;show(0,'Assignment v1');run(0,1,function(){f.up=1;chk()})});
+  qs('#cs-ed').addEventListener('click',function(){if(busy)return;if(!ver){say('Upload the file first.','');return}ver++;show(2,'Assignment v'+ver);
+    if(!online){pend=true;say('Edited on the phone, but there is no internet. Your change is waiting to sync.','bad');return}run(2,ver,function(){f.ed=1;chk()})});
+  qs('#cs-wf').addEventListener('click',function(){if(busy)return;online=!online;this.textContent='Internet: '+(online?'on':'off');[0,1,2].forEach(function(k){qs('#cs-d'+k).classList.toggle('off',!online&&k===1)});
+    if(online&&pend){pend=false;say('Back online. Syncing your waiting change ...','');run(2,ver,function(){f.off=1;f.ed=1;chk()})}else if(!online){say('Internet is off. Edits are saved on the device and sync later.','')}else say('Internet is on.','good')});
+  show(0,'');at(0);
+})();
+/* ---------- DRIVE ---------- */
+(function(){
+  var ROOT={n:'My Drive',t:'folder',k:[]},path=[ROOT],sel=null,f={},share=null;
+  var uid=0;function mk(n,t){return {id:++uid,n:n,t:t,k:[],ppl:[],acc:'restricted'}}
+  var cur=function(){return path[path.length-1]};
+  function chk(){var k=0;qsa('#dr-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)k++});qs('#dr-p').textContent=k+' / 3';if(k===3){qs('#dr-m').className='msg good';qs('#dr-m').textContent='Done. Your teacher can edit the file; nobody else can open it. That is safe sharing.';award('drive',20,'Upload and share')}}
+  function draw(){qs('#dr-c').innerHTML=path.map(function(p,i){return '<button data-p="'+i+'">'+esc(p.n)+'</button>'+(i<path.length-1?'<span>›</span>':'')}).join('');
+    qs('#dr-i').innerHTML=cur().k.length?cur().k.map(function(x){return '<button class="it '+x.t+(sel===x.id?' sel':'')+'" data-id="'+x.id+'">'+ic(x.t,34)+'<span>'+esc(x.n)+'</span></button>'}).join(''):'<div class="hint" style="grid-column:1/-1;padding:.8rem">This folder is empty.</div>';
+    var s=cur().k.filter(function(x){return x.id===sel})[0];qs('#dr-sh').disabled=!(s&&s.t==='file')}
+  qs('#dr-c').addEventListener('click',function(e){var b=e.target.closest('button');if(b){path=path.slice(0,+b.getAttribute('data-p')+1);sel=null;share=null;qs('#dr-s').innerHTML='';draw()}});
+  qs('#dr-i').addEventListener('click',function(e){var b=e.target.closest('.it');sel=b?+b.getAttribute('data-id'):null;draw()});
+  qs('#dr-i').addEventListener('dblclick',function(e){var b=e.target.closest('.it.folder');if(!b)return;var x=cur().k.filter(function(y){return y.id===+b.getAttribute('data-id')})[0];path.push(x);sel=null;draw()});
+  qs('#dr-nf').addEventListener('click',function(){var box=qs('#dr-s');box.innerHTML='<div class="shd"><label for="dr-fn" class="hint">Folder name</label><input type="text" id="dr-fn" autocomplete="off" placeholder="Assignments"><div class="row"><button class="btn primary" id="dr-fc">Create</button></div></div>';var i=qs('#dr-fn');i.focus();i.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')qs('#dr-fc').click()});
+    qs('#dr-fc').addEventListener('click',function(){var v=i.value.trim();if(!v)return;cur().k.push(mk(v,'folder'));if(/assign/i.test(v)&&path.length===1)f.fold=1;box.innerHTML='';draw();chk()})});
+  qs('#dr-up').addEventListener('click',function(){var x=mk('Chemistry-Acids-Report-v1.pdf','file');cur().k.push(x);if(path.length>1&&/assign/i.test(cur().n))f.up=1;draw();chk()});
+  qs('#dr-sh').addEventListener('click',function(){var x=cur().k.filter(function(y){return y.id===sel})[0];if(!x)return;share=x;sd()});
+  function sd(){var x=share;qs('#dr-s').innerHTML='<div class="shd"><b>Share "'+esc(x.n)+'"</b><div class="row"><input type="text" id="sh-e" placeholder="mr.karim@school.example" style="flex:1;min-width:150px" autocomplete="off"><select id="sh-r" style="width:auto"><option value="Viewer">Viewer</option><option value="Commenter">Commenter</option><option value="Editor">Editor</option></select><button class="btn" id="sh-a">Add</button></div><div style="display:flex;flex-direction:column;gap:.3rem">'+(x.ppl.length?x.ppl.map(function(p){return '<div class="ppl"><span>'+esc(p[0])+'</span><span class="chip">'+p[1]+'</span></div>'}).join(''):'<span class="hint">Only you have access.</span>')+'</div><label for="sh-g" class="hint">General access</label><select id="sh-g"><option value="restricted"'+(x.acc==='restricted'?' selected':'')+'>Restricted: only people added</option><option value="link"'+(x.acc==='link'?' selected':'')+'>Anyone with the link</option></select><div class="row"><button class="btn primary" id="sh-d">Done</button></div></div>';
+    var e=qs('#sh-e');e.addEventListener('keydown',function(ev){ev.stopPropagation()});
+    qs('#sh-a').addEventListener('click',function(){var v=e.value.trim();if(!v)return;x.ppl.push([v,qs('#sh-r').value]);sd()});
+    qs('#sh-g').addEventListener('change',function(){x.acc=this.value});
+    qs('#sh-d').addEventListener('click',function(){var ok=x.ppl.some(function(p){return /karim/i.test(p[0])&&p[1]==='Editor'})&&x.acc==='restricted';
+      if(x.acc==='link'){qs('#dr-m').className='msg bad';qs('#dr-m').textContent='"Anyone with the link" means anyone who gets the link can open it. Use Restricted.'}else if(!ok){qs('#dr-m').className='msg';qs('#dr-m').textContent='Add Mr. Karim (mr.karim@school.example) with the Editor role.'}
+      if(ok)f.share=1;qs('#dr-s').innerHTML='';chk()})}
+  draw();
+})();
+/* ---------- PERMISSIONS ---------- */
+(function(){
+  var Q=[['Your teacher should read your report and add feedback, but not rewrite it.','comment','Commenter lets the teacher leave comments and suggestions without changing your text.'],['Your classmates should be able to read your revision notes. They should not change them.','view','Viewer is enough. They can read and nothing more.'],['You and two partners are writing a group report together.','edit','All three need to change the document, so each partner needs Editor.'],['A stranger on social media asks you for the link to your assignment.','none','Do not share it. Keep access restricted to the people you chose.'],['You made a poster and want anyone with the link to see it, but nobody to change it.','view','Set general access to "Anyone with the link" as Viewer. Never Editor for the public.']];
+  var i=0,sc=0,lock=false;
+  function show(){lock=false;qs('#pm-n').textContent='Situation '+(i+1)+' of '+Q.length;qs('#pm-s').textContent='Correct: '+sc;qs('#pm-q').textContent=Q[i][0];qs('#pm-m').textContent='';qs('#pm-m').className='msg'}
+  qs('[aria-label="Sharing permissions"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;lock=true;var ok=b.getAttribute('data-a')===Q[i][1],m=qs('#pm-m');if(ok)sc++;
+    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+Q[i][2]+' <button class="btn" id="pm-x" style="margin-left:.4rem">'+(i<Q.length-1?'Next':'Finish')+'</button>';
+    qs('#pm-x').addEventListener('click',function(){if(i<Q.length-1){i++;show()}else{qs('#pm-q').textContent='You chose correctly '+sc+' of '+Q.length+' times.';m.className='msg good';m.innerHTML='Least access that does the job. <button class="btn" id="pm-a" style="margin-left:.4rem">Again</button>';if(sc>=4)award('perm',15,'Permissions');qs('#pm-a').addEventListener('click',function(){i=0;sc=0;show()})}})});
+  show();
+})();
+
+
+/* ---------- PHONE TO PC ---------- */
+(function(){
+  var Q=[['You photographed 40 pages of notes. You want them on your laptop at home, and your Wi-Fi works.',['Email each photo to yourself','Upload them to Drive or OneDrive','Retype everything'],1,'The cloud app uploads all of them at once, and they appear on the laptop.'],['There is no internet. You need to move a 1.2 GB video from your phone to your laptop.',['Email it to yourself','Upload it to the cloud','Use a USB cable'],2,'A cable needs no internet and handles big files fast.'],['You must send one PDF to your teacher in two minutes.',['Email it with the PDF attached','Plug in a USB cable','Print it and scan it'],0,'Email with an attachment goes straight to the teacher.'],['You want to move a long web link from your laptop to your phone.',['Send it to yourself in a chat app','Type it out by hand','Take a photo of the screen'],0,'Message yourself in a chat app. Open the chat on the phone and tap the link.']];
+  var i=0,sc=0,lock=false;
+  function show(){lock=false;var q=Q[i];qs('#pp2-n').textContent='Situation '+(i+1)+' of '+Q.length;qs('#pp2-s').textContent='Correct: '+sc;qs('#pp2-q').textContent=q[0];qs('#pp2-o').innerHTML=q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('');qs('#pp2-m').textContent='';qs('#pp2-m').className='msg'}
+  qs('#pp2-o').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||lock)return;lock=true;var k=+b.getAttribute('data-k'),q=Q[i],ok=k===q[2],m=qs('#pp2-m');if(ok)sc++;
+    qsa('.opt',this).forEach(function(x,n){x.disabled=true;if(n===q[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');
+    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+q[3]+' <button class="btn" id="pp2-x" style="margin-left:.4rem">'+(i<Q.length-1?'Next':'Finish')+'</button>';
+    qs('#pp2-x').addEventListener('click',function(){if(i<Q.length-1){i++;show()}else{qs('#pp2-q').textContent='You chose the best method '+sc+' of '+Q.length+' times.';qs('#pp2-o').innerHTML='';m.className='msg good';m.innerHTML='<button class="btn" id="pp2-a">Again</button>';if(sc>=3)award('p2pc',15,'Phone to PC');qs('#pp2-a').addEventListener('click',function(){i=0;sc=0;show()})}})});
+  show();
+})();
+/* ---------- SCAN ---------- */
+(function(){
+  var box=qs('#sc3'),m=qs('#sc3-m'),st=0;
+  function en(sel,on){qsa(sel).forEach(function(b){b.disabled=!on})}
+  qs('#sc3-1').addEventListener('click',function(){if(st)return;st=1;box.classList.add('edges');m.className='msg';m.textContent='The app found the four corners of the page.';qs('#sc3-1').disabled=true;en('#sc3-2',true)});
+  qs('#sc3-2').addEventListener('click',function(){if(st!==1)return;st=2;box.classList.add('flat');m.textContent='Cropped and straightened. Now the page looks flat.';qs('#sc3-2').disabled=true;en('[data-fl]',true)});
+  qs('[aria-label="Scan with your phone"]').addEventListener('click',function(e){var b=e.target.closest('[data-fl]');if(!b||b.disabled)return;st=3;box.classList.remove('doc','board');box.classList.add('clean',b.getAttribute('data-fl'));m.textContent=b.getAttribute('data-fl')==='doc'?'Document filter: black and white, high contrast, easy to read and a small file.':'Colour boost: better for photos and diagrams, bigger file.';en('#sc3-4',true)});
+  qs('#sc3-4').addEventListener('click',function(){if(st<3)return;qs('#sc3-f').innerHTML='<div class="file">'+ic('file')+' Scan-notes.pdf <span class="hint">96 KB</span></div>';m.className='msg good';m.textContent='Saved as a PDF in your Drive. Send it to your computer or your teacher.';qs('#sc3-4').disabled=true;award('scan',15,'Phone scan')});
+})();
+/* ---------- VERSION HISTORY ---------- */
+(function(){
+  var V=[['Today 9:10','Sohan (partner)','Deleted the Results paragraph',['Introduction','Method','','Conclusion'],'current'],['Today 8:55','You','Added the Conclusion',['Introduction','Method','Results','Conclusion']],['Yesterday 7:30','You','Wrote the Results paragraph',['Introduction','Method','Results','']],['Mon 4:10 PM','You','First draft',['Introduction','Method','','']]];
+  var P={Introduction:'Introduction: acids and bases are everywhere, from lemons to soap.',Method:'Method: we added litmus paper to five liquids and recorded the colours.',Results:'Results: vinegar and lemon juice turned blue litmus red. Soap turned red litmus blue.',Conclusion:'Conclusion: the litmus test sorts liquids into acids and bases.'};
+  var sel=0,curv=0,done=false;
+  function draw(){qs('#vs-l').innerHTML=V.map(function(v,i){return '<button class="vh'+(i===sel?' sel':'')+(i===curv?' cur':'')+'" data-i="'+i+'"><b>'+v[0]+(i===curv?' (current)':'')+'</b><small>'+v[1]+': '+v[2]+'</small></button>'}).join('');
+    var d=V[sel][3];qs('#vs-d').innerHTML=['Introduction','Method','Results','Conclusion'].map(function(k,i){return d[i]?'<p>'+esc(P[k])+'</p>':'<p class="miss">'+k+' is missing in this version</p>'}).join('');qs('#vs-t').textContent=V[sel][0]+(sel===curv?' · current':'');qs('#vs-r').disabled=sel===curv}
+  qs('#vs-l').addEventListener('click',function(e){var b=e.target.closest('.vh');if(b){sel=+b.getAttribute('data-i');draw()}});
+  qs('#vs-r').addEventListener('click',function(){var m=qs('#vs-m');if(sel===1){curv=1;m.className='msg good';m.textContent='Restored. Results is back and your Conclusion is safe. Cloud tools keep the other versions too.';if(!done){done=true;award('versions',15,'Version history')}}
+    else if(sel===0){return}else{m.className='msg bad';m.textContent='Results is back, but you lose the Conclusion you wrote later. Choose the newest version that still has Results.'}draw()});
+  draw();
+})();
+
+
+/* ---------- QUIZ ---------- */
+(function(){
+  var Q=[['Which password would take longest to crack?',['ali2008','P@ssw0rd!','purple-tiger-drinks-cold-tea'],2,'Length wins. Four random words beat short passwords with symbols.'],['What does two-factor authentication add?',['A second proof, such as a code from your phone','A faster login','A longer password'],0,'Even if a thief has your password, they still need your phone.'],['A message says your account closes in 24 hours unless you verify your PIN. What do you do?',['Click quickly before it closes','Ignore the message and visit the official site yourself','Reply with your PIN'],1,'Urgency and requests for PINs are scam signs. Go to the official site on your own.'],['Which Word feature builds an automatic table of contents?',['Bold text','Heading styles','Page breaks'],1,'Word reads your Heading styles to build the table.'],['When should you add a citation?',['Only for direct quotes','Whenever you use someone else\'s idea, number or words','Never in science'],1,'Quotes, statistics and paraphrased ideas all need a source.'],['Why export an assignment as a PDF?',['It looks the same on every device','It checks spelling','It makes the font smaller'],0,'A PDF keeps your layout. A .docx can shift if fonts are missing.'],['Classmates should read your notes but not change them. Which permission?',['Viewer','Editor','Owner'],0,'Viewer is the least access that does the job.'],['What best protects an assignment from a stolen laptop?',['Saving it in Downloads','Keeping a cloud copy','Renaming the file'],1,'A cloud copy lives away from the laptop. This is the 1 in the 3-2-1 rule.']];
+  var qi=0,score=0;
+  function bar(){qs('#qz-prog').innerHTML=Q.map(function(x,i){return '<i class="'+(i<qi?'d':'')+'"></i>'}).join('')}
+  function draw(){bar();var box=qs('#qz-box');
+    if(qi>=Q.length){award('quiz',30,'Week 2 quiz');box.innerHTML='<span class="tag">Finished</span><h3>You scored '+score+' out of '+Q.length+'</h3><p>'+(score>=7?'Great work. You are ready for Week 3.':score>=5?'Good start. Revisit the slides for the questions you missed.':'Go through the sessions once more, then try again.')+'</p><div class="row"><button class="btn primary" id="qz-again">Try again</button></div>';qs('#qz-again').addEventListener('click',function(){qi=0;score=0;draw()});pop(box);return}
+    var q=Q[qi];box.innerHTML='<span class="chip" style="width:max-content">Question '+(qi+1)+' of '+Q.length+'</span><h3>'+esc(q[0])+'</h3><div style="display:flex;flex-direction:column;gap:.5rem">'+q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div><p class="msg" id="qz-fb" aria-live="polite"></p>';pop(box);
+    qsa('.opt',box).forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');qsa('.opt',box).forEach(function(x){x.disabled=true});var f=qs('#qz-fb');
+      if(i===q[2]){score++;b.classList.add('right');f.className='msg good';f.textContent='Correct. '+q[3]}else{b.classList.add('wrong');qs('.opt[data-i="'+q[2]+'"]',box).classList.add('right');f.className='msg bad';f.textContent='Not quite. '+q[3]}
+      setTimeout(function(){qi++;draw()},1900)})})}
+  draw();
+})();
+/* ---------- BOSS ---------- */
+(function(){
+  var S=[{t:'type',q:'Type exactly: Four random words make a strong passphrase.',a:'Four random words make a strong passphrase.'},{t:'c',q:'Which sign in an email is a red flag?',o:['A greeting that uses your name','A threat to close your account in 24 hours','A company address in the footer'],a:1},{t:'c',q:'Which Word tab holds the table of contents?',o:['Home','References','View'],a:1},{t:'c',q:'Which style should a main section title use?',o:['Normal','Heading 1','Bold only'],a:1},{t:'c',q:'A public poster should be shared as "Anyone with the link" with which role?',o:['Editor','Viewer','Owner'],a:1},{t:'c',q:'A partner deleted your paragraph in a cloud document. What do you open first?',o:['Retype it','Version history','Delete the document'],a:1},{t:'type',q:'Type exactly: Please find my report attached.',a:'Please find my report attached.'}];
+  var box=qs('#bs-box'),i,ok,t0;
+  function start(){i=0;ok=0;t0=0;show()}
+  function show(){var s=S[i];var h='<div class="row" style="justify-content:space-between"><span class="chip">Task '+(i+1)+' of '+S.length+'</span><span class="chip">'+(t0?Math.round((Date.now()-t0)/1000):0)+' s</span></div><div class="qprog">'+S.map(function(x,k){return '<i class="'+(k<i?'d':'')+'"></i>'}).join('')+'</div><h3>'+esc(s.q)+'</h3>';
+    if(s.t==='type'){h+='<input type="text" id="bs-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the sentence"><div class="row"><button class="btn primary" id="bs-go">Submit</button></div>'}
+    else{s.ord=shuffle(s.o.map(function(o,k){return [o,k===s.a]}));h+='<div style="display:flex;flex-direction:column;gap:.5rem">'+s.ord.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o[0])+'</button>'}).join('')+'</div>'}
+    box.innerHTML=h+'<p class="msg" id="bs-m" aria-live="polite"></p>';pop(box);
+    var inp=qs('#bs-in');if(inp){inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')qs('#bs-go').click()});qs('#bs-go').addEventListener('click',function(){done(inp.value===s.a)})}}
+  function done(good){if(!t0)t0=Date.now();if(good)ok++;var m=qs('#bs-m');m.className='msg '+(good?'good':'bad');m.textContent=good?'Correct.':'Missed that one.';qsa('#bs-box .opt,#bs-box .btn,#bs-box input').forEach(function(x){x.disabled=true});setTimeout(function(){i++;if(i>=S.length)end();else show()},700)}
+  box.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||b.disabled)return;var s=S[i],k=+b.getAttribute('data-k');if(!t0)t0=Date.now();var good=s.ord[k][1];b.classList.add(good?'right':'wrong');if(!good)qsa('.opt',box).forEach(function(x,n){if(s.ord[n][1])x.classList.add('right')});done(good)});
+  function end(){var sec=Math.round((Date.now()-t0)/1000),st=ok>=7&&sec<=120?3:ok>=6?2:ok>=4?1:0;
+    box.innerHTML='<span class="tag">Finished</span><div class="stars" aria-label="'+st+' of 3 stars">'+'★'.repeat(st)+'<span style="opacity:.25">'+'★'.repeat(3-st)+'</span></div><h3>'+ok+' of '+S.length+' correct in '+sec+' seconds</h3><p class="hint">'+(st===3?'Perfect run. You are ready for Week 3.':st>=2?'Strong result. Replay for three stars: seven correct under two minutes.':'Review the earlier slides, then try again.')+'</p><div class="row"><button class="btn primary" id="bs-a">Play again</button></div>';
+    qs('#bs-a').addEventListener('click',start);if(ok>=6)award('boss',30,'Boss level cleared')}
+  start();
+})();
+/* ---------- BADGES ---------- */
+(function(){
+  var B=[['crack','Crack Timer',15],['phrase','Passphrase Pro',15],['2fa','Two-Lock Guard',20],['checkup','Account Doctor',20],['phish','Phish Spotter',20],['links','Link Detective',15],['scammsg','Scam-Proof',15],['updates','Patch Master',20],['disaster','Disaster Ready',15],['privacy','Privacy Pro',15],['ribbon','Ribbon Explorer',15],['saveas','Save Smart',10],['format','Format Fan',20],['spell','Proofreader',15],['headings','Style Setter',20],['lists','List Maker',10],['table','Table Builder',15],['picture','Picture Perfect',15],['pagenum','Page Numbers',15],['cover','Cover Designer',15],['toc','Contents Creator',15],['cite','Citation Champ',15],['structure','Structure Sage',15],['pdf','PDF Publisher',15],['checklist','Ready to Submit',10],['cloud','Cloud Walker',15],['drive','Drive Sharer',20],['perm','Permission Wise',15],['p2pc','Phone to PC',15],['scan','Scanner',15],['versions','Time Traveller',15],['quiz','Quiz Champ',30],['boss','Boss Slayer',30]];
+  var tot=B.reduce(function(a,b){return a+b[2]},0),LV=[[0,'Rookie'],[100,'Learner'],[220,'Skilled'],[350,'Pro'],[470,'Master']];
+  qs('#bd-g').innerHTML=B.map(function(b){return '<div class="bdg" id="bd-'+b[0]+'">'+ic('check')+'<b>'+b[1]+'</b><small>'+b[2]+' XP</small></div>'}).join('');
+  function draw(){B.forEach(function(b){qs('#bd-'+b[0]).classList.toggle('on',!!BCS.done[b[0]])});
+    var l=0;LV.forEach(function(x,i){if(BCS.xp>=x[0])l=i});qs('#bd-lvl').textContent='Level '+(l+1)+': '+LV[l][1];qs('#bd-xp').textContent=BCS.xp;qs('#bd-of').textContent='of '+tot+' XP';
+    qs('#bd-next').textContent=l<LV.length-1?(LV[l+1][0]-BCS.xp)+' XP to '+LV[l+1][1]:'Top level reached';qs('#bd-m').style.width=Math.min(100,BCS.xp/tot*100)+'%'}
+  document.addEventListener('xp',draw);draw();
+  qs('#bd-reset').addEventListener('click',function(){var b=qs('#bd-reset');if(b.getAttribute('data-c')!=='1'){b.setAttribute('data-c','1');b.textContent='Tap again to confirm reset';setTimeout(function(){b.removeAttribute('data-c');b.textContent='Reset all progress'},3000);return}
+    BCS.xp=0;BCS.done={};try{localStorage.removeItem('bcs2-xp')}catch(e){}b.removeAttribute('data-c');b.textContent='Reset all progress';xpDraw()});
+})();
+/* ---------- WRAP-UP ---------- */
+(function(){
+  var L=['Build a passphrase and turn on two-factor authentication','Spot phishing signs in an email, link or message','Update Windows and run a security scan','Save, name and format a Word document','Use heading styles, lists, tables and pictures','Build a cover page, contents, citations and page numbers','Export a document to PDF and check it','Upload to the cloud, share with the right permission and scan with a phone'];
+  var KEY='bcs2-wrap',on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){on={}}
+  var wrap=qs('#wr-list');wrap.innerHTML=L.map(function(t,i){return '<button class="tick'+(on[i]?' on':'')+'" data-i="'+i+'" aria-pressed="'+(!!on[i])+'"><span class="box">'+ic('check')+'</span><span>'+t+'</span></button>'}).join('');
+  wrap.addEventListener('click',function(e){var b=e.target.closest('.tick');if(!b)return;var i=b.getAttribute('data-i');on[i]=!on[i];b.classList.toggle('on',!!on[i]);b.setAttribute('aria-pressed',!!on[i]);try{localStorage.setItem(KEY,JSON.stringify(on))}catch(er){}});
+})();
+
+
+/* ---------- TEACHER NOTES ---------- */
+(function(){
+  var N={"Title": [2, "Recap Week 1 in one question. Explain that this week covers staying safe and producing a real assignment."], "Roadmap": [3, "Walk through the six sessions. Stress that Session 11 produces something he can actually submit."], "Password crack timer": [8, "Let him type his own style of password, never a real one. Ask why length beats complexity. Show 123456 versus a long passphrase."], "Passphrase builder": [7, "Four random words, easy to remember, hard to guess. Explain a password manager as one strong key to a safe."], "Two-factor login": [7, "Second lock: something you have. Show that a stolen password alone fails. Mention authenticator apps over SMS."], "Account security checkup": [8, "Practice task: he replaces one weak password and turns on 2FA on his own email, with you beside him."], "Spot the phishing email": [8, "Clues: urgency, odd sender address, generic greeting, link mismatch. Ask him to find each clue himself."], "Fake link detective": [6, "Teach hovering before clicking and reading the domain from the right of the first slash backwards."], "Real or scam message": [6, "Fake prizes and fee requests. Rule: real prizes never ask you to pay or share a code."], "Updates and antivirus": [6, "Updates fix holes. Show Windows Update and Windows Security on his laptop."], "Disaster day": [6, "Revisit the 3-2-1 rule from Week 1 with four disaster scenarios."], "Social media privacy": [7, "Open his real privacy settings together. Discuss what strangers can learn from public posts."], "Word ribbon": [7, "Tour the tabs and Quick Access bar. Open Word for real and compare."], "Save As dialog": [5, "Where and what name. Practice: Subject-Topic-Version naming. Mention AutoSave."], "Formatting lab": [10, "He formats a half page about himself. Cover font, size, bold, alignment and line spacing."], "Spell check and proofreading": [6, "Spell check misses real-word errors. Teach reading aloud to proofread."], "Headings and styles": [8, "Use Styles instead of big bold text. Explain that this enables the table of contents later."], "Bullets and numbering": [5, "Bullets for unordered items, numbers for steps."], "Table builder": [8, "Insert a table, add rows, header row, borders. Practice task with real data."], "Pictures and layout": [8, "Insert, resize with corner handles, wrap text, add caption and alt text."], "Page numbers and header": [6, "Insert page numbers and a header. Different first page for the cover."], "Cover page designer": [8, "Title, name, roll, department, date. Keep it clean and consistent."], "Table of contents": [7, "Built from headings. Teach Update Field after edits."], "Citations and references": [10, "When to cite, and a simple reference format. Cite the real source, never the AI."], "Assignment structure": [7, "Introduction, method, results, discussion, conclusion, references."], "Save as PDF": [5, "Export to PDF so the layout is safe. Open the PDF and check it."], "Submission checklist": [5, "Run the checklist before every submission. Practice: export the two-page science assignment."], "What is the cloud": [6, "Someone else's computer, reached through the internet. Compare to a bank for files."], "Drive simulator": [8, "Upload, create folders, rename. Then do it on a real Drive or OneDrive."], "Sharing permissions": [8, "Viewer, commenter, editor. Prefer named people over anyone with the link."], "Phone to PC": [6, "Cable, cloud, nearby share, WhatsApp web. Let him choose by file size."], "Scan with your phone": [7, "Flat light, edges visible, one page at a time, save as PDF. Practice: scan a page and send it to the PC."], "Version history": [6, "Rescue a document from a mistake. Restore the right version."], "Week 2 quiz": [8, "Let him answer alone. Review wrong answers by doing them on the laptop."], "Boss level": [10, "A mixed challenge. Do not hint unless he is stuck for a full minute."], "Badges and XP": [3, "Celebrate progress. Point out which badges are still missing."], "Wrap-up": [5, "Ask him to teach back one thing. Preview Week 3."]};
+  var np=qs('#notes'),nb=qs('#notesbtn');
+  function draw(){var lab=slides[cur].getAttribute('aria-label'),n=N[lab];np.innerHTML='<div class="row" style="justify-content:space-between"><b>'+esc(lab)+'</b><span class="chip">'+(n?n[0]:5)+' min</span></div><p style="margin-top:.45rem">'+esc(n?n[1]:'Let him try it himself while you watch.')+'</p><p class="hint" style="margin-top:.45rem">Teacher notes. Tap the button again to hide.</p>'}
+  nb.addEventListener('click',function(){np.hidden=!np.hidden;nb.setAttribute('aria-expanded',!np.hidden);if(!np.hidden)draw()});
+  document.addEventListener('slidechange',function(){if(!np.hidden)draw()});
+})();
+
+setCur(0);
+})();
+</script>
+
+</body></html>
