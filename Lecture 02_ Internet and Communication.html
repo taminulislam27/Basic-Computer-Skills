@@ -1,0 +1,1340 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lecture 02: Internet and Communication</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Concept: a computer-lab bench. Cool blue-grey paper, ink text, one teal signal colour, amber for "try this". Slides snap sideways like a lab handout deck; every slide has something to touch. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --surface2:#F4F7F8; --ink:#0D1A24; --muted:#546772; --line:#D2DBE0;
+  --accent:#0A7A74; --accent-ink:#FFFFFF; --accent-soft:#D6EEEC; --warm:#B85C0C; --warm-soft:#FBE6D2;
+  --good:#1B8A4B; --good-soft:#D9F0E2; --bad:#C0392B; --bad-soft:#F8DAD6;
+  --c-p:#F4C7BE; --c-r:#F6DCA2; --c-m:#CBE5B5; --c-i:#B4DAF0; --c-t:#D8CBF0;
+  --task:#16242D; --task-ink:#E9F1F4; --wall1:#0E8A83; --wall2:#1C3F63;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1319; --surface:#121E27; --surface2:#182732; --ink:#E7EFF3; --muted:#93A6B1;
+    --line:#273842; --accent:#3FCFC3; --accent-ink:#052725; --accent-soft:#12403F; --warm:#F0A24E; --warm-soft:#42301A;
+    --good:#4CC58A; --good-soft:#143A28; --bad:#FF7A66; --bad-soft:#44201C;
+    --c-p:#6B3A33; --c-r:#6B5530; --c-m:#3F5E35; --c-i:#2F5A70; --c-t:#52427A;
+    --task:#0A1015; --task-ink:#E9F1F4; --wall1:#0B6B66; --wall2:#14304D; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1319; --surface:#121E27; --surface2:#182732; --ink:#E7EFF3; --muted:#93A6B1; --line:#273842;
+  --accent:#3FCFC3; --accent-ink:#052725; --accent-soft:#12403F; --warm:#F0A24E; --warm-soft:#42301A;
+  --good:#4CC58A; --good-soft:#143A28; --bad:#FF7A66; --bad-soft:#44201C;
+  --c-p:#6B3A33; --c-r:#6B5530; --c-m:#3F5E35; --c-i:#2F5A70; --c-t:#52427A;
+  --task:#0A1015; --task-ink:#E9F1F4; --wall1:#0B6B66; --wall2:#14304D; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+
+/* top bar + progress */
+.bar{display:flex;align-items:center;gap:.9rem;padding-block:.55rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--surface);position:relative}
+.brand{font:700 1rem var(--display);letter-spacing:.01em;white-space:nowrap}
+.brand small{font:500 .75rem var(--body);color:var(--muted);margin-left:.5rem}
+.xpchip{margin-left:auto;font:700 .78rem var(--mono);padding:.25rem .65rem;border-radius:99px;background:var(--warm-soft);color:var(--warm);white-space:nowrap}
+.who{font-size:.78rem;color:var(--muted);text-align:right;line-height:1.25}
+.who b{color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:99px;font-weight:600;font-size:.88rem;z-index:50;animation:pop .3s both;pointer-events:none}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+
+/* deck */
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;padding-block:1.3rem 2rem}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:1.1rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap>*{min-width:0}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.slide.active .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+
+/* type */
+.kicker{margin:0;font:600 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.lead{font-size:1.06rem;color:var(--muted);max-width:62ch}
+.sh{display:flex;flex-direction:column;gap:.45rem}
+.hint{font-size:.82rem;color:var(--muted)}
+code,.mono{font-family:var(--mono)}
+
+/* components */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.5rem .9rem;font-weight:600;font-size:.9rem;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.on{background:var(--accent-soft);border-color:var(--accent)}
+.tag{display:inline-block;font:600 .7rem var(--body);letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:99px;background:var(--accent-soft);color:var(--accent);width:max-content}
+.tag.warm{background:var(--warm-soft);color:var(--warm)}
+.try{display:flex;gap:.6rem;align-items:flex-start;background:var(--warm-soft);border-radius:12px;padding:.7rem .9rem;font-size:.92rem}
+.try b{color:var(--warm);font:700 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;padding-top:.2rem;white-space:nowrap}
+.keycap{display:inline-flex;align-items:center;justify-content:center;min-width:2.3em;padding:.3em .6em;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--surface);font:700 .82rem var(--mono);color:var(--ink);line-height:1.2}
+.keycap.go{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.plus{color:var(--muted);font-weight:600;padding:0 .2rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:99px;padding:.25rem .7rem;font-size:.82rem;background:var(--surface)}
+.chip.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.chip.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.msg{min-height:1.6em;font-weight:500}
+.msg.good{color:var(--good)} .msg.bad{color:var(--bad)}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+.ic.fill{fill:currentColor;stroke:none}
+.meter{height:12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.meter i.hot{background:var(--bad)}
+
+/* title slide */
+.hero{padding-top:min(6vh,3rem);gap:1.3rem}
+.keys-demo{display:flex;gap:.5rem;flex-wrap:wrap}
+.keys-demo .keycap{font-size:1.5rem;min-width:2.1em;padding:.45em .6em}
+@keyframes press{0%,60%,100%{transform:none;border-bottom-width:3px}25%{transform:translateY(3px);border-bottom-width:0}}
+.keys-demo .keycap{animation:press 2.6s infinite;animation-delay:calc(var(--k)*.18s)}
+.presenter{display:flex;flex-direction:column;gap:.1rem;border-left:4px solid var(--accent);padding-left:.9rem}
+.presenter strong{font:700 1.3rem var(--display)}
+.presenter span{color:var(--muted)}
+
+/* roadmap */
+.rm{display:flex;flex-direction:column;gap:.5rem;text-align:left;height:100%}
+.rm .n{font:700 2rem var(--display);color:var(--accent);line-height:1}
+.rm p{font-size:.9rem;color:var(--muted)}
+.rm:hover{border-color:var(--accent)}
+
+/* hardware svg */
+.scene svg{width:100%;height:auto;display:block}
+.scene .o{fill:var(--surface2);stroke:var(--ink);stroke-width:2}
+.scene .scr{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.scene text{fill:var(--ink);font:600 11px var(--body);pointer-events:none}
+.hs{cursor:pointer;outline:none}
+.hs .o{transition:fill .2s,stroke .2s}
+.hs:hover .o,.hs:focus-visible .o{stroke:var(--accent);stroke-width:3}
+.hs.on .o{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+.info h3{margin:.4rem 0 .3rem}
+.info{min-height:11rem}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.pop{animation:pop .3s ease both}
+
+/* sort game */
+.sortcard{font:700 1.5rem var(--display);padding:1.2rem 1rem;text-align:center;border:2px dashed var(--line);border-radius:14px;background:var(--surface2)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fly{to{transform:translateY(-30px) scale(.9);opacity:0}}
+.shake{animation:shake .35s}.fly{animation:fly .3s forwards}
+
+/* ram sim */
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.slot{min-height:3rem;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;text-align:center;padding:.2rem;transition:background .3s,opacity .4s}
+.slot.full{background:var(--accent-soft);border:1px solid var(--accent);border-style:solid}
+.slot.unsaved{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+.slot.gone{opacity:0}
+.files{display:flex;flex-direction:column;gap:.35rem;min-height:3rem}
+.file{display:flex;gap:.5rem;align-items:center;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:.88rem}
+
+/* power */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.6rem;counter-reset:st}
+.step{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;background:var(--surface);font-size:.9rem;transition:all .3s;counter-increment:st}
+.step::before{content:counter(st);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--surface2);font:700 .8rem var(--mono);margin-right:.5rem}
+.step.lit{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-3px)}
+.step.lit::before{background:var(--accent);color:var(--accent-ink)}
+
+/* mouse stage */
+.stage{position:relative;height:250px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);overflow:hidden}
+.target{position:absolute;display:grid;place-items:center;gap:.2rem;border:0;border-radius:50%;width:92px;height:92px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.8rem;transition:left .35s cubic-bezier(.3,1.4,.5,1),top .35s cubic-bezier(.3,1.4,.5,1);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.target.folder{border-radius:14px;background:var(--warm);color:#fff}
+.target.card2{border-radius:12px;width:140px;height:80px;background:var(--surface);border:2px solid var(--ink);color:var(--ink)}
+.ctx{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--ink);border-radius:8px;padding:.3rem;display:flex;flex-direction:column;min-width:130px;box-shadow:0 8px 20px #0003}
+.ctx button{border:0;background:none;text-align:left;padding:.35rem .6rem;border-radius:5px;font-size:.88rem}
+.ctx button:hover{background:var(--accent-soft)}
+
+/* keyboard */
+.kb{--ks:clamp(25px,6vw,50px);display:flex;flex-direction:column;gap:6px;align-items:center;font-family:var(--mono)}
+.kr{display:flex;gap:6px}
+.k{width:var(--ks);height:var(--ks);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;display:grid;place-items:center;background:var(--surface);font:700 calc(var(--ks)*.34) var(--mono);text-transform:uppercase;transition:transform .08s,box-shadow .2s;cursor:default}
+.kb.col .f-p{background:var(--c-p)} .kb.col .f-r{background:var(--c-r)} .kb.col .f-m{background:var(--c-m)} .kb.col .f-i{background:var(--c-i)} .kb.col .f-t{background:var(--c-t)}
+.k.space{width:calc(var(--ks)*5.4)}
+.k.press{transform:translateY(2px);border-bottom-width:1px}
+.k.home::after{content:"";position:absolute}
+.k.hl{box-shadow:0 0 0 3px var(--accent)}
+.k.next{box-shadow:0 0 0 3px var(--warm);animation:nextpulse 1s infinite}
+@keyframes nextpulse{50%{box-shadow:0 0 0 6px transparent}}
+.kb.hm .k.hm{animation:homepulse 1.4s infinite}
+@keyframes homepulse{50%{transform:translateY(-4px)}}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.8rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{width:.9rem;height:.9rem;border-radius:4px;border:1px solid var(--line)}
+
+/* typing test */
+.ttext{font:500 1.25rem/1.9 var(--mono);padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;word-break:break-word}
+.ttext span{border-radius:3px;padding:1px 0}
+.ttext .ok{color:var(--good)} .ttext .bad{background:var(--bad-soft);color:var(--bad)} .ttext .cur{background:var(--warm-soft);box-shadow:inset 0 -3px var(--warm)}
+.blind #kb2{display:none}.blind .ttext:not(.fin) .ok,.blind .ttext:not(.fin) .bad{color:inherit;background:none}.blind #tp-in{color:transparent;caret-color:transparent}
+.stat{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;background:var(--surface);min-width:6.5rem}
+.stat b{font:700 1.6rem var(--display);line-height:1.1}.stat small{color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;background:var(--surface);}
+textarea{resize:vertical;min-height:7rem}
+
+/* desktop sim */
+.desk{position:relative;height:310px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--wall1),var(--wall2));color:#fff;border:1px solid var(--line)}
+.dicons{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:12px;padding:6px;border-radius:10px;border:2px solid transparent}
+.dicon{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;width:64px;background:none;border:0;color:#fff;pointer-events:none}
+.dicon .ic{width:30px;height:30px}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:42px;background:var(--task);color:var(--task-ink);display:flex;align-items:center;gap:.4rem;padding:0 .5rem}
+.taskbar>*{border:2px solid transparent;border-radius:8px}
+.tb-start{background:none;border:2px solid transparent;color:var(--task-ink);padding:.3rem .45rem;display:grid;place-items:center}
+.tb-search{flex:1;max-width:200px;background:#ffffff1c;padding:.28rem .6rem;font-size:.78rem;display:flex;gap:.4rem;align-items:center}
+.tb-apps{display:flex;gap:.3rem;padding:.2rem .35rem}
+.tb-app{width:30px;height:30px;display:grid;place-items:center;border-radius:6px;background:#ffffff18;border-bottom:3px solid #ffffff90}
+.tb-tray{margin-left:auto;display:flex;gap:.55rem;align-items:center;font-size:.76rem;padding:.2rem .4rem}
+.hl{border-color:var(--warm)!important;animation:ring 1.2s infinite}
+@keyframes ring{50%{box-shadow:0 0 0 6px #F0A24E55}}
+.smenu{position:absolute;left:8px;bottom:50px;width:230px;background:var(--task);color:var(--task-ink);border-radius:12px;padding:.7rem;display:flex;flex-direction:column;gap:.35rem;box-shadow:0 12px 30px #0006;transform-origin:bottom left;animation:pop .22s both}
+.smenu button{display:flex;gap:.6rem;align-items:center;background:none;border:0;color:inherit;padding:.4rem .5rem;border-radius:6px;text-align:left;font-size:.86rem}
+.smenu button:hover{background:#ffffff1c}
+.smenu .pw{display:flex;flex-direction:column;gap:.1rem;border-top:1px solid #ffffff30;padding-top:.35rem}
+
+/* explorer */
+.xp{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.xp-bar{display:flex;gap:.4rem;flex-wrap:wrap;padding:.5rem;border-bottom:1px solid var(--line);background:var(--surface2)}
+.xp-bar .btn{padding:.3rem .6rem;font-size:.82rem}
+.crumbs{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center;padding:.4rem .7rem;font-size:.84rem;border-bottom:1px solid var(--line)}
+.crumbs button{background:none;border:0;padding:.1rem .3rem;border-radius:5px;color:var(--accent);font-weight:600}
+.xp-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:.4rem;padding:.7rem;min-height:170px;align-content:start}
+.it{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.55rem .3rem;border:1px solid transparent;border-radius:9px;background:none;font-size:.8rem;text-align:center;word-break:break-word}
+.it .ic{width:34px;height:34px}
+.it.folder .ic{color:var(--warm)} .it.file .ic{color:var(--accent)}
+.it.sel{background:var(--accent-soft);border-color:var(--accent)}
+.it input{padding:.15rem .3rem;font-size:.78rem;text-align:center;border-radius:5px}
+.todo{display:flex;flex-direction:column;gap:.4rem;margin:0;padding:0;list-style:none}
+.todo li{display:flex;gap:.6rem;align-items:center;font-size:.92rem}
+.todo li::before{content:"";width:1.15rem;height:1.15rem;border:2px solid var(--line);border-radius:50%;flex:none;transition:all .3s}
+.todo li.done{color:var(--muted);text-decoration:line-through}
+.todo li.done::before{background:var(--good);border-color:var(--good);box-shadow:inset 0 0 0 3px var(--surface)}
+.binrow{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;font-size:.86rem}
+
+/* file types + zip */
+.ft{display:flex;flex-direction:column;gap:.25rem;text-align:left;min-height:6.2rem}
+.ft b{font:700 1.2rem var(--mono);color:var(--accent)}
+.ft span{font-size:.84rem;color:var(--muted)}
+.ft.flip{background:var(--accent-soft);border-color:var(--accent)}
+.zipstage{position:relative;display:flex;gap:.5rem;flex-wrap:wrap;min-height:5rem;align-items:center}
+.zf{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;background:var(--surface);font-size:.82rem;transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .5s}
+.zf small{color:var(--muted)}
+.zipstage.zipped .zf{transform:scale(.3) translateY(-10px);opacity:0;position:absolute}
+.zipbox{display:none;align-items:center;gap:.6rem;border:2px solid var(--warm);background:var(--warm-soft);border-radius:12px;padding:.6rem .9rem;font-weight:600}
+.zipstage.zipped .zipbox{display:flex;animation:pop .4s both}
+
+/* shortcuts / productivity */
+.sc-prompt{font:700 1.4rem var(--display)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.7rem}
+.pcard{display:flex;flex-direction:column;gap:.45rem}
+.pcard p{font-size:.88rem;color:var(--muted)}
+.snap{position:relative;height:150px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,var(--wall1),var(--wall2));overflow:hidden}
+.win{position:absolute;border-radius:8px;background:var(--surface);color:var(--ink);font-size:.74rem;font-weight:700;padding:.3rem .5rem;border:2px solid var(--ink);transition:all .45s cubic-bezier(.3,1,.4,1)}
+.win.a{left:6%;top:12%;width:46%;height:70%}
+.win.b{left:46%;top:24%;width:48%;height:66%;background:var(--warm-soft)}
+.win.a.L{left:0;top:0;width:50%;height:100%;border-radius:0}
+.win.a.R{left:50%;top:0;width:50%;height:100%;border-radius:0}
+
+/* browser mock */
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.b-tabs{display:flex;gap:.3rem;padding:.4rem .5rem 0;background:var(--surface2)}
+.b-nav{display:flex;gap:.3rem;padding:.4rem;align-items:center;border-bottom:1px solid var(--line)}
+.bx{border:2px solid transparent;background:none;border-radius:8px;padding:.25rem .5rem;display:inline-flex;gap:.3rem;align-items:center;font-size:.8rem}
+.bx.tab{background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-weight:600}
+.bx.addr{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:99px;font-family:var(--mono);font-size:.76rem;overflow:hidden;white-space:nowrap}
+.bx.on{border-color:var(--warm);background:var(--warm-soft)}
+.b-page{padding:1rem;min-height:110px;display:flex;flex-direction:column;gap:.4rem;font-size:.85rem;color:var(--muted)}
+.b-page b{color:var(--ink);font:700 1rem var(--display)}
+.opline{display:flex;gap:.5rem;align-items:baseline;font-size:.9rem}
+.opline code{color:var(--accent);font-weight:700;white-space:nowrap}
+.qout{font:600 1rem var(--mono);padding:.8rem 1rem;border-radius:12px;background:var(--task);color:var(--task-ink);word-break:break-all}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.8rem 1rem;font-size:.92rem;transition:border-color .2s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good)} .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+
+/* email */
+.mailbox{display:flex;flex-direction:column;gap:.55rem}
+.mailbox label{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.who-card{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:var(--surface);font-size:.86rem;display:flex;flex-direction:column;gap:.15rem}
+.who-card b{font-size:.92rem}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center;flex:none;transition:--p .4s}
+.ring span{width:72px;height:72px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 1.3rem var(--display)}
+.checks{display:flex;flex-direction:column;gap:.35rem}
+.checks div{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted)}
+.checks div.pass{color:var(--ink)} .checks div .ic{color:var(--line)} .checks div.pass .ic{color:var(--good)}
+
+/* quiz + wrap */
+.qprog{display:flex;gap:.3rem}
+.qprog i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.qprog i.d{background:var(--accent)}
+.tick{display:flex;gap:.7rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;width:100%}
+.tick .box{width:1.35rem;height:1.35rem;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;flex:none;color:transparent}
+.tick.on{background:var(--good-soft);border-color:var(--good)}
+.tick.on .box{background:var(--good);border-color:var(--good);color:#fff}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:.5rem;padding-block:.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--surface);border-top:1px solid var(--line)}
+.nav .arrow{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.nav .arrow:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.nav .arrow:disabled{opacity:.35;cursor:not-allowed}
+.chips{display:flex;gap:.3rem;flex:1;min-width:0;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:.25rem .7rem;font:600 .78rem var(--body);white-space:nowrap}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.count{font:600 .78rem var(--mono);color:var(--muted);min-width:3.8rem;text-align:right}
+@media (max-width:560px){.notesbtn{padding:.3rem .55rem}.bar{gap:.5rem}.brand{font-size:.9rem}.count{display:none}.who span{display:none}.brand small{display:none}}
+
+
+.mon{background:#0A1015;color:#7CF5D8;font:500 .82rem/1.7 var(--mono);border-radius:12px;padding:1rem;min-height:230px;border:6px solid var(--ink);overflow:hidden}
+.mon .ln{animation:pop .3s both}
+.lgn{margin:.6rem auto 0;width:min(100%,230px);background:#ffffff14;border-radius:12px;padding:.8rem;text-align:center;color:#fff;font-family:var(--body)}
+.lgn .av{width:46px;height:46px;border-radius:50%;background:#ffffff40;margin:0 auto .4rem}
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.7rem}
+.big{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:var(--surface)}
+.big b{font:700 1.7rem var(--display);line-height:1.1;color:var(--accent)}.big small{color:var(--muted);font-size:.78rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.bits{display:flex;gap:.35rem;flex-wrap:wrap}
+.bit{display:flex;flex-direction:column;align-items:center;gap:.15rem;font:700 .7rem var(--mono);color:var(--muted)}
+.bit button{width:2.6rem;height:2.9rem;border-radius:9px;border:1px solid var(--line);border-bottom-width:3px;background:var(--surface);font:700 1.2rem var(--mono)}
+.bit button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chr{font:700 3rem var(--display);line-height:1;min-width:3rem;text-align:center}
+.bn-row{display:flex;gap:.6rem;align-items:center;font:600 .86rem var(--mono);padding:.3rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.bn-row b{font:700 1.1rem var(--display);min-width:1.4rem}
+.tm{width:100%;border-collapse:collapse;font-size:.86rem}
+.tm th,.tm td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+.tm th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm .num{font-family:var(--mono);text-align:right}
+.tm .hot{color:var(--bad);font-weight:700}
+.tmwrap{overflow-x:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lag{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin var(--sp,1s) linear infinite}
+
+
+.fw-stage{position:relative;height:300px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);overflow:hidden}
+.fw-w{position:absolute;font:700 1rem var(--mono);padding:.2rem .6rem;border-radius:99px;background:var(--surface);border:1px solid var(--ink);white-space:nowrap}
+.fw-w.m{background:var(--warm-soft);border-color:var(--warm)}
+.fw-w b{color:var(--warm)}
+.fw-floor{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--bad)}
+.fw-over{position:absolute;inset:0;display:none;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 88%,transparent);text-align:center;padding:1rem}
+.fw-over.on{display:flex}
+.chart{width:100%;height:auto;display:block}
+.chart .ax{stroke:var(--line);stroke-width:1}.chart .lb{fill:var(--muted);font:600 11px var(--body)}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.chart .dt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.chart .band{fill:var(--good-soft)}.chart .tg{stroke:var(--good);stroke-dasharray:5 4;stroke-width:1.5}
+.chart.ex .ln{stroke:var(--muted);stroke-dasharray:2 6}.chart.ex .dt{fill:var(--muted)}
+.pv{position:relative;height:210px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#0E8A83,#1C3F63);transition:background .4s}
+.pv .wnd{position:absolute;left:12%;top:14%;width:60%;height:50%;border-radius:8px;background:#fff;color:#111;padding:.4rem .6rem;font-size:.78rem;font-weight:700;transition:background .3s,color .3s;box-shadow:0 8px 20px #0004}
+.pv.dark .wnd{background:#1c2630;color:#eee}
+.pv .ov{position:absolute;inset:0;background:#FF9A2E;mix-blend-mode:multiply;opacity:0;transition:opacity .4s;pointer-events:none}
+.pv .dim{position:absolute;inset:0;background:#000;pointer-events:none;transition:opacity .2s}
+.pv .tb2{position:absolute;left:0;right:0;bottom:0;height:30px;background:#16242D;color:#E9F1F4;display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:0 .7rem;font:600 .72rem var(--mono)}
+.swatch{width:3rem;height:2.2rem;border-radius:8px;border:2px solid var(--line);padding:0}
+.swatch.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.sw-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.tg-btn{width:3rem;height:1.7rem;border-radius:99px;border:1px solid var(--line);background:var(--surface2);position:relative;transition:background .2s}
+.tg-btn::after{content:"";position:absolute;top:2px;left:2px;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.tg-btn.on{background:var(--accent-soft);border-color:var(--accent)}.tg-btn.on::after{transform:translateX(1.3rem);background:var(--accent)}
+
+
+.seg{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center;font:600 .92rem var(--mono)}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.35rem .6rem;font:inherit}
+.seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg span{color:var(--muted)}
+.tree{display:flex;flex-direction:column;gap:.15rem;font:500 .86rem var(--mono)}
+.tree div{padding:.2rem .5rem;border-radius:6px;display:flex;gap:.4rem;align-items:center}
+.tree div.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.fl{width:100%;border-collapse:collapse;font-size:.86rem}
+.fl th,.fl td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+.fl th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fl tbody tr{cursor:pointer}.fl tbody tr:hover{background:var(--surface2)}
+.fl tr.right{background:var(--good-soft)}.fl tr.wrong{background:var(--bad-soft)}
+.md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.4rem;min-height:140px;padding:.7rem;border:1px dashed var(--line);border-radius:12px;background:var(--surface2);align-content:start}
+.md-fold{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:.5rem}
+.md-fold button{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.7rem .4rem;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;font-size:.85rem}
+.md-fold button .ic{width:32px;height:32px;color:var(--warm)}
+.md-fold button:hover{border-color:var(--accent)}
+
+
+.usbf{display:flex;gap:.5rem;flex-wrap:wrap}
+.usbf .file.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.rule{display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .3s}
+.rule b{font:700 1.6rem var(--display);min-width:2rem;color:var(--muted)}
+.rule.pass{background:var(--good-soft);border-color:var(--good)}.rule.pass b{color:var(--good)}
+.pick{display:flex;gap:.6rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.92rem;text-align:left;width:100%}
+.pick.on{background:var(--accent-soft);border-color:var(--accent)}
+.pick:disabled{opacity:.7;cursor:default}
+.doc{min-height:150px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.8rem 1rem;font-size:.95rem;white-space:pre-wrap}
+.clip{display:flex;flex-direction:column;gap:.35rem}
+.clip button{text-align:left;padding:.5rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:.86rem}
+.clip button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.race-n{font:700 clamp(2.4rem,9vw,4rem) var(--display);line-height:1}
+
+
+.net{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;padding-top:1.4rem}
+.node{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;font:600 .7rem/1.25 var(--body);padding:.6rem .2rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .3s}
+.node .ic{width:26px;height:26px}
+.node.lit{border-color:var(--warm);background:var(--warm-soft);transform:translateY(-3px)}
+.node.err{border-color:var(--bad);background:var(--bad-soft)}
+.pkt{position:absolute;top:.15rem;width:16px;height:16px;border-radius:50%;background:var(--warm);transform:translateX(-50%);transition:left .8s ease-in-out;left:10%}
+.wf{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);width:100%;text-align:left}
+.wf:hover{border-color:var(--accent)}
+.wf.conn{background:var(--good-soft);border-color:var(--good)}
+.sig{font:700 .9rem var(--mono);color:var(--accent);letter-spacing:-.1em}
+.sticker{border:2px dashed var(--warm);background:var(--warm-soft);border-radius:10px;padding:.5rem .8rem;font-size:.84rem}
+.adpage{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.adbar{padding:.4rem .8rem;background:var(--surface2);border-bottom:1px solid var(--line);font:600 .76rem var(--mono);display:flex;gap:.4rem;align-items:center}
+.adbody{padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.7rem}
+.adb{border:0;border-radius:8px;padding:.9rem .7rem;font-weight:800;font-size:.95rem;color:#fff;position:relative}
+.adb .ad{position:absolute;top:2px;right:4px;font:600 .55rem var(--body);opacity:.7}
+.adb.a1{background:#16A34A}.adb.a2{background:#DC2626;animation:ring 1.2s infinite}.adb.a3{background:#7C3AED}
+.adb.real{background:var(--surface2);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.res{padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.85rem}
+.res b{color:var(--accent);display:block}.res small{color:var(--muted)}
+
+
+.mailh{display:flex;flex-direction:column;gap:.15rem;font-size:.86rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.mailh b{font-size:.95rem}
+.blast{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
+.blast i{height:20px;border-radius:5px;background:var(--bad-soft);border:1px solid var(--bad);animation:pop .3s both}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.5rem}
+.bk button{padding:.7rem;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;display:flex;flex-direction:column;gap:.1rem;align-items:center}
+.bk button small{font-weight:500;color:var(--muted)}
+.bk button:hover{border-color:var(--accent)}
+.mi{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.86rem}
+.mi b{font-size:.88rem}.mi span{color:var(--muted)}
+.mi.sel{background:var(--accent-soft);border-color:var(--accent)}
+
+
+.myth{font:700 clamp(1.3rem,3.6vw,1.8rem)/1.25 var(--display);text-wrap:balance}
+.stars{font-size:2rem;color:var(--warm);letter-spacing:.2rem}
+.bdg{display:flex;flex-direction:column;gap:.15rem;align-items:flex-start;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);opacity:.55;transition:all .3s}
+.bdg b{font-size:.88rem}.bdg small{color:var(--muted);font-size:.74rem}
+.bdg.on{opacity:1;background:var(--good-soft);border-color:var(--good)}
+.bdg .ic{width:20px;height:20px;color:var(--muted)}.bdg.on .ic{color:var(--good)}
+.lvl{font:700 clamp(1.6rem,5vw,2.4rem) var(--display)}
+
+
+.notesbtn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:.3rem .75rem;font:600 .76rem var(--body);white-space:nowrap}
+.notesbtn[aria-expanded="true"]{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+.notes{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;max-height:42vh;overflow:auto;background:var(--surface);border:1px solid var(--warm);border-radius:14px;padding:.9rem 1rem;box-shadow:0 14px 36px #0003;z-index:40;font-size:.92rem;animation:pop .25s both}
+
+
+.pwin{font:700 1.4rem var(--mono);letter-spacing:.04em}
+.timebig{font:700 clamp(1.5rem,4.5vw,2.4rem) var(--display);line-height:1.1}
+.phone{width:168px;border:6px solid var(--ink);border-radius:24px;padding:.9rem .6rem;text-align:center;background:var(--surface);flex:none}
+.phone .cd{font:700 2rem var(--mono);letter-spacing:.12em;color:var(--accent)}
+.phone small{color:var(--muted);font-size:.7rem;display:block}
+.login{border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface);display:flex;flex-direction:column;gap:.5rem}
+.wchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.wchip{font:700 .95rem var(--mono);padding:.35rem .7rem;border:1px solid var(--ink);border-radius:99px;background:var(--surface);animation:pop .3s both}
+.audit{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .3s}
+.audit.ok{background:var(--good-soft);border-color:var(--good)}
+.audit.bad{background:var(--bad-soft);border-color:var(--bad)}
+.audit b{display:block;font-size:.92rem}.audit small{color:var(--muted)}
+
+
+.email{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:1rem;display:flex;flex-direction:column;gap:.7rem;font-size:.92rem}
+.email .eh{border-bottom:1px solid var(--line);padding-bottom:.6rem;display:flex;flex-direction:column;gap:.2rem}
+.email p{margin:0}
+.hot{cursor:pointer;border-radius:4px;padding:0 3px;border-bottom:2px dotted var(--muted);transition:background .2s}
+.hot:hover{background:var(--warm-soft)}
+.hot.found{background:var(--bad-soft);border-bottom:2px solid var(--bad)}
+.hot.okp{background:var(--good-soft);border-bottom:2px solid var(--good)}
+.btnlike{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.4rem .9rem;border-radius:8px;font-weight:700;border:0}
+.flagrow{display:flex;gap:.5rem;align-items:flex-start;font-size:.88rem;padding:.4rem .6rem;border-radius:9px;background:var(--bad-soft);animation:pop .3s both}
+.flagrow b{white-space:nowrap}
+.urlbox{font:600 .88rem var(--mono);padding:.7rem .9rem;border-radius:10px;background:var(--task);color:var(--task-ink);word-break:break-all}
+.urlbox b{color:#FFD27A;text-decoration:underline}
+.bubble{max-width:34rem;padding:.8rem 1rem;border-radius:16px 16px 16px 4px;background:var(--surface2);border:1px solid var(--line);font-size:.98rem}
+.bubble small{display:block;color:var(--muted);margin-bottom:.2rem;font-weight:600}
+
+
+.updrow{display:flex;flex-direction:column;gap:.25rem;font-size:.86rem}
+.updrow .meter{height:8px}
+.reboot{position:absolute;inset:0;background:#05080B;color:#fff;display:none;flex-direction:column;gap:.8rem;align-items:center;justify-content:center;border-radius:14px;z-index:5;text-align:center;padding:1rem}
+.reboot.on{display:flex}
+.reboot .lag{border-color:#ffffff40;border-top-color:#fff}
+.scanfile{font:500 .78rem var(--mono);color:var(--muted);min-height:1.2rem;word-break:break-all}
+.threat{border:2px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:.7rem .9rem;display:flex;flex-direction:column;gap:.5rem}
+.drow{display:flex;gap:.7rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.9rem;flex-wrap:wrap}
+.drow.safe{background:var(--good-soft);border-color:var(--good)}.drow.lost{background:var(--bad-soft);border-color:var(--bad)}
+.drow .why{flex-basis:100%;font-size:.82rem;color:var(--muted)}
+.prof{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:1rem;display:flex;flex-direction:column;gap:.5rem;font-size:.9rem}
+.prof .av{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font:700 1.1rem var(--display);color:var(--accent)}
+.prof .line{display:flex;gap:.5rem;align-items:center;padding:.35rem .6rem;border-radius:8px;background:var(--surface2)}
+.prof .line.risk{background:var(--bad-soft);color:var(--bad)}
+
+
+.rb-tabs{display:flex;gap:.2rem;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.rb-tabs button{border:0;background:none;padding:.5rem .9rem;font-weight:600;font-size:.9rem;border-bottom:3px solid transparent;margin-bottom:-2px}
+.rb-tabs button.on{border-color:var(--accent);color:var(--accent)}
+.rb-tabs button.bad{background:var(--bad-soft)}.rb-tabs button.good{background:var(--good-soft)}
+.rb-body{display:flex;gap:.6rem;flex-wrap:wrap;padding:.8rem 0}
+.rb-g{border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:var(--surface2);min-width:130px;flex:1}
+.rb-g b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.rb-g span{font-size:.86rem}
+.cmp{width:100%;border-collapse:collapse;font-size:.86rem}.cmp th,.cmp td{padding:.4rem .6rem;border-bottom:1px solid var(--line);text-align:left}.cmp th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dlg{border:1px solid var(--ink);border-radius:12px;background:var(--surface);overflow:hidden}
+.dlg-t{background:var(--surface2);padding:.45rem .8rem;font-weight:700;font-size:.86rem;border-bottom:1px solid var(--line)}
+.dlg-b{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;min-height:200px}
+.dlg-b>div{padding:.6rem}
+.dlg-l{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:.15rem;font-size:.86rem}
+.dlg-l button{display:flex;gap:.4rem;align-items:center;text-align:left;border:0;background:none;padding:.3rem .5rem;border-radius:6px}
+.dlg-l button:hover{background:var(--surface2)}.dlg-l button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.tool{display:flex;gap:.3rem;flex-wrap:wrap;padding:.4rem;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--surface2);align-items:center}
+.tool button{min-width:2.1rem;height:2.1rem;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-weight:700}
+.tool button.on,.tool button:hover{background:var(--accent-soft);border-color:var(--accent)}
+.tool select{width:auto;padding:.3rem .5rem;border-radius:7px}
+#fm-ed{min-height:220px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--surface);padding:1rem;font-size:1rem;line-height:1.35;outline:none}
+#fm-ed:focus{box-shadow:0 0 0 2px var(--accent)}
+.sp-e{border-bottom:2px wavy var(--bad);cursor:pointer}
+.sp-s{cursor:pointer;border-radius:3px}.sp-s:hover{background:var(--warm-soft)}
+.sp-ok{background:var(--good-soft);border-radius:3px}
+.sugg{display:flex;gap:.4rem;flex-wrap:wrap}
+.docp{font-size:1.05rem;line-height:1.9;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+
+
+.hd-l{display:flex;gap:.5rem;align-items:center;padding:.4rem .5rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.hd-l select{width:9.5rem;padding:.3rem .4rem;font-size:.82rem;flex:none}
+.hd-l .tx{flex:1;min-width:0}
+.hd-l.good{background:var(--good-soft);border-color:var(--good)}.hd-l.bad{background:var(--bad-soft);border-color:var(--bad)}
+.st-T{font:700 1.5rem var(--display)}.st-H1{font:700 1.2rem var(--display)}.st-H2{font:600 1.02rem var(--display);color:var(--muted)}.st-N{font-size:.88rem}
+.navp{display:flex;flex-direction:column;gap:.25rem;font-size:.86rem}
+.navp div{padding:.2rem .4rem;border-radius:6px;background:var(--surface2)}
+.lst{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:560px){.lst{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(6,1.7rem);gap:3px;width:max-content}
+.pgrid button{width:1.7rem;height:1.7rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:0}
+.pgrid button.on{background:var(--accent-soft);border-color:var(--accent)}
+.wtab{border-collapse:collapse;width:100%}
+.wtab td{border:1px solid var(--ink);padding:.4rem .5rem;min-width:3rem;outline:none}
+.wtab.hdr tr:first-child td{background:var(--accent-soft);font-weight:700}
+.sheet{border:1px solid var(--line);border-radius:6px;background:#fff;color:#111;padding:1rem 1.2rem;font-size:.84rem;line-height:1.5;overflow:hidden;box-shadow:0 2px 8px #0002}
+.sheet figure{margin:.3rem 0}.sheet figcaption{font-size:.74rem;color:#555;text-align:center;margin-top:.2rem}
+.pic{display:block;transition:width .3s}
+.pic.sq{float:left;margin:0 .8rem .3rem 0}
+.pic svg{width:100%;height:auto;display:block}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.8rem}
+.pagep{position:relative;aspect-ratio:3/4;background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;padding:1.6rem 1rem;font-size:.7rem;box-shadow:0 2px 8px #0002;display:flex;flex-direction:column;gap:.3rem}
+.pagep .hd{position:absolute;top:.5rem;left:1rem;color:#555;font-size:.62rem}
+.pagep .pn{position:absolute;font:700 .7rem var(--mono)}
+.pagep .cv{margin:auto;text-align:center;font:700 1.1rem var(--display)}
+
+
+.cover{aspect-ratio:3/4;max-width:340px;width:100%;margin:0 auto;background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 10px #0003;padding:2.2rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.cover h4{margin:0;font:700 1.45rem/1.15 var(--display);text-wrap:balance}
+.cover .sub{font-size:.95rem;color:#555;margin-top:.5rem;letter-spacing:.08em;text-transform:uppercase}
+.cover .rule{height:3px;width:56px;background:#0A7A74;margin:.9rem auto 0}
+.cover .meta{font-size:.84rem;line-height:1.7;text-align:left}
+.cover .ph{color:#aaa}
+.cover.serif{font-family:Georgia,"Times New Roman",serif}.cover.serif h4{font-family:Georgia,"Times New Roman",serif}
+.tocp{border:1px solid var(--line);border-radius:6px;background:#fff;color:#111;padding:1rem 1.2rem;font-size:.9rem}
+.tocp h4{margin:0 0 .5rem;font:700 1.1rem var(--display)}
+.toc-r{display:flex;gap:.4rem;align-items:baseline;padding:.1rem 0}
+.toc-r i{flex:1;border-bottom:1px dotted #888;transform:translateY(-3px)}
+.toc-r.l2{padding-left:1.2rem;color:#444}
+.stale{border:2px solid var(--warm);background:var(--warm-soft);border-radius:10px;padding:.5rem .8rem;font-size:.86rem}
+.refout{padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.92rem;line-height:1.5}
+.refout i{font-style:italic}
+
+
+.secrow{display:flex;gap:.6rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:all .25s}
+.secrow.good{background:var(--good-soft);border-color:var(--good)}.secrow.bad{background:var(--bad-soft);border-color:var(--bad)}
+.secrow .t{flex:1;min-width:0}.secrow .t b{display:block}.secrow .t small{color:var(--muted)}
+.secrow .mv{display:flex;flex-direction:column;gap:.15rem}.secrow .mv button{width:1.9rem;height:1.5rem;border:1px solid var(--line);border-radius:6px;background:var(--surface2);font-size:.7rem;padding:0}
+.secrow .num{font:700 1.2rem var(--display);color:var(--muted);width:1.6rem;text-align:center}
+.vw{min-height:210px}
+.vw .sheet.shift{font-family:"Courier New",monospace;letter-spacing:.04em;font-size:.9rem}
+.vw .fig{height:70px;border:2px dashed #999;border-radius:6px;display:grid;place-items:center;font-size:.74rem;color:#666;margin:.4rem 0}
+.pill{display:inline-block;font:700 .72rem var(--body);padding:.2rem .6rem;border-radius:99px}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.good{background:var(--good-soft);color:var(--good)}
+
+
+.cl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding-top:1.4rem}
+.cl .nd{display:flex;flex-direction:column;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:12px;padding:.7rem .4rem;background:var(--surface);text-align:center;font-size:.78rem;transition:all .3s}
+.cl .nd .ic{width:30px;height:30px}.cl .nd.lit{border-color:var(--accent);background:var(--accent-soft)}.cl .nd.off{opacity:.45}
+.cl .nd .fl2{font:600 .72rem var(--mono);color:var(--accent);min-height:1.1rem}
+.cl .pk{position:absolute;top:.15rem;left:16.6%;width:16px;height:16px;border-radius:50%;background:var(--warm);transform:translateX(-50%);transition:left .7s ease-in-out}
+.drv{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.drv-b{display:flex;gap:.4rem;flex-wrap:wrap;padding:.5rem;border-bottom:1px solid var(--line);background:var(--surface2)}
+.drv-b .btn{padding:.3rem .65rem;font-size:.82rem}
+.drv-c{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;padding:.4rem .7rem;font-size:.84rem;border-bottom:1px solid var(--line)}
+.drv-c button{background:none;border:0;color:var(--accent);font-weight:600;padding:.1rem .3rem}
+.drv-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.4rem;padding:.7rem;min-height:130px;align-content:start}
+.shd{border:1px solid var(--ink);border-radius:12px;background:var(--surface);padding:.9rem;display:flex;flex-direction:column;gap:.55rem;animation:pop .25s both}
+.ppl{display:flex;justify-content:space-between;gap:.5rem;align-items:center;font-size:.86rem;padding:.35rem .5rem;border-radius:8px;background:var(--surface2)}
+
+
+.scan{position:relative;height:280px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#5A4636,#3B2E24);display:grid;place-items:center;perspective:700px;border:1px solid var(--line)}
+.scan .pg2{position:relative;width:62%;aspect-ratio:3/4;max-height:90%;background:linear-gradient(100deg,#e8dfc8 0,#f4eddb 40%,#efe6d1 100%);color:#2b2b3a;padding:.8rem;font:500 .72rem/1.5 "Segoe Print","Comic Sans MS",cursive;transform:rotateX(38deg) rotateZ(-8deg) translateY(10px);transition:transform .9s cubic-bezier(.3,.8,.3,1),filter .5s,width .6s,max-height .6s;box-shadow:0 14px 30px #0008;overflow:hidden}
+.scan .pg2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0006,transparent 50%);transition:opacity .5s;pointer-events:none}
+.scan.flat{background:#222}
+.scan.flat .pg2{transform:none;width:70%;box-shadow:none}
+.scan.clean .pg2::after{opacity:0}
+.scan.doc .pg2{filter:grayscale(1) contrast(1.7) brightness(1.15)}
+.scan.board .pg2{filter:contrast(1.4) saturate(1.5)}
+.scan .edge{position:absolute;inset:6%;border:3px dashed #3FCFC3;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .4s}
+.scan.edges .edge{opacity:1}.scan.flat .edge{opacity:0}
+.vh{display:flex;flex-direction:column;gap:.2rem;text-align:left;width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.86rem}
+.vh small{color:var(--muted)}.vh.sel{background:var(--accent-soft);border-color:var(--accent)}.vh.cur{border-left:4px solid var(--warm)}
+.vdoc p{margin:0 0 .5rem}.vdoc .miss{padding:.4rem .6rem;border:2px dashed var(--bad);border-radius:8px;color:var(--bad);font-size:.85rem}
+
+
+.kd{animation:kd .6s both;animation-delay:calc(var(--d)*.15s)}@keyframes kd{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bx.nope{animation:shk .35s}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tab.cur{background:var(--accent-soft);border-color:var(--accent)}
+.tabx{border:0;background:none;padding:0 .2rem;font-weight:700;color:var(--muted)}
+.dlg label{font-size:.88rem;display:flex;gap:.5rem;align-items:center}
+.dlg select{margin-left:.4rem}
+.fakehit{animation:shk .35s}
+
+.wchip.on{background:var(--accent-soft);border-color:var(--accent)}
+
+.qr{display:grid;grid-template-columns:repeat(9,1fr);width:132px;aspect-ratio:1;gap:2px;position:relative;background:#fff;padding:6px;border:1px solid var(--line);border-radius:6px}
+.qr b{background:#111}.qr b.w{background:transparent}
+.qr .beam{position:absolute;left:0;right:0;height:3px;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:beam 1.4s ease-in-out infinite alternate}
+@keyframes beam{from{top:4px}to{top:calc(100% - 7px)}}
+.speak{animation:spk 1.4s infinite}@keyframes spk{50%{box-shadow:0 0 0 4px var(--accent-soft);border-color:var(--accent)}}
+.tile{aspect-ratio:16/10;border:1px solid var(--line);border-radius:10px;background:var(--surface2);display:grid;place-items:center;font-size:.8rem;position:relative}
+.tile small{position:absolute;left:.4rem;bottom:.25rem;color:var(--muted)}
+.tile.off{background:var(--ink);color:#fff}
+.bub{background:var(--good-soft);border-radius:10px;padding:.35rem .6rem;font-size:.8rem;max-width:90%;text-align:left;align-self:flex-start}
+.bub.me{background:var(--accent-soft);align-self:flex-end}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand">Lecture 02<small>Internet and Communication</small></div>
+    <div class="xpchip" id="xpchip" title="Experience points">0 XP</div>
+    <div class="who"><b>Taminul Islam</b><br><span>Dept. of CSE, University of Barishal</span></div>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  </header>
+
+  <main class="deck" id="deck" tabindex="-1" aria-label="Slides">
+
+    <section class="slide" data-s="0" aria-label="Title">
+      <div class="wrap hero">
+        <p class="kicker">Basic Computer Skills · Lecture 02</p>
+        <h1>Lecture 02: Internet and Communication</h1>
+        <p class="lead">Browser, smart searching, professional email and online classes. Every slide has something to click, type or try.</p>
+        <div class="keys-demo" aria-hidden="true"><span class="keycap" style="--k:0">W</span><span class="keycap" style="--k:1">W</span><span class="keycap" style="--k:2">W</span><span class="keycap" style="--k:3">@</span></div>
+        <div class="presenter"><strong>Taminul Islam</strong><span>Dept. of CSE, University of Barishal</span></div>
+        <div class="row"><button class="btn primary" data-go="1">Start the lecture</button><span class="hint">Use the arrow keys, the buttons below, or swipe</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="0" aria-label="Roadmap">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">The plan</p><h2>Four parts, one hour</h2><p class="lead">By the end you can use a browser confidently, search like an expert, judge a source, write a professional email and join an online class. Tap a part to jump to it.</p></div>
+        <div class="grid3" id="roadmap"></div>
+      </div>
+    </section>
+
+    
+    <!-- P1 KINDS -->
+    <section class="slide" data-s="1" aria-label="Browser, search engine, internet">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Browser</p><h2>Three words people mix up</h2><p class="lead">The internet is the road network. A browser is your car. A search engine is the map that tells you where to go. Sort each item into the right group.</p></div>
+        <div class="grid3">
+          <div class="who-card kd" style="--d:0"><b>The internet</b><span>Cables, servers and routers that connect computers around the world.</span></div>
+          <div class="who-card kd" style="--d:1"><b>Browser</b><span>The app you open to visit websites: Chrome, Edge, Firefox.</span></div>
+          <div class="who-card kd" style="--d:2"><b>Search engine</b><span>A website that finds other websites: Google, Bing.</span></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="kd-box"></div>
+      </div>
+    </section>
+
+    <!-- P1 PARTS -->
+    <section class="slide" data-s="1" aria-label="Parts of a browser window">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Browser</p><h2>Find the part</h2><p class="lead">Every browser looks like this. Click the part you are asked for.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
+          <div class="row" style="justify-content:space-between"><b id="bp-q" style="font-size:1.02rem"></b><span class="chip" id="bp-s"></span></div>
+          <div class="browser" id="bp-b">
+            <div class="b-tabs"><button class="bx tab" data-part="tab">Physics notes</button><button class="bx" data-part="newtab" aria-label="New tab">+</button></div>
+            <div class="b-nav"><button class="bx" data-part="back" aria-label="Back"><i data-ic="back"></i></button><button class="bx" data-part="reload" aria-label="Refresh"><i data-ic="reload"></i></button><button class="bx addr" data-part="address"><i data-ic="lock" data-sz="14"></i> www.physics-notes.example.edu</button><button class="bx" data-part="star" aria-label="Bookmark"><i data-ic="star"></i></button><button class="bx" data-part="menu" aria-label="Menu">&#8942;</button></div>
+            <div class="b-page"><b>Physics: Motion in a straight line</b><span>Lecture notes for HSC students. Updated 2025.</span></div>
+          </div>
+          <p class="msg" id="bp-m" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- P1 TABS -->
+    <section class="slide" data-s="1" aria-label="Tabs">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Browser</p><h2>Tabs: many pages, one window</h2><p class="lead">Use the buttons to try each shortcut. The real keys are shown on each button. Watch the laptop speed meter when you open too many.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="browser"><div class="b-tabs" id="tb-t" style="flex-wrap:wrap"></div><div class="b-nav"><span class="bx addr" id="tb-a"></span></div><div class="b-page" id="tb-p"></div></div>
+            <div class="row"><button class="btn" id="tb-new">New tab <span class="keycap" style="font-size:.7rem">Ctrl+T</span></button><button class="btn" id="tb-close">Close tab <span class="keycap" style="font-size:.7rem">Ctrl+W</span></button><button class="btn" id="tb-re">Reopen <span class="keycap" style="font-size:.7rem">Ctrl+Shift+T</span></button><button class="btn" id="tb-sw">Next tab <span class="keycap" style="font-size:.7rem">Ctrl+Tab</span></button></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="card"><h3>Laptop speed</h3><div class="meter" style="margin:.5rem 0"><i id="tb-m"></i></div><p class="hint" id="tb-h"></p></div>
+            <div class="card"><h3>Mission</h3><ul class="todo" id="tb-todo"><li>Open 3 new tabs</li><li>Close one tab</li><li>Reopen the tab you closed</li><li>Switch to the next tab</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P1 BOOKMARKS -->
+    <section class="slide" data-s="1" aria-label="Bookmarks">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Browser</p><h2>Bookmarks: never lose a good page</h2><p class="lead">Press the star or Ctrl+D, then pick a folder. Put every study site in the Study folder and keep the rest out of it.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.5rem" id="bm-list"></div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="card"><h3>Bookmarks bar</h3><div class="row" id="bm-bar" style="margin:.5rem 0"></div><p class="hint">Show or hide this bar with Ctrl+Shift+B. Signed-in bookmarks follow you to your phone.</p></div>
+            <div class="row"><button class="btn primary" id="bm-chk">Check my folders</button></div>
+            <p class="msg" id="bm-m" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P1 DOWNLOADS -->
+    <section class="slide" data-s="1" aria-label="Downloads">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Browser</p><h2>Download safely</h2><p class="lead">Step 1: find the real download link among the ads. Step 2: decide which downloaded files are safe to open.</p></div>
+        <div class="grid2">
+          <div class="browser"><div class="adbar"><i data-ic="lock" data-sz="14"></i> free-notes-download.example.com <span class="hint" style="margin-left:auto">Step 1</span></div>
+            <div class="adbody">
+              <button class="adb a1" data-d="ad"><span class="ad">Ad</span>DOWNLOAD NOW</button>
+              <button class="adb a2" data-d="ad"><span class="ad">Ad</span>FAST DOWNLOAD</button>
+              <button class="adb real" data-d="real">physics-notes.pdf (1.2 MB)</button>
+              <button class="adb a3" data-d="ad"><span class="ad">Ad</span>Your PC has a virus!</button>
+            </div>
+            <div style="padding:0 1rem 1rem"><div class="meter"><i id="dl-m"></i></div><p class="msg" id="dl-m1" aria-live="polite"></p></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="dl-box"><span class="tag">Step 2</span><p class="hint">Finish step 1 to unlock this check. Press Ctrl+J in a real browser to see your downloads list.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P1 HISTORY -->
+    <section class="slide" data-s="1" aria-label="History and cookies">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Browser</p><h2>Leaving a shared computer</h2><p class="lead">You used the college lab PC. Before you leave, sign out and clear your traces. Open the clear data dialog with Ctrl+Shift+Delete.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem">
+            <div class="row" style="justify-content:space-between"><h3>Lab PC browser</h3><span class="chip" id="hs-u"></span></div>
+            <div class="res"><b>Browsing history</b><div id="hs-l"></div></div>
+            <div class="row"><button class="btn" id="hs-out">Sign out of Gmail</button><button class="btn" id="hs-open">Clear browsing data</button></div>
+            <div class="dlg" id="hs-d" hidden><div class="dlg-t">Clear browsing data</div><div style="padding:.7rem;display:flex;flex-direction:column;gap:.4rem">
+              <label><input type="checkbox" data-c="hist" checked> Browsing history</label><label><input type="checkbox" data-c="cook" checked> Cookies and site data</label><label><input type="checkbox" data-c="cache"> Cached images and files</label><label><input type="checkbox" data-c="pw"> Saved passwords</label>
+              <label>Time range <select id="hs-r"><option value="1">Last hour</option><option value="24">Last 24 hours</option><option value="all">All time</option></select></label>
+              <div class="row"><button class="btn primary" id="hs-go">Clear data</button><button class="btn" id="hs-x">Cancel</button></div></div></div>
+            <p class="msg" id="hs-m" aria-live="polite"></p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="card"><h3>Mission</h3><ul class="todo" id="hs-todo"><li>Sign out of your account</li><li>Clear browsing history</li><li>Clear cookies</li></ul></div>
+            <div class="card"><h3>Incognito or InPrivate window</h3><p class="hint" style="margin-top:.3rem">Shortcut: Ctrl+Shift+N. It does not save history or cookies on this computer after you close it. Your college network, your teacher and the websites can still see what you do.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- P2 OPERATORS -->
+    <section class="slide" data-s="2" aria-label="Search operators lab">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Search skills</p><h2>Search operators lab</h2><p class="lead">Type a search and watch the results change. Complete the four missions using the tricks in the table.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="card" style="display:flex;flex-direction:column;gap:.5rem">
+              <input type="text" id="op-q" placeholder='Try: "periodic table" filetype:pdf' aria-label="Search" autocomplete="off" spellcheck="false">
+              <div class="row"><span class="chip" id="op-n"></span><button class="btn" id="op-c">Clear</button></div>
+              <div style="display:flex;flex-direction:column;gap:.4rem" id="op-r"></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <table class="cmp"><thead><tr><th>Trick</th><th>Example</th><th>Does</th></tr></thead><tbody>
+              <tr><td>Quotes</td><td class="mono">"third law"</td><td>Exact phrase</td></tr>
+              <tr><td>Minus</td><td class="mono">newton -biscuit</td><td>Removes a word</td></tr>
+              <tr><td>site:</td><td class="mono">site:edu</td><td>Only that site type</td></tr>
+              <tr><td>filetype:</td><td class="mono">filetype:pdf</td><td>Only that file type</td></tr></tbody></table>
+            <div class="card"><h3>Missions</h3><ul class="todo" id="op-todo"><li>Search an exact phrase with quotes</li><li>Show only PDFs with filetype:pdf</li><li>Remove a word with a minus sign (try newton -biscuit)</li><li>Show only educational sites with site:edu</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P2 BUILDER -->
+    <section class="slide" data-s="2" aria-label="Build the query">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Search skills</p><h2>Build the perfect query</h2><p class="lead">Read the goal, then tap the pieces that make the best search. Pieces you do not need are decoys.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
+          <div class="row" style="justify-content:space-between"><span class="chip" id="qb-n"></span></div>
+          <p id="qb-g" style="font-size:1.02rem;font-weight:600"></p>
+          <div class="row" id="qb-t"></div>
+          <div class="urlbox" id="qb-o" style="min-height:2.4rem"></div>
+          <div class="row"><button class="btn primary" id="qb-chk">Check</button><button class="btn" id="qb-clr">Clear</button></div>
+          <p class="msg" id="qb-m" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- P2 CRAAP -->
+    <section class="slide" data-s="2" aria-label="Is this source reliable">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Search skills</p><h2>Is this source reliable?</h2><p class="lead">Use the CRAAP test: Currency, Relevance, Authority, Accuracy, Purpose. Mark each as OK or a Problem for the question shown.</p></div>
+        <div class="grid2">
+          <div class="email" id="cr-p"></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.5rem">
+            <div class="row" style="justify-content:space-between"><h3>Your verdict</h3><span class="chip" id="cr-n"></span></div>
+            <div id="cr-rows" style="display:flex;flex-direction:column;gap:.4rem"></div>
+            <div class="row"><button class="btn primary" id="cr-chk">Check my verdict</button></div>
+            <p class="msg" id="cr-m" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P2 FLAGS -->
+    <section class="slide" data-s="2" aria-label="Red flag hunt">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Search skills</p><h2>Red flag hunt</h2><p class="lead">Tap every red flag in this page. Careful: some parts are good signs. Find all six flags.</p></div>
+        <div class="grid2">
+          <div class="email" id="rf-p">
+            <div class="eh"><b><span class="hot" data-f="1">SHOCKING!!!</span> Physics trick your teachers <span class="hot" data-f="1">HATE</span></b><span class="hint">Posted by <span class="hot" data-f="1">phyzguru99</span> · <span class="hot" data-f="1">no date shown</span></span></div>
+            <p>Newton's laws are explained in a way that "changes everything". <span class="hot" data-f="1">Click here to claim your FREE answer sheet!</span></p>
+            <p>This post has <span class="hot" data-f="1">12,000 shares, so it must be true</span>.</p>
+            <p class="hint">Compare with: <span class="hot" data-f="0">Updated 2025 by Prof. R. Chowdhury, Dept. of Physics</span> · <span class="hot" data-f="0">References listed at the end</span></p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><div class="stat"><b id="rf-c">0 / 6</b><small>Flags found</small></div><p class="msg" id="rf-m" aria-live="polite"></p><p class="hint">Rule of thumb: .edu and .gov sites, textbooks and journals are usually stronger. Blogs, forums and anonymous posts need extra checking.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P2 AI -->
+    <section class="slide" data-s="2" aria-label="AI answers need checking">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Search skills</p><h2>AI answers need checking</h2><p class="lead">AI tools can help you understand a topic quickly. They can also invent facts and fake references. You are responsible for what you submit.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="ai-box"></div>
+      </div>
+    </section>
+
+    
+    <!-- P3 ADDRESS -->
+    <section class="slide" data-s="3" aria-label="Professional email address">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · Email</p><h2>Your email address is your online identity</h2><p class="lead">Classroom, Drive, Zoom, job sites and your teacher all know you by it. Pick one you will still be proud of in ten years.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="ad-box"></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Address maker</h3><label for="ad-n" class="hint">Type your full name</label><input type="text" id="ad-n" placeholder="Taminul Islam" autocomplete="off" spellcheck="false"><div style="display:flex;flex-direction:column;gap:.4rem" id="ad-s"></div><p class="hint">Best choices use your real name. Add a number only if your name is taken. Never add jokes or birth years.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P3 WHO SEES -->
+    <section class="slide" data-s="3" aria-label="To, CC and BCC">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · Email</p><h2>To, CC and BCC: who sees what?</h2><p class="lead">You send one email to Rahim (To), Ms. Salma (CC) and Karim (BCC). Choose whose inbox to look in.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="row" id="cc-v"><button class="btn on" data-v="you">You (sender)</button><button class="btn" data-v="rahim">Rahim</button><button class="btn" data-v="salma">Ms. Salma</button><button class="btn" data-v="karim">Karim</button></div>
+            <div class="email" id="cc-e"></div>
+            <p class="msg" id="cc-m" aria-live="polite"></p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="card"><h3>What each field means</h3><table class="cmp"><tbody><tr><td><b>To</b></td><td>The person who must act or reply</td></tr><tr><td><b>CC</b></td><td>Copy: people who should know. Everyone sees them.</td></tr><tr><td><b>BCC</b></td><td>Hidden copy. Other people cannot see it.</td></tr></tbody></table></div>
+            <div class="card"><h3>Reply All danger</h3><p class="hint" style="margin:.3rem 0">If Rahim presses Reply All, who gets his reply?</p><div class="row"><button class="btn" id="cc-ra">Reply</button><button class="btn" id="cc-raa">Reply All</button></div><p class="msg" id="cc-r"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P3 WRITE -->
+    <section class="slide" data-s="3" aria-label="Write a professional email">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · Email</p><h2>Fix this email</h2><p class="lead">You need an extension for your chemistry lab report. The draft below is a mess. Rewrite it until every check turns green.</p></div>
+        <div class="grid2">
+          <div class="mailbox">
+            <label>To</label><input type="text" value="sir.karim@barishal.example.edu" readonly>
+            <label for="em-s">Subject</label><input type="text" id="em-s" value="hi" autocomplete="off" spellcheck="false">
+            <label for="em-b">Message</label><textarea id="em-b" rows="8" spellcheck="false">i cant do lab report tmrw. plz give more time bro</textarea>
+            <div class="row"><button class="btn" id="em-a"></button><button class="btn" id="em-r">Reset draft</button></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.7rem"><div class="card"><h3>Checks</h3><div class="checks" id="em-c"></div></div><p class="msg" id="em-m" aria-live="polite"></p>
+            <div class="try"><b>Tip</b><span>Greeting, reason, polite request, sign-off with your name. If you say "attached", attach the file.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P3 FIELDS -->
+    <section class="slide" data-s="3" aria-label="To, CC or BCC">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · Email</p><h2>To, CC or BCC?</h2><p class="lead">Choose the right field for each situation.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="fd-box"></div>
+      </div>
+    </section>
+
+    <!-- P3 SPAM -->
+    <section class="slide" data-s="3" aria-label="Safe or spam">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · Email</p><h2>Safe or spam?</h2><p class="lead">Read the sender and the subject. Spam and phishing show urgency, threats, prizes and odd addresses. Never click, never reply.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="sp-box"></div>
+      </div>
+    </section>
+
+    
+    <!-- P4 WHATSAPP -->
+    <section class="slide" data-s="4" aria-label="WhatsApp Web">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 4 · Calls and chat</p><h2>WhatsApp Web: your phone chats on your laptop</h2><p class="lead">Perfect for sending PDFs and photos between phone and PC. Step through the link process and finish by logging out.</p></div>
+        <div class="steps" id="wa-st"><div class="step">Open the website</div><div class="step">Phone: Linked devices</div><div class="step">Scan the QR code</div><div class="step">Chats appear</div><div class="step">Log out</div></div>
+        <div class="grid2" style="align-items:center">
+          <div class="browser"><div class="adbar"><i data-ic="lock" data-sz="14"></i> web.whatsapp.com</div><div class="b-page" id="wa-pc" style="min-height:230px;align-items:center;justify-content:center"></div></div>
+          <div class="row" style="justify-content:center"><div class="phone" id="wa-ph" style="min-height:230px"></div></div>
+        </div>
+        <div class="row"><button class="btn primary" id="wa-n">Next step</button><button class="btn" id="wa-r">Start again</button><span class="msg" id="wa-m" aria-live="polite"></span></div>
+      </div>
+    </section>
+
+    <!-- P4 JOIN -->
+    <section class="slide" data-s="4" aria-label="Join a class call">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 4 · Calls and chat</p><h2>Join an online class</h2><p class="lead">This is how a Google Meet call looks. Complete the mission in order. Good manners count.</p></div>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="mj-s"></div>
+          <div style="display:flex;flex-direction:column;gap:.7rem"><div class="card"><h3>Mission</h3><ul class="todo" id="mj-todo"><li>Turn your microphone off before joining</li><li>Join the class</li><li>Raise your hand</li><li>Say thank you in the chat</li><li>Leave when class ends</li></ul></div>
+            <div class="try"><b>Manners</b><span>Join 2 minutes early. Use your real name. Stay muted unless you speak. Use the chat or raise hand for questions.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P4 MEET ZOOM -->
+    <section class="slide" data-s="4" aria-label="Meet or Zoom">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 4 · Calls and chat</p><h2>Google Meet or Zoom?</h2><p class="lead">Both do the same job. Know what each one asks of you.</p></div>
+        <div class="grid2">
+          <table class="cmp"><thead><tr><th></th><th>Google Meet</th><th>Zoom</th></tr></thead><tbody><tr><td>Join with</td><td>Link or code</td><td>Link, or Meeting ID + Passcode</td></tr><tr><td>Install?</td><td>No, browser only</td><td>App or browser</td></tr><tr><td>Account</td><td>Google account</td><td>Link is enough</td></tr><tr><td>Common use</td><td>Classes</td><td>Webinars, interviews</td></tr><tr><td>Free limit</td><td>Longer calls</td><td>Time limit on group calls</td></tr></tbody></table>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="mz-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P4 TROUBLE -->
+    <section class="slide" data-s="4" aria-label="Call troubleshooting">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 4 · Calls and chat</p><h2>Call doctor</h2><p class="lead">Something went wrong in the middle of class. Choose the best fix.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="tr-box"></div>
+      </div>
+    </section>
+
+    <!-- FINAL QUIZ -->
+    <section class="slide" data-s="5" aria-label="Lecture 02 quiz">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Check yourself</p><h2>Lecture 02 quiz</h2><p class="lead">Eight questions. You need six to earn the badge.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="qz-box"></div>
+      </div>
+    </section>
+
+    <!-- BOSS -->
+    <section class="slide" data-s="5" aria-label="Boss level">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Final challenge</p><h2>Boss level: a day in your life</h2><p class="lead">Six real situations from one college day. Choose the smartest action each time.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="bs-box"></div>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="slide" data-s="5" aria-label="Badges and XP">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Your progress</p><h2>Badges and XP</h2><p class="lead">Every simulation you finish earns points and unlocks a badge. Saved in this browser.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
+          <div class="row" style="justify-content:space-between"><div><div class="lvl" id="bd-lvl"></div><div class="hint" id="bd-next"></div></div><div class="stat"><b id="bd-xp">0</b><small id="bd-of">XP</small></div></div>
+          <div class="meter"><i id="bd-m"></i></div>
+        </div>
+        <div class="grid3" id="bd-g"></div>
+        <div class="row"><button class="btn" id="bd-reset">Reset all progress</button></div>
+      </div>
+    </section>
+
+    <!-- WRAP -->
+    <section class="slide" data-s="5" aria-label="Wrap-up">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Wrap-up</p><h2>What you can do after Lecture 02</h2><p class="lead">Tick each skill once you can do it without help.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.5rem" id="wr-list"></div>
+          <div style="display:flex;flex-direction:column;gap:.8rem">
+            <div class="card"><h3>Homework</h3><p class="hint" style="margin-top:.4rem">1. Create a professional email address if you do not have one, then email your teacher a short question with a clear subject.<br>2. Find two reliable PDF sources for a topic in your syllabus using filetype:pdf and the CRAAP test.<br>3. Join a practice Google Meet and a Zoom call.</p></div>
+            <div class="card"><h3>Remember</h3><p class="hint" style="margin-top:.4rem">Fewer tabs, trusted downloads, quotes and filetype: for searching, polite emails, and never click a suspicious link.</p></div>
+            <div class="presenter"><strong>Taminul Islam</strong><span>Dept. of CSE, University of Barishal</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- END -->
+  </main>
+  <aside class="notes" id="notes" hidden aria-label="Teacher notes"></aside>
+
+  <nav class="nav" aria-label="Slide navigation">
+    <button class="arrow" id="prev" aria-label="Previous slide"><i data-ic="back"></i></button>
+    <div class="chips" id="chips"></div>
+    <button class="notesbtn" id="notesbtn" aria-expanded="false" aria-controls="notes">Teacher notes</button>
+    <span class="count" id="count">1 / 30</span>
+    <button class="arrow" id="next" aria-label="Next slide"><i data-ic="fwd"></i></button>
+  </nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+var qs=function(s,r){return (r||document).querySelector(s)};
+var qsa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ICONS={
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+ bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.500 0 18M12 3c-3.500 3.500-3.500 14.500 0 18"/>',
+ gear:'<circle cx="12" cy="12" r="3.200"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ power:'<path d="M12 3v9"/><path d="M7 6.500a8 8 0 1 0 10 0"/>',
+ wifi:'<path d="M3 9a14 14 0 0 1 18 0M6 12.500a9 9 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',
+ speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
+ win:'<path d="M3 5l8-1.200v7.700H3zM13 3.600L21 2.400v9.100h-8zM3 13h8v7.700L3 19.500zM13 13h8v9.200l-8-1.200z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>', fwd:'<path d="M9 5l7 7-7 7"/>',
+ reload:'<path d="M20 12a8 8 0 1 1-3-6.200M20 4v5h-5"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ star:'<path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>',
+ clip:'<path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.500 3.500 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/>',
+ moon:'<path d="M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z"/>',
+ restart:'<path d="M20 12a8 8 0 1 1-3-6.200M20 4v5h-5"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ zip:'<path d="M6 3h8l5 5v13H6z"/><path d="M10 6h2M10 9h2M10 12h2"/><rect x="9" y="14" width="4" height="4" rx="1"/>'
+};
+function ic(n,sz,fill){return '<svg class="ic'+(fill?' fill':'')+'" viewBox="0 0 24 24" aria-hidden="true"'+(sz?' style="width:'+sz+'px;height:'+sz+'px"':'')+'>'+(ICONS[n]||'')+'</svg>'}
+function icons(root){qsa('i[data-ic]',root).forEach(function(el){el.outerHTML=ic(el.getAttribute('data-ic'),el.getAttribute('data-sz'),el.getAttribute('data-fill'))})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- XP CORE ---------- */
+var BCS={xp:0,done:{}};
+try{var sv=JSON.parse(localStorage.getItem('l2-xp')||'{}');BCS.xp=sv.xp||0;BCS.done=sv.done||{}}catch(e){}
+function xpDraw(){qs('#xpchip').textContent=BCS.xp+' XP';document.dispatchEvent(new CustomEvent('xp'))}
+function award(id,pts,label){if(BCS.done[id])return;BCS.done[id]=pts;BCS.xp+=pts;try{localStorage.setItem('l2-xp',JSON.stringify(BCS))}catch(e){}xpDraw();
+  var t=document.createElement('div');t.className='toast';t.textContent='+'+pts+' XP'+(label?' · '+label:'');document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+xpDraw();
+/* ---------- DECK NAVIGATION ---------- */
+var deck=qs('#deck'),slides=qsa('.slide',deck),cur=-1;
+var SESS=[[1,'Part 1','Browser','Tabs, bookmarks, downloads, history'],[2,'Part 2','Search skills','Operators, reliable sources, AI answers'],[3,'Part 3','Email','Address, CC/BCC, writing, spam'],[4,'Part 4','Calls and chat','WhatsApp Web, Meet, Zoom']];
+slides.forEach(function(s){qsa('.wrap>*',s).forEach(function(c,i){c.classList.add('rise');c.style.setProperty('--i',Math.min(i,8))})});
+var chips=qs('#chips');
+SESS.forEach(function(s){var b=document.createElement('button');b.textContent='P'+s[0];b.title=s[2];b.setAttribute('data-s',s[0]);b.addEventListener('click',function(){go(firstOf(s[0]))});chips.appendChild(b)});
+(function(){var b=document.createElement('button');b.textContent='Quiz';b.setAttribute('data-s',5);b.addEventListener('click',function(){go(firstOf(5))});chips.appendChild(b)})();
+function firstOf(s){for(var i=0;i<slides.length;i++){if(+slides[i].getAttribute('data-s')===s)return i}return 0}
+function go(i,instant){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:(instant||reduce)?'auto':'smooth'});setCur(i)}
+function setCur(i){
+  if(i===cur)return;
+  cur=i;
+  slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+  qs('#prog').style.width=(i/(slides.length-1)*100)+'%';
+  qs('#count').textContent=(i+1)+' / '+slides.length;
+  qs('#prev').disabled=i===0;qs('#next').disabled=i===slides.length-1;
+  var sn=+slides[i].getAttribute('data-s');
+  qsa('button',chips).forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===sn)});
+  document.dispatchEvent(new CustomEvent('slidechange',{detail:slides[i].id||i}));
+}
+var st;
+deck.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){setCur(Math.round(deck.scrollLeft/deck.clientWidth))},90)},{passive:true});
+window.addEventListener('resize',function(){deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'})});
+qs('#prev').addEventListener('click',function(){go(cur-1)});
+qs('#next').addEventListener('click',function(){go(cur+1)});
+document.addEventListener('keydown',function(e){
+  if(e.target.matches&&e.target.matches('input,textarea,select,[contenteditable]'))return;
+  if(slides[cur]&&slides[cur].hasAttribute('data-keys'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(cur+1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1);e.preventDefault()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+});
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go],[data-gos]');if(!g)return;if(g.hasAttribute('data-go'))go(+g.getAttribute('data-go'));else go(firstOf(+g.getAttribute('data-gos')))});
+
+/* roadmap cards */
+(function(){var h='';SESS.forEach(function(s){h+='<button class="card rm" data-gos="'+s[0]+'"><span class="n">'+s[0]+'</span><h3>'+s[2]+'</h3><p>'+s[3]+'</p></button>'});qs('#roadmap').innerHTML=h})();
+icons(document);
+
+/* ---------- L2 ---------- */
+
+
+
+/* ---------- MCQ HELPER ---------- */
+function mcq(root,items,need,onPass,doneText){
+  var i=0,sc=0,lock=false;
+  function show(){lock=false;var q=items[i];root.innerHTML='<div class="row" style="justify-content:space-between"><span class="chip">Question '+(i+1)+' of '+items.length+'</span><span class="chip">Correct: '+sc+'</span></div>'+(q[4]?'<div class="email">'+q[4]+'</div>':'')+'<p style="font-size:1.02rem;font-weight:600">'+esc(q[0])+'</p><div style="display:flex;flex-direction:column;gap:.5rem">'+q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'</div><p class="msg" aria-live="polite"></p>';pop(root)}
+  root.addEventListener('click',function(e){var b=e.target.closest('.opt'),a=e.target.closest('[data-again]');if(a){i=0;sc=0;show();return}if(!b||lock||i>=items.length)return;lock=true;var q=items[i],k=+b.getAttribute('data-k'),ok=k===q[2],m=qs('.msg',root);if(ok)sc++;
+    qsa('.opt',root).forEach(function(x,n){x.disabled=true;if(n===q[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');
+    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+esc(q[3])+' <button class="btn" data-nx style="margin-left:.4rem">'+(i<items.length-1?'Next':'Finish')+'</button>';
+    qs('[data-nx]',m).addEventListener('click',function(){if(i<items.length-1){i++;show()}else{i=items.length;root.innerHTML='<h3>You got '+sc+' of '+items.length+'</h3><p>'+(doneText||'')+'</p><div class="row"><button class="btn" data-again>Try again</button></div>';pop(root);if(sc>=need)onPass(sc)}})});
+  show();
+}
+/* ---------- KINDS ---------- */
+(function(){
+  var O=['The internet','A browser','A search engine'];
+  mcq(qs('#kd-box'),[['Chrome',O,1,'Chrome is a browser. You open it to visit websites.'],['Google',O,2,'Google is a search engine. You use it to find pages.'],['Undersea cables and servers',O,0,'These carry data around the world. That is the internet itself.'],['Microsoft Edge',O,1,'Edge is a browser. It comes with Windows.'],['Bing',O,2,'Bing is a search engine, like Google.'],['Firefox',O,1,'Firefox is a browser. Different car, same road.']],5,function(){award('kinds',10,'Browser or search engine')},'Remember: you open a browser, you type your question into a search engine, and both use the internet.');
+})();
+/* ---------- BROWSER PARTS ---------- */
+(function(){
+  var P=[['tab','Click a tab'],['newtab','Click the button that opens a new tab'],['back','Click the Back button'],['reload','Click Refresh (reload the page)'],['address','Click the address bar'],['star','Click the bookmark star'],['menu','Click the three-dot menu']];
+  var Q,i,hit;
+  function next(){if(i>=Q.length){qs('#bp-q').textContent='All parts found';qs('#bp-m').className='msg good';qs('#bp-m').textContent='The address bar also works as a search box. Type a web address or a question.';award('parts',10,'Browser parts');return}qs('#bp-q').textContent=Q[i][1];qs('#bp-s').textContent=(i+1)+' of '+Q.length}
+  function reset(){Q=shuffle(P);i=0;qs('#bp-m').textContent='';next()}
+  qs('#bp-b').addEventListener('click',function(e){var b=e.target.closest('[data-part]');if(!b||i>=Q.length)return;var m=qs('#bp-m');if(b.getAttribute('data-part')===Q[i][0]){m.className='msg good';m.textContent='Yes.';b.classList.add('on');setTimeout(function(){b.classList.remove('on')},500);i++;next()}else{m.className='msg bad';m.textContent='That is not it. Try again.';b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}});
+  reset();
+})();
+/* ---------- TABS ---------- */
+(function(){
+  var SITES=[['Gmail','mail.google.com'],['Classroom','classroom.google.com'],['YouTube lesson','youtube.com/watch'],['Physics PDF','physics.example.edu'],['Wikipedia','en.wikipedia.org'],['Google Meet','meet.google.com'],['Facebook','facebook.com'],['Drive','drive.google.com'],['Weather','weather.example.com'],['News','news.example.com'],['Maps','maps.google.com'],['Translate','translate.google.com']];
+  var tabs=[SITES[0]],act=0,closed=null,opened=0,did={c:0,r:0,s:0},nx=1;
+  function todo(){var L=qsa('#tb-todo li');[opened>=3,did.c,did.r,did.s].forEach(function(d,k){L[k].classList.toggle('done',!!d)});if(opened>=3&&did.c&&did.r&&did.s)award('tabs',15,'Tabs')}
+  function draw(){qs('#tb-t').innerHTML=tabs.map(function(t,k){return '<span class="bx tab'+(k===act?' cur':'')+'" data-k="'+k+'" style="cursor:pointer">'+esc(t[0])+' <button class="tabx" data-x="'+k+'" aria-label="Close '+esc(t[0])+'">&times;</button></span>'}).join('');
+    var t=tabs[act];qs('#tb-a').textContent=t?t[1]:'';qs('#tb-p').innerHTML=t?'<b>'+esc(t[0])+'</b><span>This is the page in the active tab.</span>':'<span>No tabs open. Press Reopen.</span>';
+    var n=tabs.length,pct=Math.max(8,100-Math.max(0,n-2)*11);var m=qs('#tb-m');m.style.width=pct+'%';m.className=n>=8?'hot':'';qs('#tb-h').textContent=n>=8?'Too many tabs. The laptop is slowing down. Close the ones you do not need.':n+' tab'+(n===1?'':'s')+' open. Fine for now.';todo()}
+  function add(){if(tabs.length>=11)return;tabs.push(SITES[nx%SITES.length]);nx++;act=tabs.length-1;opened++;draw()}
+  function close(k){if(!tabs.length)return;closed=tabs.splice(k,1)[0];did.c=1;act=Math.max(0,Math.min(act,tabs.length-1));draw()}
+  qs('#tb-new').addEventListener('click',add);qs('#tb-close').addEventListener('click',function(){close(act)});
+  qs('#tb-re').addEventListener('click',function(){if(!closed)return;tabs.push(closed);closed=null;act=tabs.length-1;did.r=did.c?1:0;draw()});
+  qs('#tb-sw').addEventListener('click',function(){if(!tabs.length)return;act=(act+1)%tabs.length;did.s=1;draw()});
+  qs('#tb-t').addEventListener('click',function(e){var x=e.target.closest('[data-x]');if(x){close(+x.getAttribute('data-x'));return}var t=e.target.closest('[data-k]');if(t){act=+t.getAttribute('data-k');draw()}});
+  draw();
+})();
+/* ---------- BOOKMARKS ---------- */
+(function(){
+  var S=[['Google Classroom','classroom.google.com',1],['Physics lecture PDF','physics.example.edu',1],['Online game portal','games.example.com',0],['Khan Academy maths','khanacademy.org',1],['Celebrity gossip','gossip.example.com',0]];
+  var F=S.map(function(){return ''});
+  qs('#bm-list').innerHTML=S.map(function(s,i){return '<div class="row" style="justify-content:space-between;gap:.5rem"><div><b>'+esc(s[0])+'</b><br><span class="hint">'+esc(s[1])+'</span></div><select data-i="'+i+'" aria-label="Folder for '+esc(s[0])+'"><option value="">Not saved</option><option value="Study">Study</option><option value="Fun">Fun</option></select></div>'}).join('');
+  function bar(){var c={Study:0,Fun:0};F.forEach(function(f){if(f)c[f]++});qs('#bm-bar').innerHTML='<span class="chip">Study ('+c.Study+')</span><span class="chip">Fun ('+c.Fun+')</span>'}
+  qs('#bm-list').addEventListener('change',function(e){var s=e.target.closest('select');if(!s)return;F[+s.getAttribute('data-i')]=s.value;bar()});
+  qs('#bm-chk').addEventListener('click',function(){var m=qs('#bm-m'),bad=0,miss=0;S.forEach(function(s,i){if(s[2]&&F[i]!=='Study'){miss++}if(!s[2]&&F[i]==='Study'){bad++}});
+    if(!miss&&!bad){m.className='msg good';m.textContent='All three study sites are in Study. Easy to find before exams.';award('bookmarks',10,'Bookmarks')}else if(bad){m.className='msg bad';m.textContent='A non-study site is inside Study. Move it to Fun or leave it unsaved.'}else{m.className='msg bad';m.textContent=miss+' study site'+(miss>1?'s are':' is')+' not in the Study folder yet.'}});
+  bar();
+})();
+/* ---------- DOWNLOADS ---------- */
+(function(){
+  var m=qs('#dl-m1'),bar=qs('#dl-m'),busy=false,done=false;
+  qs('[aria-label="Downloads"]').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b||busy||done)return;
+    if(b.getAttribute('data-d')==='ad'){m.className='msg bad';m.textContent='Trap. This is an ad made to look like a button. Real links name the file and its size.';b.classList.remove('fakehit');void b.offsetWidth;b.classList.add('fakehit');return}
+    busy=true;m.className='msg';m.textContent='Downloading...';var p=0,t=setInterval(function(){p+=reduce?100:12;bar.style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(t);busy=false;done=true;m.className='msg good';m.textContent='Done. physics-notes.pdf is in your Downloads folder. Move it to a proper folder.';award('download',10,'Safe download');step2()}},120)});
+  function step2(){var box=qs('#dl-box');box.innerHTML='';var r=document.createElement('div');r.style.cssText='display:flex;flex-direction:column;gap:.7rem';box.appendChild(r);
+    mcq(r,[['A file called notes.pdf.exe arrives from an unknown website. What do you do?',['Open it, it is a PDF','Delete it, an .exe is a program, not a PDF','Rename it to .pdf'],1,'The real type is the LAST part of the name. .exe runs a program and can install malware.'],['Your classmate sends holiday-photo.jpg through WhatsApp. Is it safe to open?',['Yes, a JPG is a picture from someone you know','No, never open photos','Only on a phone'],0,'Pictures from people you trust are normally safe. Still be careful with unexpected files.'],['A website says "Install our free PDF reader to view this file." What is the best choice?',['Install it quickly','Use your browser or the official Adobe or Edge reader','Ask for the password'],1,'Browsers already open PDFs. Extra installers from ad pages often carry unwanted software.']],2,function(){award('filetypes',10,'File types')},'Check the real file type and the source before you open anything.')}
+})();
+/* ---------- HISTORY ---------- */
+(function(){
+  var H=['Gmail inbox','Student portal result','YouTube: Newton laws','Facebook','Bank login page'];
+  var st={out:false,hist:false,cook:false,hl:H.slice(),user:true};
+  function draw(){qs('#hs-u').textContent=st.user?'Signed in as taminul@gmail.com':'Signed out';qs('#hs-u').className='chip '+(st.user?'no':'ok');qs('#hs-l').innerHTML=st.hl.length?st.hl.map(function(h){return '<div>'+esc(h)+'</div>'}).join(''):'<span class="hint">Empty</span>';
+    var L=qsa('#hs-todo li');[!st.user,st.hist,st.cook].forEach(function(d,k){L[k].classList.toggle('done',d)});if(!st.user&&st.hist&&st.cook)award('history',15,'Clean exit')}
+  qs('#hs-out').addEventListener('click',function(){st.user=false;draw()});
+  qs('#hs-open').addEventListener('click',function(){qs('#hs-d').hidden=false});
+  qs('#hs-x').addEventListener('click',function(){qs('#hs-d').hidden=true});
+  qs('#hs-go').addEventListener('click',function(){var c={};qsa('[data-c]').forEach(function(x){c[x.getAttribute('data-c')]=x.checked});var r=qs('#hs-r').value,m=qs('#hs-m');
+    if(!c.hist&&!c.cook){m.className='msg bad';m.textContent='Tick Browsing history and Cookies first.';return}
+    var msg=[];if(c.hist){if(r==='1'){st.hl=st.hl.slice(0,3);msg.push('Only the last hour was cleared. Older pages are still there.')}else{st.hl=[];st.hist=true;msg.push('History cleared.')}}
+    if(c.cook){if(r==='1'){msg.push('Cookies from the last hour only. Other logins may remain.')}else{st.cook=true;st.user=false;msg.push('Cookies cleared. You are signed out of sites.')}}
+    if(c.pw)msg.push('You also deleted saved passwords. Not needed on a lab PC, but harmless here.');
+    m.className='msg';m.textContent=msg.join(' ');qs('#hs-d').hidden=true;draw()});
+  draw();
+})();
+
+
+/* ---------- OPERATORS ---------- */
+(function(){
+  var D=[['The Periodic Table of Elements','chem.example.edu','pdf','periodic table elements chemistry notes'],['Periodic table quiz game','games.example.com','web','periodic table quiz game for kids'],['Printable periodic table','school.example.org','pdf','periodic table printable chart'],['History of the periodic table','history.example.com','web','mendeleev history of the periodic table'],['Periodic table video lesson','videos.example.com','video','periodic table video lesson'],['Chemistry notes: periodic table trends','notes.example.edu','pdf','chemistry notes periodic table trends'],['Newton\'s third law notes','physics.example.edu','pdf','newton third law physics notes'],['Newton\'s laws summary','notes.example.org','web','newton laws of motion summary'],['Newton, Massachusetts city guide','newton.example.gov','web','newton massachusetts city guide'],['Fig Newton biscuit recipe','bakery.example.com','web','newton biscuit recipe cookies'],['Newton phone store','shop.example.com','web','newton phone store shop'],['Rocket propulsion and the third law','space.example.edu','pdf','newton third law rocket propulsion'],['Periodic table of memes','fun.example.com','web','periodic table memes funny'],['The newton: unit of force','units.example.org','web','newton unit of force physics']];
+  var did={q:0,f:0,m:0,s:0};
+  function parse(q){var t={ph:[],neg:[],site:[],ft:[],w:[]};q=q.replace(/"([^"]+)"/g,function(_,p){t.ph.push(p.toLowerCase());return ' '});q.split(/\s+/).forEach(function(w){if(!w)return;var l=w.toLowerCase();if(l.indexOf('site:')===0&&l.length>5)t.site.push(l.slice(5));else if(l.indexOf('filetype:')===0&&l.length>9)t.ft.push(l.slice(9));else if(l.charAt(0)==='-'&&l.length>1)t.neg.push(l.slice(1));else if(l!=='or')t.w.push(l)});return t}
+  function run(t){return D.filter(function(r){var tx=(r[0]+' '+r[3]).toLowerCase();return t.ph.every(function(p){return tx.indexOf(p)>-1})&&t.w.every(function(w){return tx.indexOf(w)>-1})&&!t.neg.some(function(w){return tx.indexOf(w)>-1})&&t.site.every(function(x){return r[1].toLowerCase().indexOf(x)>-1})&&t.ft.every(function(x){return r[2]===x})})}
+  function draw(){var q=qs('#op-q').value,t=parse(q),res=run(t);qs('#op-n').textContent=q.trim()?res.length+' result'+(res.length===1?'':'s'):D.length+' pages in this mini web';
+    qs('#op-r').innerHTML=(q.trim()?res:D).map(function(r){return '<div class="res"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+' · '+r[2].toUpperCase()+'</small></div>'}).join('')||'<p class="hint">No results. Try fewer words.</p>';
+    if(q.trim()&&res.length){if(t.ph.length)did.q=1;if(t.ft.indexOf('pdf')>-1)did.f=1;if(t.neg.length&&t.w.length&&res.length<run({ph:[],neg:[],site:[],ft:[],w:t.w}).length)did.m=1;if(t.site.indexOf('edu')>-1)did.s=1}
+    var L=qsa('#op-todo li');[did.q,did.f,did.m,did.s].forEach(function(d,k){L[k].classList.toggle('done',!!d)});if(did.q&&did.f&&did.m&&did.s)award('ops',20,'Search operators')}
+  qs('#op-q').addEventListener('input',draw);qs('#op-q').addEventListener('keydown',function(e){e.stopPropagation()});qs('#op-c').addEventListener('click',function(){qs('#op-q').value='';draw()});draw();
+})();
+/* ---------- QUERY BUILDER ---------- */
+(function(){
+  var G=[['Find a PDF containing the exact phrase "periodic table".',['"periodic table"','filetype:pdf','periodic','-game','site:edu','table'],['"periodic table"','filetype:pdf']],['Find information on Newton\'s laws, but not the biscuit.',['newton','laws','-biscuit','-laws','filetype:pdf','site:gov'],['newton','laws','-biscuit']],['Find PDF notes on photosynthesis from universities.',['photosynthesis','notes','filetype:pdf','site:edu','-edu','site:pdf'],['photosynthesis','notes','filetype:pdf','site:edu']]];
+  var gi=0,pick=[];
+  function draw(){var g=G[gi];qs('#qb-n').textContent='Goal '+(gi+1)+' of '+G.length;qs('#qb-g').textContent=g[0];qs('#qb-t').innerHTML=g[1].map(function(t){return '<button class="wchip'+(pick.indexOf(t)>-1?' on':'')+'" data-t="'+esc(t)+'"'+(pick.indexOf(t)>-1?' disabled':'')+'>'+esc(t)+'</button>'}).join('');qs('#qb-o').textContent=pick.join(' ')||'Your search will appear here';qs('#qb-m').textContent=''}
+  qs('#qb-t').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b&&!b.disabled){pick.push(b.getAttribute('data-t'));var g=G[gi];qs('#qb-o').textContent=pick.join(' ');b.disabled=true;b.classList.add('on')}});
+  qs('#qb-clr').addEventListener('click',function(){pick=[];draw()});
+  qs('#qb-chk').addEventListener('click',function(){var g=G[gi],ok=pick.length===g[2].length&&g[2].every(function(x){return pick.indexOf(x)>-1}),m=qs('#qb-m');
+    if(ok){m.className='msg good';if(gi<G.length-1){m.innerHTML='Perfect. <button class="btn" id="qb-nx" style="margin-left:.4rem">Next goal</button>';qs('#qb-nx').addEventListener('click',function(){gi++;pick=[];draw()})}else{m.textContent='All three queries built. You search like an expert.';award('builder',15,'Query builder')}}
+    else{m.className='msg bad';m.textContent=pick.length?'Not quite. Use only the pieces the goal needs: no extra, none missing.':'Tap some pieces first.'}});
+  draw();
+})();
+/* ---------- CRAAP ---------- */
+(function(){
+  var C=['Currency: is it recent enough?','Relevance: does it answer my question?','Authority: is the author an expert?','Accuracy: does it show evidence?','Purpose: is it to inform, not sell?'];
+  var P=[['Question: I need to understand Newton\'s third law.','<b>Physics 101 lecture notes</b><span>By Prof. R. Chowdhury, Dept. of Physics, example.edu</span><span>Updated 2025. Lists 8 references at the end.</span><span>Purpose: teaching first-year students. No ads.</span>',[1,1,1,1,1],'Recent, on topic, a named expert, with references and a clear teaching purpose.'],['Question: I need to understand Newton\'s third law.','<b>SHOCKING physics trick teachers hide!!!</b><span>Posted by "phyzguru99". No date.</span><span>No sources. Four pop-up ads and a "click to win" banner.</span><span>It does talk about Newton\'s laws.</span>',[0,1,0,0,0],'It is on topic, but there is no date, no real author, no evidence, and its purpose is clicks and ads.'],['Question: What is in the current HSC physics syllabus?','<b>HSC physics tips</b><span>By Mr. Hasan, an HSC physics teacher with 15 years of experience.</span><span>Posted in 2016. No sources listed. No ads.</span><span>It explains what students should study.</span>',[0,1,1,0,1],'The author and purpose are fine and it is on topic, but it is from 2016 and shows no sources, so it may be out of date for the current syllabus.']];
+  var pi=0,A=[];
+  function draw(){var p=P[pi];A=[null,null,null,null,null];qs('#cr-n').textContent='Page '+(pi+1)+' of '+P.length;qs('#cr-p').innerHTML='<div class="eh"><span class="hint">'+esc(p[0])+'</span></div><div style="display:flex;flex-direction:column;gap:.3rem">'+p[1]+'</div>';
+    qs('#cr-rows').innerHTML=C.map(function(c,k){return '<div class="row" style="justify-content:space-between;gap:.4rem"><span style="font-size:.88rem">'+esc(c)+'</span><span class="seg"><button data-k="'+k+'" data-v="1">OK</button><button data-k="'+k+'" data-v="0">Problem</button></span></div>'}).join('');qs('#cr-m').textContent='';qs('#cr-m').className='msg'}
+  qs('#cr-rows').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=+b.getAttribute('data-k');A[k]=+b.getAttribute('data-v');qsa('[data-k="'+k+'"]',qs('#cr-rows')).forEach(function(x){x.classList.toggle('on',x===b)})});
+  qs('#cr-chk').addEventListener('click',function(){var p=P[pi],m=qs('#cr-m');if(A.indexOf(null)>-1){m.className='msg bad';m.textContent='Mark all five first.';return}
+    var wrong=[];A.forEach(function(a,k){if(a!==p[2][k])wrong.push(C[k].split(':')[0])});
+    if(!wrong.length){m.className='msg good';m.innerHTML=esc(p[3])+(pi<P.length-1?' <button class="btn" id="cr-nx" style="margin-left:.4rem">Next page</button>':'');if(pi<P.length-1){qs('#cr-nx').addEventListener('click',function(){pi++;draw()})}else award('craap',20,'Source checking')}
+    else{m.className='msg bad';m.textContent='Look again at: '+wrong.join(', ')+'.'}});
+  draw();
+})();
+/* ---------- RED FLAGS ---------- */
+(function(){
+  var found=0,m=qs('#rf-m');
+  qs('#rf-p').addEventListener('click',function(e){var h=e.target.closest('.hot');if(!h||h.classList.contains('found')||h.classList.contains('okp'))return;
+    if(h.getAttribute('data-f')==='1'){h.classList.add('found');found++;qs('#rf-c').textContent=found+' / 6';m.className='msg good';m.textContent='Red flag. Real sources give a date, an author and evidence.';if(found===6){m.textContent='All six found. Never trust a page just because it is popular or loud.';award('flags',15,'Red flags')}}
+    else{h.classList.add('okp');m.className='msg';m.textContent='That is a good sign: a named expert, a date, and references.'}});
+})();
+/* ---------- AI ---------- */
+(function(){
+  mcq(qs('#ai-box'),[['The AI quotes "a 2019 study by Dr. A. Rahman in the Journal of Physics Education, volume 12". You cannot find that journal online. What do you do?',['Cite it anyway, the AI sounded sure','Search for the journal and author, and drop the claim if you cannot verify it','Change the year to 2022'],1,'AI tools sometimes invent references. If you cannot verify it, do not use it.'],['You ask an AI for Bangladesh\'s population and use the number in your assignment. What is the best habit?',['Trust it, numbers are always exact','Check a source such as the Bangladesh Bureau of Statistics and cite that','Round it to a nice number'],1,'Check the real source and cite it, not the AI.'],['Can you copy an AI answer straight into your assignment?',['Yes, if you change the font','No. Use it to understand, write in your own words, and cite real sources','Yes, if the teacher cannot tell'],1,'Copying is not learning, and many colleges treat it as cheating. Use AI as a tutor, not a ghostwriter.']],2,function(){award('ai',10,'AI answers')},'Rule: understand it, verify it, write it yourself, cite the real source.');
+})();
+
+
+/* ---------- ADDRESS ---------- */
+(function(){
+  mcq(qs('#ad-box'),[['Which address is most professional?',['cutie_boy123@gmail.com','taminul.islam@gmail.com','tami_the_king@gmail.com'],1,'Your real name, simple and clear.'],['Which one would you give to a recruiter?',['rafi2008xx@gmail.com','rafi.ahmed@gmail.com','rafi_gamer_pro@gmail.com'],1,'No nicknames, no birth year, no gaming names.'],['Your name is taken. What is the best fix?',['Add a joke word','Add your middle initial or a short number','Use a nickname'],1,'A small tweak to your real name keeps it professional.']],2,function(){award('address',10,'Professional address')},'Use first.last whenever you can.');
+  function sug(){var n=qs('#ad-n').value.trim().toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(Boolean),h='';if(n.length>=2){var f=n[0],l=n[n.length-1];h=[f+'.'+l,f+l,f.charAt(0)+l,l+'.'+f].map(function(a,i){return '<div class="res"><b>'+esc(a)+'@gmail.com</b><small>'+(i===0?'Best choice':i===1?'Good':'OK')+'</small></div>'}).join('')}else h='<p class="hint">Type at least two names.</p>';qs('#ad-s').innerHTML=h}
+  qs('#ad-n').addEventListener('input',sug);qs('#ad-n').addEventListener('keydown',function(e){e.stopPropagation()});sug();
+})();
+/* ---------- CC ---------- */
+(function(){
+  var seen={};
+  var V={you:['Sent. You can see all three recipients.','To: Rahim · CC: Ms. Salma · BCC: Karim'],rahim:['Rahim sees himself in To and Ms. Salma in CC. He cannot see Karim.','To: Rahim · CC: Ms. Salma'],salma:['Ms. Salma sees the To and CC lines. Karim stays hidden.','To: Rahim · CC: Ms. Salma'],karim:['Karim sees the To and CC lines. He knows he was hidden. Nobody else knows.','To: Rahim · CC: Ms. Salma · (you are BCC)']};
+  function show(v){seen[v]=1;qsa('#cc-v .btn').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});qs('#cc-e').innerHTML='<div class="eh"><b>Subject: Group project meeting</b><span class="hint">From: taminul@gmail.com</span><span class="hint">'+esc(V[v][1])+'</span></div><p>Hello everyone, the meeting is on Sunday at 4 PM.</p>';pop(qs('#cc-e'));qs('#cc-m').textContent=V[v][0];if(Object.keys(seen).length>=5)award('cc',15,'To, CC, BCC')}
+  qs('#cc-v').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)show(b.getAttribute('data-v'))});
+  qs('#cc-ra').addEventListener('click',function(){qs('#cc-r').className='msg good';qs('#cc-r').textContent='Only you get it. Reply sends to the sender only.';seen.rr=1;if(Object.keys(seen).length>=5)award('cc',15,'To, CC, BCC')});
+  qs('#cc-raa').addEventListener('click',function(){qs('#cc-r').className='msg bad';qs('#cc-r').textContent='You and Ms. Salma get it (and anyone in To or CC). Karim does not. Use Reply All only when everyone needs the answer.';seen.rr=1;if(Object.keys(seen).length>=5)award('cc',15,'To, CC, BCC')});
+  show('you');
+})();
+/* ---------- WRITE EMAIL ---------- */
+(function(){
+  var DS='hi',DB='i cant do lab report tmrw. plz give more time bro',att=false;
+  var C=[['Subject is clear (3+ words)',function(s){return s.trim().split(/\s+/).length>=3&&!/^(hi|hello|help)$/i.test(s.trim())}],['Starts with a greeting (Dear, Hello)',function(s,b){return /^\s*(dear|hello|good (morning|afternoon|evening))\b/i.test(b)}],['Explains the reason (25+ words)',function(s,b){return b.trim().split(/\s+/).length>=25}],['Polite request (please, kindly, thank)',function(s,b){return /\b(please|kindly|thank)/i.test(b)}],['No slang or SMS words',function(s,b){return !/\b(plz|pls|u|r|tmrw|tmr|bro|gonna|wanna|cant|dont|ur)\b/i.test(b)&&!/\b(plz|pls|bro)\b/i.test(s)}],['No SHOUTING in capitals',function(s,b){return !/\b[A-Z]{4,}\b/.test(b+' '+s)}],['Ends with Regards and your name',function(s,b){return /(regards|sincerely|yours faithfully)[,\s]*\n+\s*\S+/i.test(b)}],['Attachment matches the text',function(s,b){var m=/attach/i.test(b);return m===att}]];
+  function draw(){var s=qs('#em-s').value,b=qs('#em-b').value,n=0;qs('#em-c').innerHTML=C.map(function(c){var ok=c[1](s,b);if(ok)n++;return '<div class="'+(ok?'pass':'')+'">'+ic('check')+c[0]+'</div>'}).join('');qs('#em-a').innerHTML=ic('clip')+' '+(att?'Remove attachment (Lab-report.pdf)':'Attach Lab-report.pdf');qs('#em-a').classList.toggle('on',att);
+    var m=qs('#em-m');if(n===C.length){m.className='msg good';m.textContent='Ready to send. A clear email gets a faster, kinder reply.';award('write',20,'Professional email')}else{m.className='msg';m.textContent=n+' of '+C.length+' checks passed.'}}
+  ['#em-s','#em-b'].forEach(function(id){qs(id).addEventListener('input',draw);qs(id).addEventListener('keydown',function(e){e.stopPropagation()})});
+  qs('#em-a').addEventListener('click',function(){att=!att;draw()});
+  qs('#em-r').addEventListener('click',function(){qs('#em-s').value=DS;qs('#em-b').value=DB;att=false;draw()});
+  draw();
+})();
+/* ---------- FIELDS ---------- */
+(function(){
+  var O=['To','CC','BCC'];
+  mcq(qs('#fd-box'),[['You ask your teacher for an extension.',O,0,'Your teacher must act on this, so they go in To.'],['You tell the class monitor about the extension. No reply is needed from them.',O,1,'CC is for people who should know. Everyone can see them.'],['You send a notice to 40 classmates and want their addresses private.',O,2,'BCC hides recipients from each other and protects privacy.'],['You email a group report to your partner, and your supervisor should see it "for information".',O,1,'Partner in To, supervisor in CC.']],3,function(){award('fields',10,'To, CC or BCC')},'To = act. CC = know. BCC = private.');
+})();
+/* ---------- SPAM ---------- */
+(function(){
+  var O=['Safe','Spam or phishing'];
+  function e(f,a,sub,body){return '<div class="eh"><b>'+sub+'</b><span class="hint">From: '+f+' &lt;'+a+'&gt;</span></div><p>'+body+'</p>'}
+  mcq(qs('#sp-box'),[['Is this email safe?',O,0,'Known teacher, a school address, a normal subject and no request for private details.',e('Mr. Karim','karim@barishal.example.edu','Lab report deadline moved to Sunday','Please submit your report in class on Sunday.')],['Is this email safe?',O,1,'You cannot win a prize you never entered. Real prizes never ask you to click and pay.',e('Prize Center','win@prizes-claim.example.biz','You WON 50,000 Taka! Click to claim','Dear user, claim within 24 hours.')],['Is this email safe?',O,1,'The address is not Google\'s. Threats, urgency and a generic greeting are phishing signs.',e('Account Security','security@gmail-verify.example.net','Verify your password now','Dear user, your account will be deleted in 24 hours unless you log in here.')],['Is this email safe?',O,0,'It comes from the real Google Classroom address and asks you to do nothing risky. Still open Classroom directly if unsure.',e('Google Classroom','no-reply@classroom.google.com','New assignment: Physics Lab 3','Your teacher posted a new assignment. Due Friday.')],['Is this email safe?',O,1,'Free phones and requests for your bank number are classic scams.',e('Free Phone Club','offers@freephone.example.xyz','Win a FREE iPhone!!!','Reply with your bank number to get your prize.')]],4,function(){award('spam',15,'Spam spotter')},'Do not click, do not reply. Report as spam and delete.');
+})();
+
+
+/* ---------- WHATSAPP ---------- */
+(function(){
+  var i=0,off=false;
+  function qr(beam){var c='';for(var k=0;k<81;k++){var r=Math.floor(k/9),q=k%9,corner=(r<3&&q<3)||(r<3&&q>5)||(r>5&&q<3);var on=corner?!(r%2===1&&q%2===1&&((r===1&&(q===1||q===7))||(r===7&&q===1))?false:false):((k*7+r*3)%5<2);c+='<b'+(on?'':' class="w"')+'></b>'}return '<div class="qr">'+c+(beam?'<i class="beam"></i>':'')+'</div>'}
+  var S=[['<b>WhatsApp Web</b><span>Scan this QR code with your phone to log in.</span>'+qr(0),'<small>Phone</small><b>Home</b>','Type the address web.whatsapp.com in the browser.'],
+    ['<b>WhatsApp Web</b><span>Waiting for your phone...</span>'+qr(0),'<small>Phone</small><div class="res" style="margin:.4rem 0">Settings</div><div class="res" style="border-color:var(--accent)"><b>Linked devices</b></div><div class="res">Link a device</div>','On your phone open Settings, then Linked devices, then Link a device.'],
+    ['<b>WhatsApp Web</b><span>Scanning...</span>'+qr(1),'<small>Phone camera</small><div style="height:80px;border:2px dashed var(--accent);border-radius:8px;margin:.5rem 0;display:grid;place-items:center">QR</div>','Point the camera at the code on the laptop screen. Keep both steady.'],
+    ['<b>Physics group</b><div class="bub">Notes uploaded, check Drive.</div><div class="bub me">physics-notes.pdf (1.2 MB)</div><div class="bub">Thanks!</div><button class="btn" id="wa-lo">Log out</button>','<small>Phone</small><b>Linked</b><div class="hint">Laptop connected</div>','Your chats appear on the laptop. You can drag a PDF or photo into any chat.'],
+    ['<b>Logged out</b><span>Your chats are no longer on this computer.</span>','<small>Phone</small><b>Linked devices</b><div class="hint">None</div>','On a shared computer always log out. A forgotten WhatsApp Web session lets others read your chats.']];
+  function draw(){qsa('#wa-st .step').forEach(function(s,k){s.classList.toggle('lit',k===i)});qs('#wa-pc').innerHTML=S[i][0];qs('#wa-ph').innerHTML=S[i][1];qs('#wa-m').className='msg';qs('#wa-m').textContent=S[i][2];qs('#wa-n').disabled=i>=3;pop(qs('#wa-pc'))}
+  qs('#wa-n').addEventListener('click',function(){if(i<3){i++;draw()}});
+  qs('#wa-r').addEventListener('click',function(){i=0;draw()});
+  qs('#wa-pc').addEventListener('click',function(e){if(e.target.id==='wa-lo'){i=4;draw();qs('#wa-m').className='msg good';award('wa',15,'WhatsApp Web')}});
+  draw();
+})();
+/* ---------- JOIN CALL ---------- */
+(function(){
+  var st={mic:true,cam:true,joined:false,hand:false,left:false,chat:[]},did={m:0,j:0,h:0,c:0,l:0};
+  var box=qs('#mj-s');
+  function todo(){var L=qsa('#mj-todo li');[did.m,did.j,did.h,did.c,did.l].forEach(function(d,k){L[k].classList.toggle('done',!!d)});if(did.m&&did.j&&did.h&&did.c&&did.l)award('join',20,'Online class ready')}
+  function draw(){var h='';
+    if(st.left){h='<h3>You left the meeting</h3><p class="hint">Well done. Rejoin if you left by mistake.</p><div class="row"><button class="btn" data-a="rejoin">Rejoin</button></div>'}
+    else if(!st.joined){h='<div class="row" style="justify-content:space-between"><b>Physics class · meet.google.com</b><span class="chip">Ready to join?</span></div><div class="tile'+(st.cam?'':' off')+'">'+(st.cam?'Your camera preview':'Camera is off')+'<small>Taminul Islam</small></div><div class="row"><label class="row" style="gap:.4rem">Microphone <button class="tg-btn'+(st.mic?' on':'')+'" data-a="mic" aria-label="Microphone"></button></label><label class="row" style="gap:.4rem">Camera <button class="tg-btn'+(st.cam?' on':'')+'" data-a="cam" aria-label="Camera"></button></label></div><div class="row"><button class="btn primary" data-a="join">Join now</button></div>'}
+    else{h='<div class="grid3" style="grid-template-columns:repeat(2,1fr)"><div class="tile speak">Sir Karim<small>Speaking</small></div><div class="tile'+(st.cam?'':' off')+'">You'+(st.mic?'':' (muted)')+'<small>Taminul Islam</small></div><div class="tile off">Rafi<small>Camera off</small></div><div class="tile off">Ayesha<small>Camera off</small></div></div><div style="display:flex;flex-direction:column;gap:.3rem"><div class="bub">Sir Karim: Any questions? Please use the chat.</div>'+st.chat.map(function(c){return '<div class="bub me">'+esc(c)+'</div>'}).join('')+'</div><div class="row"><input type="text" id="mj-ci" placeholder="Type in the chat" style="flex:1;min-width:0" aria-label="Chat message"><button class="btn" data-a="send">Send</button></div><div class="row"><button class="btn'+(st.mic?'':' on')+'" data-a="mic2">'+(st.mic?'Mute':'Unmute')+'</button><button class="btn'+(st.hand?' on':'')+'" data-a="hand">Raise hand</button><button class="btn" data-a="pres">Present now</button><button class="btn" data-a="leave" style="border-color:var(--bad);color:var(--bad)">Leave</button></div><p class="msg" id="mj-m" aria-live="polite"></p>'}
+    var had=document.activeElement&&document.activeElement.id==='mj-ci';box.innerHTML=h;pop(box);todo()}
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
+    if(a==='mic'){st.mic=!st.mic}else if(a==='cam'){st.cam=!st.cam}else if(a==='mic2'){st.mic=!st.mic}
+    else if(a==='join'){st.joined=true;did.j=1;if(!st.mic)did.m=1}
+    else if(a==='hand'){st.hand=!st.hand;if(st.hand)did.h=1}
+    else if(a==='send'){var v=qs('#mj-ci').value.trim();if(v){st.chat.push(v);if(/thank/i.test(v))did.c=1}}
+    else if(a==='leave'){st.left=true;st.joined=false;did.l=1}
+    else if(a==='rejoin'){st.left=false}
+    else if(a==='pres'){draw();var m=qs('#mj-m');m.className='msg';m.textContent='Before sharing your screen, close private tabs and turn off notifications.';return}
+    draw();if(a==='join'&&st.mic){var m2=qs('#mj-m');if(m2){m2.className='msg bad';m2.textContent='You joined with the microphone on. In a big class, mute first next time.'}}});
+  box.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'&&e.target.id==='mj-ci'){var v=e.target.value.trim();if(v){st.chat.push(v);if(/thank/i.test(v))did.c=1;draw();qs('#mj-ci').focus()}}});
+  draw();
+})();
+/* ---------- MEET OR ZOOM ---------- */
+(function(){
+  mcq(qs('#mz-box'),[['Your teacher sends a meet.google.com link. What do you need?',['A paid plan','A Google account','To install Zoom'],1,'Meet runs in the browser and asks you to sign in with a Google account.'],['The invitation lists a Meeting ID and a Passcode. Which service is it?',['Google Meet','Zoom','WhatsApp'],1,'Meeting ID plus Passcode is the Zoom way to join.'],['What name should you use in class?',['A nickname like king_2008','Your real name','No name'],1,'Teachers take attendance by name and may remove unknown guests.'],['Can you join a Zoom meeting without installing anything?',['Yes, there is a browser option','Never','Only on phones'],0,'Zoom offers a join-from-browser link, but the app works better.']],3,function(){award('meetzoom',10,'Meet or Zoom')},'Know the link, the ID and the account each one needs.');
+})();
+/* ---------- TROUBLE ---------- */
+(function(){
+  mcq(qs('#tr-box'),[['Everyone can hear you, but you cannot hear anyone.',['Check your speaker volume and the output device, or plug in headphones','Turn the camera off','Change your name'],0,'Sound out is a speaker or output problem, so check volume and the selected device.'],['Others say they cannot hear you.',['Restart the router','Unmute, and choose the right microphone in settings','Raise your hand'],1,'The mic is muted or the wrong microphone is selected.'],['You hear an annoying echo.',['Raise the volume','Leave the call','Use headphones and mute when you are not speaking'],2,'Speakers feed back into your mic. Headphones stop the echo.'],['The video is laggy and freezes.',['Close extra tabs and apps, move near the router, and turn your camera off','Open more tabs','Shout louder'],0,'Less load on the laptop and the network helps. Camera off saves the most.'],['The teacher shares a screen but you see nothing.',['Change your password','Refresh the page or rejoin the meeting','Buy a new laptop'],1,'A refresh or rejoin fixes most display glitches.']],4,function(){award('trouble',10,'Call doctor')},'Check mic, speaker, headphones and connection, in that order.');
+})();
+/* ---------- QUIZ ---------- */
+(function(){
+  mcq(qs('#qz-box'),[['Which shortcut reopens the tab you just closed?',['Ctrl + T','Ctrl + Shift + T','Ctrl + W'],1,'Ctrl + Shift + T brings the closed tab back.'],['What does filetype:pdf do?',['Shows only PDF files','Downloads a PDF','Deletes PDFs'],0,'It limits results to PDF files.'],['Which search finds the exact phrase?',['third law Newton','"third law"','third + law'],1,'Quotation marks search for the exact phrase.'],['Who can see a BCC recipient?',['Everyone','Only the sender','Only the To person'],1,'BCC is hidden from the other recipients.'],['Which is the biggest red flag on a web page?',['A named author and a date','References at the end','"SHOCKING!!!" with no sources'],2,'Hype and no evidence are classic signs of an unreliable page.'],['What is best for a subject line?',['hi','Request for lecture notes: Physics, 4 Dec','URGENT!!!!'],1,'Short, clear and specific.'],['On a shared lab PC you finish checking email. What do you do?',['Close the tab only','Sign out and clear data','Leave the page open'],1,'Sign out, then clear history and cookies.'],['You are in a large online class. When should you unmute?',['Always stay unmuted','When you speak, then mute again','Never'],1,'Stay muted to avoid noise and echo.']],6,function(){award('quiz',30,'Lecture 02 quiz')},'Great work. Revisit the slides for any questions you missed.');
+})();
+/* ---------- BOSS ---------- */
+(function(){
+  mcq(qs('#bs-box'),[['8:00 AM. You need a PDF about photosynthesis from a university. What do you search?',['photosynthesis pdf please','photosynthesis filetype:pdf site:edu','PHOTOSYNTHESIS!!!'],1,'Operators narrow the results quickly.'],['9:00 AM. A page says "Doctors hate this" with no author. Do you cite it?',['Yes, it has 12,000 shares','No. Find a source with an author, date and evidence','Yes, but change the words'],1,'Popularity is not proof.'],['11:00 AM. Your teacher\'s email arrives asking for the report. Which part of your reply matters most?',['A clear subject, polite greeting and sign-off','Using only capitals','Sending it with no message'],0,'Polite and clear emails get the best results.'],['1:00 PM. An email says "Verify your password now or your account is deleted".',['Click the link','Delete it and report as phishing','Reply with your password'],1,'Urgency plus a request for your password is a phishing sign.'],['3:00 PM. You are in class on Meet in a lab full of students. What do you do first?',['Unmute so everyone hears you','Join with the mic off and use your real name','Turn on loud music'],1,'Mute first, join on time, use your real name.'],['5:00 PM. You used the college lab PC to check Gmail. What is the last thing you do?',['Close the lid','Sign out and clear history and cookies','Leave it open for the next student'],1,'Never leave your accounts open on a shared computer.']],5,function(){award('boss',30,'Boss level')},'You handled a full college day online.');
+})();
+/* ---------- BADGES ---------- */
+(function(){
+  var B=[['kinds','Browser Basics',10],['parts','Window Expert',10],['tabs','Tab Master',15],['bookmarks','Bookmark Boss',10],['download','Safe Downloader',10],['filetypes','File Checker',10],['history','Clean Exit',15],['ops','Search Pro',20],['builder','Query Builder',15],['craap','Source Checker',20],['flags','Red Flag Finder',15],['ai','AI Smart',10],['address','Pro Address',10],['cc','CC Expert',15],['write','Email Writer',20],['fields','To CC BCC',10],['spam','Spam Spotter',15],['wa','WhatsApp Web',15],['join','Class Ready',20],['meetzoom','Meet or Zoom',10],['trouble','Call Doctor',10],['quiz','Quiz Champ',30],['boss','Boss Slayer',30]];
+  var tot=B.reduce(function(a,b){return a+b[2]},0),LV=[[0,'Rookie'],[60,'Learner'],[130,'Skilled'],[220,'Pro'],[300,'Master']];
+  qs('#bd-g').innerHTML=B.map(function(b){return '<div class="bdg" id="bd-'+b[0]+'">'+ic('check')+'<b>'+b[1]+'</b><small>'+b[2]+' XP</small></div>'}).join('');
+  function draw(){B.forEach(function(b){qs('#bd-'+b[0]).classList.toggle('on',!!BCS.done[b[0]])});
+    var l=0;LV.forEach(function(x,i){if(BCS.xp>=x[0])l=i});qs('#bd-lvl').textContent='Level '+(l+1)+': '+LV[l][1];qs('#bd-xp').textContent=BCS.xp;qs('#bd-of').textContent='of '+tot+' XP';
+    qs('#bd-next').textContent=l<LV.length-1?(LV[l+1][0]-BCS.xp)+' XP to '+LV[l+1][1]:'Top level reached';qs('#bd-m').style.width=Math.min(100,BCS.xp/tot*100)+'%'}
+  document.addEventListener('xp',draw);draw();
+  qs('#bd-reset').addEventListener('click',function(){var b=qs('#bd-reset');if(b.getAttribute('data-c')!=='1'){b.setAttribute('data-c','1');b.textContent='Tap again to confirm reset';setTimeout(function(){b.removeAttribute('data-c');b.textContent='Reset all progress'},3000);return}
+    BCS.xp=0;BCS.done={};try{localStorage.removeItem('l2-xp')}catch(e){}b.removeAttribute('data-c');b.textContent='Reset all progress';xpDraw()});
+})();
+/* ---------- WRAP-UP ---------- */
+(function(){
+  var L=['Open, switch, close and reopen tabs; bookmark into folders','Download files safely and clear history on a shared PC','Search with quotes, minus, site: and filetype:','Judge a source with the CRAAP test and check AI answers','Create a professional email address and write a clear email','Use To, CC and BCC correctly and spot spam','Link WhatsApp Web and log out afterwards','Join a Meet or Zoom class politely and fix common call problems'];
+  var KEY='l2-wrap',on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){on={}}
+  var wrap=qs('#wr-list');wrap.innerHTML=L.map(function(t,i){return '<button class="tick'+(on[i]?' on':'')+'" data-i="'+i+'" aria-pressed="'+(!!on[i])+'"><span class="box">'+ic('check')+'</span><span>'+t+'</span></button>'}).join('');
+  wrap.addEventListener('click',function(e){var b=e.target.closest('.tick');if(!b)return;var i=b.getAttribute('data-i');on[i]=!on[i];b.classList.toggle('on',!!on[i]);b.setAttribute('aria-pressed',!!on[i]);try{localStorage.setItem(KEY,JSON.stringify(on))}catch(er){}});
+})();
+/* ---------- TEACHER NOTES ---------- */
+(function(){
+  var N={"Title": [2, "Ask what he does online every day. Set the goal: work through four parts, each ending in a simulation."], "Roadmap": [2, "Show the four parts and the timing: browser 12 min, search 15, email 18, calls 10."], "Browser, search engine, internet": [3, "Use the road, car and map analogy. Let him sort the six items himself."], "Parts of a browser window": [3, "Open a real browser beside the slideshow and point at each part."], "Tabs": [4, "Open too many tabs on his real laptop and watch Task Manager. Teach Ctrl+T, W, Tab and Shift+T."], "Bookmarks": [3, "Make a Study folder on his real browser and save his three most-used sites."], "Downloads": [4, "Show how ads imitate buttons. Teach checking the file extension before opening."], "History and cookies": [4, "Explain what history and cookies are. Stress: sign out first, then clear data on any shared computer."], "Search operators lab": [8, "Let him type the example searches himself. Then repeat the missions on real Google."], "Build the query": [5, "Ask him to say the goal aloud before choosing pieces."], "Is this source reliable": [7, "Walk through CRAAP on page 3 slowly: it is the hardest because only some criteria fail."], "Red flag hunt": [3, "Ask why popularity is not proof."], "AI answers need checking": [4, "Be honest: AI is a useful tutor but can invent references. He must verify and write his own words."], "Professional email address": [3, "Help him create or fix his real address if needed."], "To, CC and BCC": [5, "Switch views slowly. Ask him to predict what each person sees before he clicks."], "Write a professional email": [8, "He rewrites the email. Then he sends a real one to you."], "To, CC or BCC": [3, "Quick drill. Ask for the reason behind each answer."], "Safe or spam": [5, "Have him name two clues for every spam answer."], "WhatsApp Web": [5, "If possible, do the real link with his phone, then log out. Mention the shared-PC risk."], "Join a class call": [7, "Run a real practice call on Meet if internet allows. Check microphone and camera together."], "Meet or Zoom": [4, "Show a real Zoom invitation with ID and passcode."], "Call troubleshooting": [4, "Ask what he would try first in each case."], "Lecture 02 quiz": [6, "Let him answer alone and review wrong answers on the laptop."], "Boss level": [6, "No hints unless he is stuck for a minute."], "Badges and XP": [2, "Check which badges are missing and decide what to revisit."], "Wrap-up": [4, "Ask him to teach back one skill. Assign the homework."]};
+  var np=qs('#notes'),nb=qs('#notesbtn');
+  function draw(){var lab=slides[cur].getAttribute('aria-label'),n=N[lab];np.innerHTML='<div class="row" style="justify-content:space-between"><b>'+esc(lab)+'</b><span class="chip">'+(n?n[0]:5)+' min</span></div><p style="margin-top:.45rem">'+esc(n?n[1]:'Let him try it himself while you watch.')+'</p><p class="hint" style="margin-top:.45rem">Teacher notes. Tap the button again to hide.</p>'}
+  nb.addEventListener('click',function(){np.hidden=!np.hidden;nb.setAttribute('aria-expanded',!np.hidden);if(!np.hidden)draw()});
+  document.addEventListener('slidechange',function(){if(!np.hidden)draw()});
+})();
+
+setCur(0);
+})();
+</script>
+
+</body></html>
