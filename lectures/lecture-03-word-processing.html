@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Basic Computer Skills Week 2</title>
+<title>Lecture 03: Word Processing</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -596,6 +596,51 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .vh small{color:var(--muted)}.vh.sel{background:var(--accent-soft);border-color:var(--accent)}.vh.cur{border-left:4px solid var(--warm)}
 .vdoc p{margin:0 0 .5rem}.vdoc .miss{padding:.4rem .6rem;border:2px dashed var(--bad);border-radius:8px;color:var(--bad);font-size:.85rem}
 
+
+.swatch{width:2rem;height:2rem;border-radius:50%;border:2px solid var(--line)}.swatch.on{outline:3px solid var(--accent);outline-offset:2px}
+.snsec{padding:.4rem .5rem;border-radius:8px;border-left:4px solid transparent;transition:all .3s}.snsec.sel{background:var(--warm-soft);border-left-color:var(--warm)}.snsec p{margin:.15rem 0 0;font-size:.82rem;color:var(--muted)}
+.nvr{display:flex;gap:.3rem;align-items:center}.nvr .btn{padding:.15rem .5rem}.nvr span{flex:1;font-size:.88rem;cursor:pointer}
+.cp-doc select{margin-left:.3rem}
+
+
+/* --- upgrade: part colours, scenes, sliders, journey, fx --- */
+.prog i{background:var(--part,var(--accent))}.kicker{color:var(--part,var(--accent))}
+.chips button.fin::after{content:" \2713";font-weight:700}
+.sc-card{display:flex;flex-direction:column;gap:.8rem}
+.stg{position:relative;min-height:190px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.capline{min-height:2.7em;font:600 1.02rem var(--body);text-align:center;margin:0}
+.sdots{display:flex;gap:.35rem;justify-content:center}.sdots i{width:.6rem;height:.6rem;border-radius:50%;background:var(--line);transition:all .3s}.sdots i.on{background:var(--part,var(--accent));transform:scale(1.25)}
+.rl{position:relative;height:230px}.rline{position:absolute;left:12%;right:12%;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.rn{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.76rem;font-weight:600;padding:.6rem .5rem;border-radius:14px;background:var(--surface);border:2px solid var(--line);transition:all .4s;min-width:78px;text-align:center}
+.rn .ic{width:26px;height:26px}
+.rn.on{border-color:var(--part,var(--accent));box-shadow:0 0 0 6px color-mix(in srgb,var(--part,var(--accent)) 22%,transparent);transform:translate(-50%,-50%) scale(1.08)}
+.rp{position:absolute;top:50%;left:12%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--part,var(--accent));box-shadow:0 0 14px var(--part,var(--accent));transition:left .9s cubic-bezier(.5,0,.2,1);z-index:2}
+.rp.lag{animation:lagp .5s infinite}@keyframes lagp{50%{transform:translateX(-12px);opacity:.35}}
+.rc{display:block;white-space:nowrap;font-size:.7rem;padding:.1rem .45rem;border-radius:99px;border:1px solid var(--line);opacity:.4;transition:all .3s}.rc.on{opacity:1;background:var(--accent-soft);border-color:var(--part,var(--accent))}.rc.hid{border-style:dashed}
+.fd{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding:1rem}.fd i{aspect-ratio:1;border-radius:50%;background:var(--part,var(--accent));opacity:.85;transition:all .6s}.fd i.off{opacity:.07;transform:scale(.45)}.fd i.hit{background:var(--good);opacity:1;box-shadow:0 0 12px var(--good);transform:scale(1.25)}
+.paper{background:#fff;color:#14202a;border:1px solid #c9d1d6;box-shadow:0 8px 22px #0003;border-radius:4px;transition:all .6s;overflow:hidden}
+.pa{width:min(100%,380px);height:200px;margin:1rem auto}.pa .t{margin:0;padding:.2rem;font:22px/2.5 Papyrus,fantasy;text-align:center;transition:all .7s}.pa.f1 .t{font:15px/2.5 Georgia,'Times New Roman',serif}.pa.f2 .t{line-height:1.5}.pa.f3 .t{padding:1.3rem}.pa.f4 .t{text-align:justify}
+.hd{display:grid;grid-template-columns:1fr 150px;gap:1rem;padding:1rem;align-items:start}.hd .ds{display:flex;flex-direction:column;gap:.45rem}.hd .l{font:700 14px var(--body);transition:all .6s}.hd.s1 .l{font:700 21px var(--display);color:var(--part,var(--accent))}
+.hd .pane{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:.5rem;font-size:.78rem;opacity:0;transform:translateX(24px);transition:all .6s}.hd.s2 .pane{opacity:1;transform:none}.hd .pane div{padding:.15rem 0}
+.hd .x{max-height:0;opacity:0;overflow:hidden;transition:all .6s;border-radius:8px}.hd.s3 .x.tb{max-height:70px;opacity:1}.hd.s4 .x.pc{max-height:70px;opacity:1}
+.hd .tb{background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 22px),var(--surface);border:1px solid var(--line);height:64px}.hd .pc{background:linear-gradient(135deg,var(--accent-soft),var(--warm-soft));height:64px}
+.pgs{padding:1.2rem 1rem;display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.mpg{width:74px;height:100px;padding:.4rem;display:flex;flex-direction:column;gap:.25rem;opacity:0;transform:translateY(18px) scale(.9);position:relative;font-size:.52rem;font-weight:700}.mpg.in{opacity:1;transform:none}.mpg i{height:3px;background:#c4ccd1;border-radius:2px}.mpg b{font-size:.55rem;text-align:center}.mpg .pn{position:absolute;bottom:3px;right:6px;font-size:.55rem;opacity:0;transition:opacity .5s}.pgs.nums .mpg .pn{opacity:1}
+.dvs{display:flex;gap:1rem;justify-content:center;align-items:flex-end;padding:1.2rem 1rem;flex-wrap:wrap}.dv{border:3px solid var(--ink);border-radius:12px;padding:.4rem;background:var(--surface);display:flex;flex-direction:column;gap:.3rem;align-items:center;font-size:.7rem}.dv .paper{width:78px;height:96px;padding:.4rem;display:flex;flex-direction:column;gap:.25rem}.dv .paper i{height:4px;background:#c4ccd1;border-radius:2px;transition:all .7s}.dv .paper i:first-child{width:60%;background:#14202a}.dv .tk{color:var(--good);font-weight:700;opacity:0;transition:opacity .5s}.dvs.pdf .tk{opacity:1}.dvs.shift .dv.d1 .paper i:nth-child(2){width:40%;margin-left:30%}.dvs.shift .dv.d2 .paper i{height:7px}.dvs.shift .dv.d3 .paper i:nth-child(3){width:30%}.dvs.shift .dv .paper{transform:rotate(-2deg)}.dvs.shift .dv.d1 .paper{transform:rotate(3deg)}
+.fl3{display:flex;justify-content:center;gap:.6rem;padding-top:1rem;font-weight:700}.fl3 span{padding:.3rem .8rem;border-radius:8px;border:2px solid var(--line);transition:all .5s}.fl3 span.on{border-color:var(--part,var(--accent));background:var(--accent-soft)}
+.cmpx{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:340px;background:var(--surface);--pos:50%;user-select:none}
+.cmpx .layer{position:absolute;inset:0;padding:1rem;overflow:hidden;display:flex;flex-direction:column;gap:.45rem;font-size:.9rem}
+.cmpx .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);background:var(--bad-soft)}.cmpx .after{background:var(--good-soft);padding-left:54%}.cmpx .before{padding-right:54%}
+.cmpx input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.cmpx .hdl{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:var(--part,var(--accent));z-index:2}.cmpx .hdl::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--part,var(--accent));color:#fff;display:grid;place-items:center;font-weight:700}
+.cmpx .tg{position:absolute;top:.5rem;z-index:2;font:700 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:99px;background:var(--surface);border:1px solid var(--line)}.cmpx .tg.b{left:.5rem;color:var(--bad)}.cmpx .tg.a{right:.5rem;color:var(--good)}
+.cmpx .layer h4{margin:1.4rem 0 .2rem;font-size:1rem}
+.jn{display:flex;align-items:flex-start;overflow-x:auto;padding:.6rem 0 .2rem}.jn .j{flex:1;min-width:84px;text-align:center;position:relative;font-size:.78rem;font-weight:600}.jn .j::before{content:"";position:absolute;top:26px;left:-50%;width:100%;height:4px;background:var(--line);z-index:0;transition:background .6s}.jn .j:first-child::before{display:none}.jn .j.lit::before{background:var(--good)}
+.rg2{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;margin:0 auto .3rem;display:grid;place-items:center;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--line) 0);transition:all .6s}.rg2 span{width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 .78rem var(--mono)}.j.full .rg2{box-shadow:0 0 0 4px var(--good-soft)}
+.lvlup{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:75;background:var(--ink);color:var(--bg);padding:1rem 1.8rem;border-radius:18px;font:700 1.5rem var(--display);text-align:center;animation:lvu 2.4s both;pointer-events:none}.lvlup small{display:block;font:600 .8rem var(--body);opacity:.8;letter-spacing:.1em;text-transform:uppercase}
+@keyframes lvu{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}20%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+#bigbtn{display:inline-block}@media (max-width:640px){#bigbtn{display:none}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -603,7 +648,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <div class="app">
   <header class="bar">
-    <div class="brand">Basic Computer Skills<small>Week 2</small></div>
+    <div class="brand">Lecture 03<small>Word Processing</small></div>
+    <a href="../index.html" style="display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;font-weight:600;font-size:.85rem;color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:.35rem .75rem;background:var(--surface)">&#8962; Home</a>
     <div class="xpchip" id="xpchip" title="Experience points">0 XP</div>
     <div class="who"><b>Taminul Islam</b><br><span>Dept. of CSE, University of Barishal</span></div>
     <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -613,204 +659,48 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
     <section class="slide" data-s="0" aria-label="Title">
       <div class="wrap hero">
-        <p class="kicker">Week 2 · Safety, Word, cloud</p>
-        <h1>Basic Computer Skills</h1>
-        <p class="lead">Week 2 keeps you safe online, teaches you to write a proper assignment in Word, and puts your files in the cloud. Every slide has something to click, type or try.</p>
-        <div class="keys-demo" aria-hidden="true"><span class="keycap" style="--k:0">S</span><span class="keycap" style="--k:1">A</span><span class="keycap" style="--k:2">F</span><span class="keycap" style="--k:3">E</span></div>
+        <p class="kicker">Basic Computer Skills · Lecture 03</p>
+        <h1>Lecture 03: Word Processing</h1>
+        <p class="lead">Format, structure and submit a real assignment. You will build a cover page, headings, a table, a picture, page numbers, a table of contents, citations and a PDF. Every slide has something to click, type or try.</p>
+        <div class="keys-demo" aria-hidden="true"><span class="keycap" style="--k:0">D</span><span class="keycap" style="--k:1">O</span><span class="keycap" style="--k:2">C</span><span class="keycap" style="--k:3">X</span></div>
         <div class="presenter"><strong>Taminul Islam</strong><span>Dept. of CSE, University of Barishal</span></div>
-        <div class="row"><button class="btn primary" data-go="1">Start Week 2</button><span class="hint">Use the arrow keys, the buttons below, or swipe</span></div>
+        <div class="row"><button class="btn primary" data-go="1">Start the lecture</button><span class="hint">Use the arrow keys, the buttons below, or swipe</span></div>
       </div>
     </section>
 
     <section class="slide" data-s="0" aria-label="Roadmap">
       <div class="wrap">
-        <div class="sh"><p class="kicker">The plan</p><h2>Six sessions, one hour each</h2><p class="lead">Keep the 10-minute typing warm-up every day. Tap a session to jump to it.</p></div>
+        <div class="sh"><p class="kicker">The plan</p><h2>Four parts, one assignment</h2><p class="lead">The rule of the day: write first, format second, and use the tools, not the spacebar. Tap a part to jump to it.</p></div>
         <div class="grid3" id="roadmap"></div>
       </div>
     </section>
 
     
-    <!-- S7 CRACK -->
-    <section class="slide" data-s="7" aria-label="Password crack timer">
+    <section class="slide" data-s="1" aria-label="Building a clean page">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 7 · The hacker's mindset</p><h2>How fast can a hacker guess your password?</h2><p class="lead">Attackers do not guess by hand. Software tries billions of guesses a second, starting with the most common passwords. Type one below. This demo runs only on your screen and sends nothing anywhere.</p></div>
+        <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>From messy page to clean page</h2><p class="lead">Watch five settings turn a messy page into a proper assignment page.</p></div>
+        <div class="card sc-card" id="sc-fmt"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="1" aria-label="Word or Google Docs">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>Word or Google Docs?</h2><p class="lead">Both can do everything in this lecture. Learn the idea once, then use either tool.</p></div>
         <div class="grid2">
-          <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
-            <label for="ck-in"><b>Try a password</b> (use made-up ones, never your real password)</label>
-            <input type="text" id="ck-in" class="pwin" value="123456" autocomplete="off" spellcheck="false">
-            <div class="wchips" id="ck-ch"></div>
-            <div class="meter"><i id="ck-m"></i></div>
-            <div><div class="hint">Estimated time to crack</div><div class="timebig" id="ck-t"></div></div>
-            <p class="msg" id="ck-w" aria-live="polite"></p>
-          </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>What makes it strong?</h3>
-            <div class="opline"><code>Length</code><span>Every extra character multiplies the work. Length beats clever symbols.</span></div>
-            <div class="opline"><code>Unpredictable</code><span>Names, birth years and words with a 1 at the end fall first.</span></div>
-            <div class="opline"><code>Unique</code><span>Reuse one password and a single leak opens all your accounts.</span></div>
-            <p class="hint">Estimate assumes 10 billion guesses per second against a stolen password database. Real speeds vary.</p></div>
+          <table class="cmp"><thead><tr><th></th><th>MS Word</th><th>Google Docs</th></tr></thead><tbody>
+            <tr><td>Runs in</td><td>Installed app (web version too)</td><td>Your browser</td></tr>
+            <tr><td>Internet</td><td>Not needed</td><td>Needed (unless offline mode)</td></tr>
+            <tr><td>Saving</td><td>Press Ctrl+S (AutoSave on OneDrive)</td><td>Saves by itself</td></tr>
+            <tr><td>Best for</td><td>Long formatted assignments</td><td>Group work and sharing</td></tr>
+            <tr><td>File</td><td>.docx</td><td>Downloads as .docx or PDF</td></tr></tbody></table>
+          <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="cp-box"></div>
         </div>
       </div>
     </section>
-
-    <!-- S7 PASSPHRASE -->
-    <section class="slide" data-s="7" aria-label="Passphrase builder">
+    <!-- compare -->
+    <section class="slide" data-s="1" aria-label="Word ribbon">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 7 · A better way</p><h2>Build a passphrase you can remember</h2><p class="lead">Four random words are easy to remember and very hard to guess. Roll some words, picture a silly scene that links them, then hide them and type them back from memory.</p></div>
-        <div class="grid2">
-          <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
-            <div class="wchips" id="pp-w"></div>
-            <div class="row"><button class="btn primary" id="pp-roll">Roll 4 words</button><button class="btn" id="pp-hide">Hide words</button></div>
-            <div><div class="hint">Estimated time to crack</div><div class="timebig" id="pp-t"></div></div>
-            <p class="hint" id="pp-s"></p>
-          </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Memory test</h3>
-            <label for="pp-in" class="hint">Type the passphrase with dashes between the words</label>
-            <input type="text" id="pp-in" class="pwin" autocomplete="off" spellcheck="false" disabled placeholder="Hide the words first">
-            <p class="msg" id="pp-m" aria-live="polite"></p>
-            <div class="try"><b>Tip</b><span>Never use a famous quote, song line or your own name. Pick random words.</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- S7 2FA -->
-    <section class="slide" data-s="7" aria-label="Two-factor login">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 7 · A second lock</p><h2>Why two-factor authentication stops thieves</h2><p class="lead">Suppose a scam page already stole your password. Switch two-factor on and off, then see what the attacker gets.</p></div>
-        <div class="row"><button class="btn on" id="tf-off">Two-factor OFF</button><button class="btn" id="tf-on">Two-factor ON</button></div>
-        <div class="grid2">
-          <div class="login"><h3>Mail login</h3><div class="hint">Email: student@mail.example</div><div class="hint">Password: <span class="mono">ali2008</span> (stolen)</div>
-            <div id="tf-code" hidden style="display:flex;flex-direction:column;gap:.4rem"><label for="tf-in" class="hint">6-digit code from the phone</label><input type="text" id="tf-in" inputmode="numeric" maxlength="6" autocomplete="off" class="pwin"></div>
-            <div class="row"><button class="btn primary" id="tf-att">Attacker signs in</button><button class="btn" id="tf-me">I sign in (owner)</button></div>
-            <p class="msg" id="tf-m" aria-live="polite"></p></div>
-          <div class="row" style="align-items:flex-start;gap:1rem"><div class="phone"><small>Authenticator app</small><div class="cd" id="tf-c">000000</div><small id="tf-s">Refreshes in 30 s</small></div>
-            <div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:.5rem"><h3>Ways to get the code</h3><p class="hint"><b>Authenticator app:</b> best choice.</p><p class="hint"><b>SMS text:</b> better than nothing.</p><p class="hint"><b>Backup codes:</b> print and keep safe, for lost phones.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- S7 CHECKUP -->
-    <section class="slide" data-s="7" aria-label="Account security checkup">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 7 · Practice task</p><h2>Security checkup</h2><p class="lead">This account has four problems. Fix each one and watch the safety score rise. On your real accounts, do exactly this.</p></div>
-        <div class="grid2">
-          <div style="display:flex;flex-direction:column;gap:.5rem" id="sc2-l"></div>
-          <div class="card" style="display:flex;flex-direction:column;gap:.7rem;align-items:flex-start">
-            <div class="row"><div class="ring" id="sc2-r"><span id="sc2-n">0%</span></div><div><h3>Safety score</h3><p class="msg" id="sc2-m" aria-live="polite"></p></div></div>
-            <div id="sc2-box" style="width:100%"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- S8 PHISH -->
-    <section class="slide" data-s="8" aria-label="Spot the phishing email">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 8 · Phishing</p><h2>Find the red flags</h2><p class="lead">This email is a scam. Tap the parts that look suspicious. Tap anything that looks normal too, to check your judgement. There are seven red flags.</p></div>
-        <div class="grid2">
-          <div class="email" id="ph-e">
-            <div class="eh"><span class="hot" data-f="sender"><b>Banglapay Support</b> &lt;support@banglapay-secure.example&gt;</span><span class="hot" data-f="subject">URGENT!!! Your account will be CLOSED in 24 hours</span><span class="hot hint" data-f="ok">Today, 9:41 AM</span></div>
-            <p><span class="hot" data-f="greet">Dear Customer,</span></p>
-            <p>We noticed unusual activity on your account. <span class="hot" data-f="cred">Reply with your password and PIN to verify your identity</span> or you will lose all your money. <span class="hot" data-f="spell">Please do the needful imediatly.</span></p>
-            <p><span class="hot btnlike" data-f="link">Verify Now</span> <span class="hint">goes to http://banglapay-verify.example/login</span></p>
-            <p><span class="hot" data-f="attach">Statement.pdf.exe (attachment)</span></p>
-            <p class="hint"><span class="hot" data-f="ok">Banglapay Ltd. · Dhaka</span></p>
-          </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:.5rem"><div class="row" style="justify-content:space-between"><h3>What you found</h3><span class="chip" id="ph-n">0 / 7</span></div><div id="ph-l" style="display:flex;flex-direction:column;gap:.4rem"><span class="hint">Tap parts of the email.</span></div><p class="msg" id="ph-m" aria-live="polite"></p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- S8 LINKS -->
-    <section class="slide" data-s="8" aria-label="Fake link detective">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 8 · Links</p><h2>Where does this link really go?</h2><p class="lead">The text of a link can say anything. The real owner is the last two parts of the address, just before the first single slash. Check the address, then decide.</p></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
-          <div class="row" style="justify-content:space-between"><span class="chip" id="lk-n"></span><span class="chip" id="lk-s"></span></div>
-          <p id="lk-c" style="font-size:1.02rem"></p>
-          <div class="row"><button class="btn" id="lk-show">Check the real address</button></div>
-          <div class="urlbox" id="lk-u" hidden></div>
-          <div class="row"><button class="btn" data-a="1">Safe</button><button class="btn" data-a="0">Fake</button></div>
-          <p class="msg" id="lk-m" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- S8 SCAM MSG -->
-    <section class="slide" data-s="8" aria-label="Real or scam message">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 8 · Messages and calls</p><h2>Real message or scam?</h2><p class="lead">Scams also arrive by SMS and chat. Judge each one, then read the warning signs.</p></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
-          <div class="row" style="justify-content:space-between"><span class="chip" id="sm-n"></span><span class="chip" id="sm-s"></span></div>
-          <div class="bubble" id="sm-b"></div>
-          <div class="row"><button class="btn" data-a="1">Real</button><button class="btn" data-a="0">Scam</button></div>
-          <p class="msg" id="sm-m" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- S8 UPDATES -->
-    <section class="slide" data-s="8" aria-label="Updates and antivirus">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 8 · Keep Windows healthy</p><h2>Update, then scan</h2><p class="lead">Updates fix security holes that attackers use. Windows Security scans for malware. Complete all three tasks in the simulator.</p></div>
-        <div class="grid2">
-          <div class="card" style="display:flex;flex-direction:column;gap:.7rem;position:relative">
-            <div class="reboot" id="up-rb"><div class="lag"></div><div id="up-rbt">Working on updates</div></div>
-            <h3>Windows Update</h3>
-            <p class="msg" id="up-st">Updates are available.</p>
-            <div id="up-l" style="display:flex;flex-direction:column;gap:.5rem"></div>
-            <div class="row"><button class="btn primary" id="up-go">Check and install</button><button class="btn" id="up-rs" hidden>Restart now</button></div>
-          </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
-            <h3>Windows Security</h3>
-            <p class="msg" id="av-st">Last scan: never.</p>
-            <div class="meter"><i id="av-m"></i></div>
-            <div class="scanfile" id="av-f"></div>
-            <div id="av-t"></div>
-            <div class="row"><button class="btn primary" id="av-go">Run quick scan</button></div>
-          </div>
-        </div>
-        <ul class="todo" id="up-todo"><li data-f="chk">Check for updates and let them install</li><li data-f="rst">Restart to finish the updates</li><li data-f="scan">Scan and remove the threat</li></ul>
-      </div>
-    </section>
-
-    <!-- S8 DISASTER -->
-    <section class="slide" data-s="8" aria-label="Disaster day">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 8 · Backups</p><h2>Disaster day</h2><p class="lead">Your assignment is due tomorrow. Choose how it is backed up, then trigger four disasters and see whether it survives.</p></div>
-        <div class="row" id="ds-s"></div>
-        <div style="display:flex;flex-direction:column;gap:.5rem" id="ds-l"></div>
-        <p class="msg" id="ds-m" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- S8 PRIVACY -->
-    <section class="slide" data-s="8" aria-label="Social media privacy">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 8 · Privacy</p><h2>What can a stranger see?</h2><p class="lead">Change the privacy settings of this example profile and watch the stranger's view. Make every risky setting safe.</p></div>
-        <div class="grid2">
-          <div class="card">
-            <div class="sw-row"><b>Who can see my posts</b><select id="pv-p" style="width:auto"><option value="pub">Public</option><option value="fr">Friends only</option></select></div>
-            <div class="sw-row"><b>Show my phone number</b><button class="tg-btn on" data-k="ph" role="switch" aria-checked="true" aria-label="Show phone number"></button></div>
-            <div class="sw-row"><b>Show my birthday</b><button class="tg-btn on" data-k="bd" role="switch" aria-checked="true" aria-label="Show birthday"></button></div>
-            <div class="sw-row"><b>Add location to my posts</b><button class="tg-btn on" data-k="lc" role="switch" aria-checked="true" aria-label="Add location to posts"></button></div>
-            <div class="sw-row"><b>Find me by phone number</b><button class="tg-btn on" data-k="fd" role="switch" aria-checked="true" aria-label="Find me by phone number"></button></div>
-            <div class="sw-row" style="border:0"><b>Who can message me</b><select id="pv-m" style="width:auto"><option value="all">Everyone</option><option value="fr">Friends only</option></select></div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:.8rem">
-            <div class="prof" id="pv-v"></div>
-            <div class="row"><div class="ring" id="pv-r"><span id="pv-n">0%</span></div><p class="msg" id="pv-msg" aria-live="polite"></p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- S9 RIBBON -->
-    <section class="slide" data-s="9" aria-label="Word ribbon">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 9 · Meet Word</p><h2>The ribbon: where every tool lives</h2><p class="lead">Word and Google Docs do the same job. Word is a program with a ribbon of tabs. Tap the tabs to explore, then take the find-the-tab challenge.</p></div>
+        <div class="sh"><p class="kicker">Part 1 · Meet Word</p><h2>The ribbon: where every tool lives</h2><p class="lead">Word and Google Docs do the same job. Word is a program with a ribbon of tabs. Tap the tabs to explore, then take the find-the-tab challenge.</p></div>
         <div class="card">
           <div class="rb-tabs" id="rb-t"></div>
           <div class="rb-body" id="rb-b"></div>
@@ -824,10 +714,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </section>
 
-    <!-- S9 SAVE AS -->
-    <section class="slide" data-s="9" aria-label="Save As dialog">
+    <section class="slide" data-s="1" aria-label="Save As dialog">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 9 · Saving</p><h2>Save your first document properly</h2><p class="lead">Save the document into the <b>Assignments</b> folder, give it a clear name, and keep the type as a Word document. Press Ctrl + S every few minutes.</p></div>
+        <div class="sh"><p class="kicker">Part 1 · Saving</p><h2>Save your first document properly</h2><p class="lead">Save the document into the <b>Assignments</b> folder, give it a clear name, and keep the type as a Word document. Press Ctrl + S every few minutes.</p></div>
         <div class="grid2">
           <div class="dlg"><div class="dlg-t">Save As</div><div class="dlg-b"><div class="dlg-l" id="sv-f"></div><div style="display:flex;flex-direction:column;gap:.5rem"><label for="sv-n" class="hint">File name</label><input type="text" id="sv-n" value="Document1" autocomplete="off"><label for="sv-t" class="hint">Save as type</label><select id="sv-t"><option value="docx">Word Document (.docx)</option><option value="pdf">PDF (.pdf)</option><option value="txt">Plain Text (.txt)</option></select><button class="btn primary" id="sv-b" style="align-self:flex-start;margin-top:.3rem">Save</button></div></div></div>
           <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><div class="checks" id="sv-c"></div><p class="msg" id="sv-m" aria-live="polite"></p>
@@ -836,10 +725,38 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </section>
 
-    <!-- S9 FORMAT -->
-    <section class="slide" data-s="9" aria-label="Formatting lab">
+
+    
+    <section class="slide" data-s="1" aria-label="Page before and after">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 9 · Practice task</p><h2>Formatting lab: your half-page about yourself</h2><p class="lead">Select text, then use the toolbar. Complete the five formatting tasks. You can also type anything you like.</p></div>
+        <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>Same words, two pages</h2><p class="lead">Drag the handle. Same text, very different impression.</p></div>
+        <div class="cmpx" id="cx-pg"><div class="layer after"><h4>Page 1</h4><p style="font:15px/1.5 Georgia,'Times New Roman',serif;text-align:justify;margin:0">Photosynthesis is how green plants make food using sunlight and water. It happens mainly in the leaves, inside tiny structures called chloroplasts.</p><p class="hint">Times New Roman 12 pt, 1.5 spacing, 1-inch margins, justified.</p></div><div class="layer before"><h4>Page 1</h4><p style="font:22px/2.4 Papyrus,fantasy;text-align:center;margin:0">Photosynthesis is how green plants make food using sunlight and water.</p><p class="hint">Odd font, huge text, wide spacing, centred, no margins.</p></div><span class="tg b">Before</span><span class="tg a">After</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="1" aria-label="Assignment settings">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>Set up an assignment page</h2><p class="lead">This page is a mess. Change the settings until every check turns green.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem">
+              <label class="hint">Font<select id="st-f"><option>Papyrus</option><option>Comic Sans MS</option><option>Times New Roman</option><option>Calibri</option></select></label>
+              <label class="hint">Size (pt)<select id="st-z"><option>24</option><option>16</option><option>12</option><option>10</option></select></label>
+              <label class="hint">Line spacing<select id="st-l"><option>2.5</option><option>1</option><option>1.15</option><option>1.5</option></select></label>
+              <label class="hint">Margins<select id="st-m"><option value="n">Narrow (0.5 in)</option><option value="o">Normal (1 in)</option><option value="w">Wide (2 in)</option></select></label>
+              <label class="hint">Alignment<select id="st-a"><option>center</option><option>right</option><option>left</option><option>justify</option></select></label>
+            </div>
+            <div class="card"><h3>Checks</h3><div class="checks" id="st-c"></div></div>
+            <p class="msg" id="st-msg" aria-live="polite"></p>
+          </div>
+          <div class="doc" style="min-height:260px"><div id="st-p"></div></div>
+        </div>
+      </div>
+    </section>
+    <!-- settings -->
+    <section class="slide" data-s="1" aria-label="Formatting lab">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Practice task</p><h2>Formatting lab: your half-page about yourself</h2><p class="lead">Select text, then use the toolbar. Complete the five formatting tasks. You can also type anything you like.</p></div>
         <div class="grid2">
           <div>
             <div class="tool" id="fm-t"><button data-c="bold" aria-label="Bold"><b>B</b></button><button data-c="italic" aria-label="Italic"><i>I</i></button><button data-c="underline" aria-label="Underline"><u>U</u></button>
@@ -856,10 +773,18 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </section>
 
-    <!-- S9 SPELL -->
-    <section class="slide" data-s="9" aria-label="Spell check and proofreading">
+
+    
+    <section class="slide" data-s="1" aria-label="Use the tools not the spacebar">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 9 · Review tab</p><h2>Spell check helps. It does not read for you.</h2><p class="lead">Fix every red-underlined word. When spell check goes quiet, read carefully: two more words are still wrong.</p></div>
+        <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>Use the tools, not the spacebar</h2><p class="lead">Fake formatting breaks the moment you edit the text. Choose the right tool each time.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="rw-box"></div>
+      </div>
+    </section>
+    <!-- rightway -->
+    <section class="slide" data-s="1" aria-label="Spell check and proofreading">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Review tab</p><h2>Spell check helps. It does not read for you.</h2><p class="lead">Fix every red-underlined word. When spell check goes quiet, read carefully: two more words are still wrong.</p></div>
         <div class="grid2">
           <div class="docp" id="sp-d"></div>
           <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="row" style="justify-content:space-between"><h3>Suggestions</h3><span class="chip" id="sp-n">0 / 7 fixed</span></div><div id="sp-s" class="sugg"><span class="hint">Tap an underlined word.</span></div><p class="msg" id="sp-m" aria-live="polite"></p></div>
@@ -867,11 +792,16 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </section>
 
-    
-    <!-- S10 HEADINGS -->
-    <section class="slide" data-s="10" aria-label="Headings and styles">
+    <section class="slide" data-s="2" aria-label="How headings become a map">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 10 · Structure</p><h2>Headings and styles</h2><p class="lead">Styles tell Word what each line is. Real headings build a navigation pane and, later, an automatic table of contents. Give every line its style, then check.</p></div>
+        <div class="sh"><p class="kicker">Part 2 · Headings, tables, images</p><h2>How headings become a map</h2><p class="lead">Real heading styles unlock the Navigation Pane and the contents page.</p></div>
+        <div class="card sc-card" id="sc-hd"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="2" aria-label="Headings and styles">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Structure</p><h2>Headings and styles</h2><p class="lead">Styles tell Word what each line is. Real headings build a navigation pane and, later, an automatic table of contents. Give every line its style, then check.</p></div>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:.5rem" id="hd-d"></div>
           <div style="display:flex;flex-direction:column;gap:.8rem"><div class="card"><h3 style="margin-bottom:.4rem">Navigation pane</h3><div class="navp" id="hd-n"></div></div>
@@ -880,10 +810,32 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </section>
 
-    <!-- S10 LISTS -->
-    <section class="slide" data-s="10" aria-label="Bullets and numbering">
+
+    
+    <section class="slide" data-s="2" aria-label="Styles and Navigation Pane">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 10 · Lists</p><h2>Bullets or numbers?</h2><p class="lead">Use numbers when order matters. Use bullets when it does not. Use plain paragraphs when you are explaining. Try the list tool, then sort the examples.</p></div>
+        <div class="sh"><p class="kicker">Part 2 · Headings, tables, images</p><h2>Change a style once, fix the order in seconds</h2><p class="lead">Edit the Heading 1 style and every heading changes. Then use the Navigation Pane to put the sections in the right order: Introduction, Method, Results, Conclusion.</p></div>
+        <div class="grid2">
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div class="card"><h3>Modify Heading 1</h3><div class="row" style="margin:.5rem 0"><span class="seg" id="sn-z"><button data-z="16">Small</button><button data-z="21" class="on">Medium</button><button data-z="27">Large</button></span></div><div class="row" id="sn-c"><button class="swatch on" data-c="#0D1A24" style="background:#0D1A24" aria-label="Black"></button><button class="swatch" data-c="#0A7A74" style="background:#0A7A74" aria-label="Teal"></button><button class="swatch" data-c="#1D4ED8" style="background:#1D4ED8" aria-label="Blue"></button><button class="swatch" data-c="#C0392B" style="background:#C0392B" aria-label="Red"></button></div></div>
+            <div class="card"><h3>Navigation Pane</h3><div id="sn-n" style="display:flex;flex-direction:column;gap:.35rem;margin-top:.4rem"></div></div>
+            <div class="card"><h3>Mission</h3><ul class="todo" id="sn-todo"><li>Change the Heading 1 style</li><li>Put the sections in the right order</li></ul></div>
+          </div>
+          <div class="doc" id="sn-d" style="min-height:300px"></div>
+        </div>
+      </div>
+    </section>
+    <!-- styles -->
+    <section class="slide" data-s="2" aria-label="Headings before and after">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Headings, tables, images</p><h2>Fake headings or real headings?</h2><p class="lead">They look similar. Only one of them works with the Navigation Pane.</p></div>
+        <div class="cmpx" id="cx-hd"><div class="layer after"><h4>Real headings (Heading 1)</h4><p style="font:700 21px var(--display);color:var(--part,var(--accent));margin:0">Introduction</p><p style="margin:0">Acids and bases are everywhere.</p><p style="font:700 21px var(--display);color:var(--part,var(--accent));margin:0">Method</p><p style="margin:0">We tested five liquids.</p><p class="hint">Navigation Pane lists every heading. The contents page builds itself.</p></div><div class="layer before"><h4>Fake headings (bold text)</h4><p style="font-weight:700;margin:0">Introduction</p><p style="margin:0">Acids and bases are everywhere.</p><p style="font-weight:700;margin:0">Method</p><p style="margin:0">We tested five liquids.</p><p class="hint">Navigation Pane: empty. No automatic contents page.</p></div><span class="tg b">Before</span><span class="tg a">After</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="2" aria-label="Bullets and numbering">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Lists</p><h2>Bullets or numbers?</h2><p class="lead">Use numbers when order matters. Use bullets when it does not. Use plain paragraphs when you are explaining. Try the list tool, then sort the examples.</p></div>
         <div class="lst">
           <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Try it</h3><label for="ls-t" class="hint">One item per line</label><textarea id="ls-t" rows="4">Beaker
 Litmus paper
@@ -893,10 +845,9 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    <!-- S10 TABLE -->
-    <section class="slide" data-s="10" aria-label="Table builder">
+    <section class="slide" data-s="2" aria-label="Table builder">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 10 · Tables</p><h2>Insert a table</h2><p class="lead">On the Insert tab, drag across the grid to pick the size. Make a results table with 3 columns and 4 rows, turn on the header row, and type into at least six cells.</p></div>
+        <div class="sh"><p class="kicker">Part 2 · Tables</p><h2>Insert a table</h2><p class="lead">On the Insert tab, drag across the grid to pick the size. Make a results table with 3 columns and 4 rows, turn on the header row, and type into at least six cells.</p></div>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="hint" id="tb-h">Pick a size: 0 x 0</div><div class="pgrid" id="tb-g"></div></div>
           <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="row"><button class="btn" id="tb-r">Add row</button><button class="btn" id="tb-c">Add column</button><button class="btn" id="tb-hd">Header row: off</button><button class="btn" id="tb-x">Delete table</button></div><div id="tb-t"><span class="hint">No table yet. Pick a size on the left.</span></div>
@@ -905,10 +856,9 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    <!-- S10 PICTURE -->
-    <section class="slide" data-s="10" aria-label="Pictures and layout">
+    <section class="slide" data-s="2" aria-label="Pictures and layout">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 10 · Pictures</p><h2>Place a picture so it helps the reader</h2><p class="lead">Resize, align and caption the picture, and describe it for people using screen readers. Complete the four tasks and watch the page change.</p></div>
+        <div class="sh"><p class="kicker">Part 2 · Pictures</p><h2>Place a picture so it helps the reader</h2><p class="lead">Resize, align and caption the picture, and describe it for people using screen readers. Complete the four tasks and watch the page change.</p></div>
         <div class="grid2">
           <div class="sheet" id="pc-pg"><div class="pic" id="pc-i"><figure><svg viewBox="0 0 120 120" role="img" aria-label="Conical flask"><path d="M45 10h30v30l30 60a8 8 0 0 1-7 12H22a8 8 0 0 1-7-12l30-60z" fill="#E8F4F3" stroke="#0D1A24" stroke-width="4" stroke-linejoin="round"/><path d="M28 84h64l10 20a5 5 0 0 1-4 8H22a5 5 0 0 1-4-8z" fill="#0A7A74" opacity=".75"/><circle cx="50" cy="96" r="4" fill="#fff"/><circle cx="68" cy="90" r="3" fill="#fff"/></svg><figcaption id="pc-c" hidden>Figure 1: Titration flask</figcaption></figure></div>
             <p>In a titration, an acid is added slowly to a base until the indicator changes colour. The flask is swirled gently after every few drops so that the liquids mix evenly. When the colour change stays for thirty seconds, the volume of acid used is recorded from the burette. Repeating the experiment three times gives results that can be compared and averaged for a reliable answer.</p></div>
@@ -922,10 +872,9 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    <!-- S10 PAGE NUMBERS -->
-    <section class="slide" data-s="10" aria-label="Page numbers and header">
+    <section class="slide" data-s="2" aria-label="Page numbers and header">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 10 · Header and footer</p><h2>Page numbers and a header</h2><p class="lead">A tidy document has page numbers at the bottom centre, a short header, and no number on the cover page. Set all three and watch both pages.</p></div>
+        <div class="sh"><p class="kicker">Part 2 · Header and footer</p><h2>Page numbers and a header</h2><p class="lead">A tidy document has page numbers at the bottom centre, a short header, and no number on the cover page. Set all three and watch both pages.</p></div>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><label for="pn-p" class="hint">Page number position</label><select id="pn-p"><option value="none">No page numbers</option><option value="bc">Bottom centre</option><option value="br">Bottom right</option><option value="tr">Top right</option></select>
             <label for="pn-h" class="hint">Header text</label><input type="text" id="pn-h" autocomplete="off" placeholder="Chemistry | Acids and Bases">
@@ -936,11 +885,25 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
+
     
-    <!-- S11 COVER -->
-    <section class="slide" data-s="11" aria-label="Cover page designer">
+    <section class="slide" data-s="2" aria-label="Page layout">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 11 · The assignment</p><h2>Design the cover page</h2><p class="lead">Teachers see the cover first. Fill in all six details and watch the page build. In Word, use Insert, then Cover Page.</p></div>
+        <div class="sh"><p class="kicker">Part 2 · Headings, tables, images</p><h2>Page layout questions</h2><p class="lead">Layout tab: margins, orientation, size. Pick the right move.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="ly-box"></div>
+      </div>
+    </section>
+    <!-- layout -->
+    <section class="slide" data-s="3" aria-label="Building the assignment">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · Assignment toolkit</p><h2>Building the assignment</h2><p class="lead">See the pages of a complete assignment arrive in order.</p></div>
+        <div class="card sc-card" id="sc-pg"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="3" aria-label="Cover page designer">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · The assignment</p><h2>Design the cover page</h2><p class="lead">Teachers see the cover first. Fill in all six details and watch the page build. In Word, use Insert, then Cover Page.</p></div>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:.5rem">
             <label for="cv-t" class="hint">Title</label><input type="text" id="cv-t" placeholder="Acids and Bases in Daily Life" autocomplete="off">
@@ -957,10 +920,9 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    <!-- S11 TOC -->
-    <section class="slide" data-s="11" aria-label="Table of contents">
+    <section class="slide" data-s="3" aria-label="Table of contents">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 11 · References tab</p><h2>An automatic table of contents</h2><p class="lead">Word builds the contents page from your headings, with page numbers. When you change the headings, the table goes out of date until you update it. Insert it, add a heading, then update.</p></div>
+        <div class="sh"><p class="kicker">Part 3 · References tab</p><h2>An automatic table of contents</h2><p class="lead">Word builds the contents page from your headings, with page numbers. When you change the headings, the table goes out of date until you update it. Insert it, add a heading, then update.</p></div>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><h3>Your headings</h3><div id="tc-h" style="display:flex;flex-direction:column;gap:.3rem"></div>
             <div class="row"><input type="text" id="tc-i" placeholder="New heading, e.g. Safety precautions" style="flex:1;min-width:150px" autocomplete="off"><button class="btn" id="tc-a">Add heading</button></div></div>
@@ -970,10 +932,9 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    <!-- S11 CITATIONS -->
-    <section class="slide" data-s="11" aria-label="Citations and references">
+    <section class="slide" data-s="3" aria-label="Citations and references">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 11 · Give credit</p><h2>Cite your sources</h2><p class="lead">Every idea, number or quote you did not create yourself needs a source. Build a reference in the common APA style, then decide what needs a citation.</p></div>
+        <div class="sh"><p class="kicker">Part 3 · Give credit</p><h2>Cite your sources</h2><p class="lead">Every idea, number or quote you did not create yourself needs a source. Build a reference in the common APA style, then decide what needs a citation.</p></div>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:.5rem">
             <label for="ct-a" class="hint">Author (Surname, Initial.)</label><input type="text" id="ct-a" value="Khan, S." autocomplete="off">
@@ -989,11 +950,9 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    
-    <!-- S11 STRUCTURE -->
-    <section class="slide" data-s="11" aria-label="Assignment structure">
+    <section class="slide" data-s="3" aria-label="Assignment structure">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 11 · Plan before you write</p><h2>Put the sections in order</h2><p class="lead">A two-page science assignment follows a standard structure. Move the sections into the right order using the arrows, then check.</p></div>
+        <div class="sh"><p class="kicker">Part 3 · Plan before you write</p><h2>Put the sections in order</h2><p class="lead">A two-page science assignment follows a standard structure. Move the sections into the right order using the arrows, then check.</p></div>
         <div class="grid2">
           <div style="display:flex;flex-direction:column;gap:.5rem" id="as-l"></div>
           <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><h3>Word budget</h3><div class="meter"><i id="as-m"></i></div><p class="hint" id="as-w"></p><div class="row"><button class="btn primary" id="as-c">Check the order</button><button class="btn" id="as-s">Shuffle</button></div><p class="msg" id="as-msg" aria-live="polite"></p>
@@ -1002,10 +961,16 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    <!-- S11 PDF -->
-    <section class="slide" data-s="11" aria-label="Save as PDF">
+    <section class="slide" data-s="4" aria-label="Why a PDF looks the same">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 11 · Submitting</p><h2>Export to PDF</h2><p class="lead">A .docx can look different on another device if fonts are missing. A PDF looks identical everywhere. Export your file, then compare how the teacher sees each version.</p></div>
+        <div class="sh"><p class="kicker">Part 4 · Export and submit</p><h2>Why a PDF looks the same everywhere</h2><p class="lead">The same document can look different on different computers. A PDF cannot.</p></div>
+        <div class="card sc-card" id="sc-pdf"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-s="4" aria-label="Save as PDF">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 4 · Submitting</p><h2>Export to PDF</h2><p class="lead">A .docx can look different on another device if fonts are missing. A PDF looks identical everywhere. Export your file, then compare how the teacher sees each version.</p></div>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><h3>File, Save As, PDF</h3>
             <label for="pd-t" class="hint">Save as type</label><select id="pd-t"><option>Word Document (.docx)</option><option>PDF (.pdf)</option></select>
@@ -1017,132 +982,61 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
-    <!-- S11 CHECKLIST -->
-    <section class="slide" data-s="11" aria-label="Submission checklist">
+    <section class="slide" data-s="4" aria-label="Submission checklist">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 11 · Practice task</p><h2>Check before you submit</h2><p class="lead">Your 2-page science assignment is ready when every box is ticked. Keep this list for every assignment.</p></div>
+        <div class="sh"><p class="kicker">Part 4 · Practice task</p><h2>Check before you submit</h2><p class="lead">Your 2-page science assignment is ready when every box is ticked. Keep this list for every assignment.</p></div>
         <div style="display:flex;flex-direction:column;gap:.5rem;max-width:640px" id="ck-l"></div>
         <p class="msg" id="ck-m" aria-live="polite"></p>
       </div>
     </section>
 
-    
-    <!-- S12 CLOUD -->
-    <section class="slide" data-s="12" aria-label="What is the cloud">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 12 · The cloud</p><h2>The cloud is somebody else's computer</h2><p class="lead">Cloud storage keeps a copy of your files on the internet, so every device you sign in on sees the same file. Run the three steps to watch it sync.</p></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:.9rem">
-          <div class="row"><button class="btn primary" id="cs-up">1. Upload from laptop</button><button class="btn" id="cs-ed">2. Edit on phone</button><button class="btn" id="cs-wf">Internet: on</button></div>
-          <div class="cl" id="cs-n"><div class="pk" id="cs-pk"></div></div>
-          <p class="msg" id="cs-m" aria-live="polite">Start by uploading the assignment from your laptop.</p>
-          <ul class="todo" id="cs-todo"><li data-f="up">Upload from the laptop and see it reach the phone</li><li data-f="ed">Edit on the phone and see the laptop update</li><li data-f="off">Turn the internet off, make an edit, then turn it back on</li></ul>
-        </div>
-      </div>
-    </section>
 
-    <!-- S12 DRIVE -->
-    <section class="slide" data-s="12" aria-label="Drive simulator">
+    <!-- FINAL QUIZ -->
+    <section class="slide" data-s="5" aria-label="Lecture 03 quiz">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Session 12 · Practice task</p><h2>Upload and share your assignment</h2><p class="lead">Do what you will do for real: make an Assignments folder, upload the PDF into it, and share it with your teacher with edit access while keeping general access restricted.</p></div>
-        <div class="grid2">
-          <div style="display:flex;flex-direction:column;gap:.7rem"><div class="drv"><div class="drv-b"><button class="btn" id="dr-nf">New folder</button><button class="btn" id="dr-up">Upload file</button><button class="btn" id="dr-sh" disabled>Share</button></div><div class="drv-c" id="dr-c"></div><div class="drv-i" id="dr-i"></div></div><div id="dr-s"></div></div>
-          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><h3>Tasks <span class="chip" id="dr-p">0 / 3</span></h3><ul class="todo" id="dr-todo"><li data-f="fold">Create a folder called Assignments</li><li data-f="up">Upload Chemistry-Acids-Report-v1.pdf into it</li><li data-f="share">Share it with Mr. Karim as Editor, general access Restricted</li></ul><p class="msg" id="dr-m" aria-live="polite"></p><p class="hint">In Google Drive: New, then Folder; New, then File upload; right-click the file, then Share. OneDrive works the same way.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- S12 PERMISSIONS -->
-    <section class="slide" data-s="12" aria-label="Sharing permissions">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 12 · Who can do what</p><h2>Choose the right permission</h2><p class="lead">Viewer can only look. Commenter can suggest. Editor can change anything. Give the least access that gets the job done.</p></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:.8rem">
-          <div class="row" style="justify-content:space-between"><span class="chip" id="pm-n"></span><span class="chip" id="pm-s"></span></div>
-          <p id="pm-q" style="font-size:1.05rem"></p>
-          <div class="row"><button class="btn" data-a="view">Viewer</button><button class="btn" data-a="comment">Commenter</button><button class="btn" data-a="edit">Editor</button><button class="btn" data-a="none">Keep restricted</button></div>
-          <p class="msg" id="pm-m" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- S12 PHONE TO PC -->
-    <section class="slide" data-s="12" aria-label="Phone to PC">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 12 · Phone to computer</p><h2>Moving files between your phone and PC</h2><p class="lead">There are five common ways: cloud app, email to yourself, a chat app, a USB cable, and nearby sharing. Pick the best one for each situation.</p></div>
-        <div class="grid3"><div class="card"><h3>Cloud app</h3><p class="hint">Drive or OneDrive. Best for many files. Needs internet.</p></div><div class="card"><h3>Email yourself</h3><p class="hint">Good for one or two small files.</p></div><div class="card"><h3>Chat to yourself</h3><p class="hint">Great for links and text between devices.</p></div><div class="card"><h3>USB cable</h3><p class="hint">Fast, works with no internet, good for big files.</p></div><div class="card"><h3>Nearby sharing</h3><p class="hint">Phone Link or Nearby Share. Quick and wireless.</p></div></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:.8rem"><div class="row" style="justify-content:space-between"><span class="chip" id="pp2-n"></span><span class="chip" id="pp2-s"></span></div><p id="pp2-q" style="font-size:1.03rem"></p><div style="display:flex;flex-direction:column;gap:.5rem" id="pp2-o"></div><p class="msg" id="pp2-m" aria-live="polite"></p></div>
-      </div>
-    </section>
-
-    <!-- S12 SCAN -->
-    <section class="slide" data-s="12" aria-label="Scan with your phone">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 12 · Practice task</p><h2>Scan a page with your phone</h2><p class="lead">A photo is crooked and shadowy. A scan is flat and readable. Step through what a scanning app does. Use the Drive app's Scan button, Microsoft Lens, or your phone's Notes app.</p></div>
-        <div class="grid2">
-          <div class="scan" id="sc3"><div class="pg2" id="sc3-p"><b>Titration notes</b><br>Burette reading start: 0.0 mL<br>End: 24.6 mL<br>Colour change: pink<br>Repeat 3 times and average.<br>Safety: wear goggles.</div><div class="edge"></div></div>
-          <div class="card" style="display:flex;flex-direction:column;gap:.6rem"><div class="row"><button class="btn primary" id="sc3-1">1. Detect edges</button><button class="btn" id="sc3-2" disabled>2. Crop and straighten</button></div><div class="row"><button class="btn" data-fl="doc" disabled>3. Document filter</button><button class="btn" data-fl="board" disabled>3. Colour boost</button><button class="btn" id="sc3-4" disabled>4. Save as PDF</button></div><p class="msg" id="sc3-m" aria-live="polite">Press Detect edges.</p><div id="sc3-f"></div>
-            <div class="try"><b>Good scan</b><span>Good light, flat page, dark background, all four corners in view, hold steady.</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- S12 VERSIONS -->
-    <section class="slide" data-s="12" aria-label="Version history">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Session 12 · Undo for the whole file</p><h2>Rescue with version history</h2><p class="lead">Your group partner accidentally deleted the Results paragraph. Cloud files remember every version. Find the newest version that still has Results, and restore it without losing your Conclusion.</p></div>
-        <div class="grid2">
-          <div class="card" style="display:flex;flex-direction:column;gap:.7rem"><div class="row" style="justify-content:space-between"><h3>Preview</h3><span class="chip" id="vs-t"></span></div><div class="vdoc" id="vs-d"></div><div class="row"><button class="btn primary" id="vs-r">Restore this version</button></div><p class="msg" id="vs-m" aria-live="polite"></p></div>
-          <div style="display:flex;flex-direction:column;gap:.4rem" id="vs-l"></div>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- QUIZ -->
-    <section class="slide" data-s="13" aria-label="Week 2 quiz">
-      <div class="wrap">
-        <div class="sh"><p class="kicker">Check yourself</p><h2>Week 2 quiz</h2></div>
-        <div class="qprog" id="qz-prog"></div>
-        <div class="card" id="qz-box" style="display:flex;flex-direction:column;gap:.8rem"></div>
+        <div class="sh"><p class="kicker">Check yourself</p><h2>Lecture 03 quiz</h2><p class="lead">Eight questions. You need six to earn the badge.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="qz-box"></div>
       </div>
     </section>
 
     <!-- BOSS -->
-    <section class="slide" data-s="13" aria-label="Boss level">
+    <section class="slide" data-s="5" aria-label="Boss level">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Final challenge</p><h2>Boss level</h2><p class="lead">Seven quick tasks that mix safety, Word and the cloud. The timer starts at your first answer.</p></div>
-        <div class="card" style="display:flex;flex-direction:column;gap:.9rem" id="bs-box"></div>
+        <div class="sh"><p class="kicker">Final challenge</p><h2>Boss level: assignment night</h2><p class="lead">Six situations from the night before your assignment is due. Choose the smartest action each time.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:.7rem" id="bs-box"></div>
       </div>
     </section>
 
     <!-- BADGES -->
-    <section class="slide" data-s="13" aria-label="Badges and XP">
+    <section class="slide" data-s="5" aria-label="Badges and XP">
       <div class="wrap">
         <div class="sh"><p class="kicker">Your progress</p><h2>Badges and XP</h2><p class="lead">Every simulation you finish earns points and unlocks a badge. Saved in this browser.</p></div>
         <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
           <div class="row" style="justify-content:space-between"><div><div class="lvl" id="bd-lvl"></div><div class="hint" id="bd-next"></div></div><div class="stat"><b id="bd-xp">0</b><small id="bd-of">XP</small></div></div>
           <div class="meter"><i id="bd-m"></i></div>
         </div>
+        <div class="card"><h3>Your journey</h3><div class="jn" id="jn"></div></div>
         <div class="grid3" id="bd-g"></div>
         <div class="row"><button class="btn" id="bd-reset">Reset all progress</button></div>
       </div>
     </section>
 
     <!-- WRAP -->
-    <section class="slide" data-s="13" aria-label="Wrap-up">
+    <section class="slide" data-s="5" aria-label="Wrap-up">
       <div class="wrap">
-        <div class="sh"><p class="kicker">Wrap-up</p><h2>What you can do after Week 2</h2><p class="lead">Tick each skill once you can do it without help.</p></div>
+        <div class="sh"><p class="kicker">Wrap-up</p><h2>What you can do after Lecture 03</h2><p class="lead">Tick each skill once you can do it without help.</p></div>
         <div class="grid2">
           <div style="display:flex;flex-direction:column;gap:.5rem" id="wr-list"></div>
           <div style="display:flex;flex-direction:column;gap:.8rem">
-            <div class="card"><h3>Homework assignment</h3><p class="hint" style="margin-top:.4rem">Write a 2-page science assignment with a cover page, headings, a table or picture, contents, citations and page numbers. Export it as a PDF, upload it to your cloud drive, share it with your teacher as Editor, and scan one handwritten page with your phone.</p></div>
-            <div class="card"><h3>Keep typing</h3><p class="hint" style="margin-top:.4rem">15 minutes a day. Target by the end of Week 2: 25 to 30 WPM at 93% accuracy.</p></div>
-            <div class="card"><h3>Next: Week 3</h3><p class="hint" style="margin-top:.4rem">Spreadsheets, presentations and design.</p></div>
+            <div class="card"><h3>Homework</h3><p class="hint" style="margin-top:.4rem">Write a 2-page science assignment on any topic. Include a cover page, heading styles, a table or picture with a caption, a table of contents, page numbers and at least 2 citations. Export it as a PDF and email it to me.</p></div>
+            <div class="card"><h3>Remember</h3><p class="hint" style="margin-top:.4rem">Styles for headings, page breaks instead of Enter, update the contents, check the PDF before you send it.</p></div>
             <div class="presenter"><strong>Taminul Islam</strong><span>Dept. of CSE, University of Barishal</span></div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- final -->
 
     <!-- END -->
   </main>
@@ -1151,6 +1045,7 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
   <nav class="nav" aria-label="Slide navigation">
     <button class="arrow" id="prev" aria-label="Previous slide"><i data-ic="back"></i></button>
     <div class="chips" id="chips"></div>
+    <button class="notesbtn" id="bigbtn" aria-pressed="false">Big text</button>
     <button class="notesbtn" id="notesbtn" aria-expanded="false" aria-controls="notes">Teacher notes</button>
     <span class="count" id="count">1 / 21</span>
     <button class="arrow" id="next" aria-label="Next slide"><i data-ic="fwd"></i></button>
@@ -1192,18 +1087,18 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 
 /* ---------- XP CORE ---------- */
 var BCS={xp:0,done:{}};
-try{var sv=JSON.parse(localStorage.getItem('bcs2-xp')||'{}');BCS.xp=sv.xp||0;BCS.done=sv.done||{}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('l3-xp')||'{}');BCS.xp=sv.xp||0;BCS.done=sv.done||{}}catch(e){}
 function xpDraw(){qs('#xpchip').textContent=BCS.xp+' XP';document.dispatchEvent(new CustomEvent('xp'))}
-function award(id,pts,label){if(BCS.done[id])return;BCS.done[id]=pts;BCS.xp+=pts;try{localStorage.setItem('bcs2-xp',JSON.stringify(BCS))}catch(e){}xpDraw();
+function award(id,pts,label){if(BCS.done[id])return;BCS.done[id]=pts;BCS.xp+=pts;try{localStorage.setItem('l3-xp',JSON.stringify(BCS))}catch(e){}xpDraw();
   var t=document.createElement('div');t.className='toast';t.textContent='+'+pts+' XP'+(label?' · '+label:'');document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
 xpDraw();
 /* ---------- DECK NAVIGATION ---------- */
 var deck=qs('#deck'),slides=qsa('.slide',deck),cur=-1;
-var SESS=[[7,'Session 7','Passwords','Crack-time demo, passphrases, two-factor codes'],[8,'Session 8','Scams and updates','Phishing, links, updates, backups, privacy'],[9,'Session 9','Word basics','Ribbon, saving, formatting, spell check'],[10,'Session 10','Word layout','Headings, lists, tables, pictures, page numbers'],[11,'Session 11','The assignment','Cover page, contents, citations, PDF'],[12,'Session 12','Cloud and phone','Drive, sharing, scanning, version history']];
+var SESS=[[1,'Part 1','Basics and formatting','Ribbon, saving, text, spell check'],[2,'Part 2','Headings, tables, images','Styles, lists, tables, pictures, page numbers'],[3,'Part 3','Assignment toolkit','Cover page, contents, citations, structure'],[4,'Part 4','Export and submit','PDF and the final checklist']];
 slides.forEach(function(s){qsa('.wrap>*',s).forEach(function(c,i){c.classList.add('rise');c.style.setProperty('--i',Math.min(i,8))})});
 var chips=qs('#chips');
-SESS.forEach(function(s){var b=document.createElement('button');b.textContent='S'+s[0];b.title=s[2];b.setAttribute('data-s',s[0]);b.addEventListener('click',function(){go(firstOf(s[0]))});chips.appendChild(b)});
-(function(){var b=document.createElement('button');b.textContent='Quiz';b.setAttribute('data-s',13);b.addEventListener('click',function(){go(firstOf(13))});chips.appendChild(b)})();
+SESS.forEach(function(s){var b=document.createElement('button');b.textContent='P'+s[0];b.title=s[2];b.setAttribute('data-s',s[0]);b.addEventListener('click',function(){go(firstOf(s[0]))});chips.appendChild(b)});
+(function(){var b=document.createElement('button');b.textContent='Quiz';b.setAttribute('data-s',5);b.addEventListener('click',function(){go(firstOf(5))});chips.appendChild(b)})();
 function firstOf(s){for(var i=0;i<slides.length;i++){if(+slides[i].getAttribute('data-s')===s)return i}return 0}
 function go(i,instant){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:(instant||reduce)?'auto':'smooth'});setCur(i)}
 function setCur(i){
@@ -1235,153 +1130,16 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 (function(){var h='';SESS.forEach(function(s){h+='<button class="card rm" data-gos="'+s[0]+'"><span class="n">'+s[0]+'</span><h3>'+s[2]+'</h3><p>'+s[3]+'</p></button>'});qs('#roadmap').innerHTML=h})();
 icons(document);
 
-/* ---------- W2 ---------- */
-
-
-/* ---------- PASSWORD HELPERS ---------- */
-var COMMON=['123456','password','12345678','qwerty','111111','iloveyou','abc123','admin','welcome','123456789','password1','password123','p@ssw0rd','p@ssw0rd!','letmein','bangladesh','dhaka123','bd123456','000000','1234567890','qwerty123','12345','ali2008'];
-function crackSec(p){if(!p)return 0;if(COMMON.indexOf(p.toLowerCase())>-1)return 1e-7;var pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/[0-9]/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=33;
-  var sec=Math.pow(pool,p.length)/2/1e10;if(/^[A-Za-z]{2,10}[0-9]{1,4}[!@#$%&*]?$/.test(p)&&p.length<=14)sec=Math.min(sec,5400);if(/^[A-Za-z]{2,8}$/.test(p))sec=Math.min(sec,60);return sec}
-function fmtSec(x){function n(v){return Math.round(v).toLocaleString('en-US')}if(x<1)return 'Instantly (under 1 second)';if(x<60)return n(x)+' seconds';if(x<3600)return n(x/60)+' minutes';if(x<86400)return n(x/3600)+' hours';var y=x/31536000;if(y<1)return n(x/86400)+' days';if(y<1e3)return n(y)+' years';if(y<1e6)return n(y/1e3)+' thousand years';if(y<1e9)return n(y/1e6)+' million years';if(y<1e12)return n(y/1e9)+' billion years';return 'Trillions of years'}
-function meterW(x){var L=Math.log10(Math.max(x,0.001));return Math.max(4,Math.min(100,(L+3)/19.5*100))}
-/* ---------- CRACK ---------- */
-(function(){
-  var inp=qs('#ck-in'),flags={weak:0,strong:0},tried={};
-  var CH=['123456','ali2008','P@ssw0rd!','Tr0ub4dor&3','purple tiger drinks cold tea'];
-  qs('#ck-ch').innerHTML=CH.map(function(c){return '<button class="wchip" data-p="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
-  function draw(){var p=inp.value,x=crackSec(p);qs('#ck-t').textContent=p?fmtSec(x):'Type something';var m=qs('#ck-m');m.style.width=meterW(p?x:0)+'%';m.className=x<3.15e7?'hot':'';
-    var w=qs('#ck-w');if(!p){w.textContent=''}else if(x<1){w.className='msg bad';w.textContent='This is on every attacker\'s list of common passwords. It falls immediately.'}else if(x<3.15e7){w.className='msg bad';w.textContent='Too short or too predictable. Words followed by numbers are tried first.'}else if(x<3.15e9){w.className='msg';w.textContent='Better, but still weak against a determined attacker. Add length.'}else{w.className='msg good';w.textContent='Strong. Length does the work, not weird symbols.'}
-    if(p){tried[p]=1;if(x<3.15e7)flags.weak=1;if(x>3.15e9)flags.strong=1;if(flags.weak&&flags.strong&&Object.keys(tried).length>=3)award('crack',15,'Password strength')}}
-  inp.addEventListener('input',draw);qs('#ck-ch').addEventListener('click',function(e){var b=e.target.closest('button');if(b){inp.value=b.getAttribute('data-p');draw()}});draw();
-})();
-/* ---------- PASSPHRASE ---------- */
-(function(){
-  var W=['purple','tiger','drinks','cold','tea','river','lamp','orange','bicycle','window','cloud','garden','pencil','rocket','mango','thunder','candle','monkey','forest','silver','pillow','bridge','planet','cactus','ladder','violin','pepper','castle','dragon','spoon','island','magnet','button','hammer','jungle','kettle','marble','needle','oyster','parrot','quartz','ribbon','saddle','turtle','umbrella','velvet','walnut','yogurt','zebra','anchor'];
-  var cur=[],hidden=false,won=false,box=qs('#pp-w'),inp=qs('#pp-in');
-  function roll(){cur=[];for(var i=0;i<4;i++)cur.push(W[Math.floor(Math.random()*W.length)]);hidden=false;inp.disabled=true;inp.value='';inp.placeholder='Hide the words first';qs('#pp-m').textContent='';qs('#pp-m').className='msg';draw()}
-  function draw(){box.innerHTML=hidden?'<span class="hint">Words hidden. Type them from memory.</span>':cur.map(function(w){return '<span class="wchip">'+w+'</span>'}).join('');var p=cur.join('-');var x=crackSec(p);qs('#pp-t').textContent=fmtSec(x);qs('#pp-s').textContent=p.length+' characters. Picture '+cur.join(', then ')+' in one silly scene.';qs('#pp-hide').textContent=hidden?'Show words':'Hide words'}
-  qs('#pp-roll').addEventListener('click',roll);
-  qs('#pp-hide').addEventListener('click',function(){hidden=!hidden;inp.disabled=!hidden;inp.placeholder=hidden?'word-word-word-word':'Hide the words first';if(hidden)inp.focus();draw()});
-  inp.addEventListener('keydown',function(e){e.stopPropagation()});
-  inp.addEventListener('input',function(){var m=qs('#pp-m');if(inp.value.trim().toLowerCase()===cur.join('-')){m.className='msg good';m.textContent='Perfect recall. You can remember it and a hacker cannot guess it.';if(!won){won=true;award('phrase',15,'Passphrase')}}else{m.className='msg';m.textContent=''}});
-  roll();
-})();
-/* ---------- 2FA ---------- */
-(function(){
-  var on=false,code='',left=30,hid=qs('#tf-code'),m=qs('#tf-m'),f={};
-  function gen(){code=String(Math.floor(Math.random()*900000)+100000);left=30;qs('#tf-c').textContent=code}
-  function tick(){left--;if(left<=0)gen();qs('#tf-s').textContent='Refreshes in '+left+' s'}
-  gen();setInterval(tick,1000);
-  function mode(v){on=v;qs('#tf-on').classList.toggle('on',v);qs('#tf-off').classList.toggle('on',!v);hid.hidden=!v;m.textContent='';m.className='msg'}
-  qs('#tf-off').addEventListener('click',function(){mode(false)});qs('#tf-on').addEventListener('click',function(){mode(true)});
-  qs('#tf-att').addEventListener('click',function(){if(!on){m.className='msg bad';m.textContent='The attacker is in. Mail, saved passwords, photos, and password resets for your other accounts.';return}
-    var v=qs('#tf-in').value.trim();m.className='msg good';m.textContent='Blocked. The attacker has your password but not your phone, so the code is wrong.';f.block=1;chk()});
-  qs('#tf-me').addEventListener('click',function(){if(!on){m.className='msg';m.textContent='Signed in. Turn two-factor on to see the difference.';return}
-    if(qs('#tf-in').value.trim()===code){m.className='msg good';m.textContent='Welcome back. You had the phone, so the code matched.';f.me=1;chk()}else{m.className='msg bad';m.textContent='Wrong code. Read the 6 digits shown on the phone.'}});
-  qs('#tf-in').addEventListener('keydown',function(e){e.stopPropagation()});
-  function chk(){if(f.block&&f.me)award('2fa',20,'Two-factor')}
-  mode(false);
-})();
-/* ---------- CHECKUP ---------- */
-(function(){
-  var st={pw:0,tf:0,rec:0,dev:0};
-  var I=[['pw','Password: ali2008','Weak and easy to guess','Change'],['tf','Two-step verification','Off','Turn on'],['rec','Recovery email and phone','Not set','Add'],['dev','Unknown device sign-in','Windows PC, far away','Remove']];
-  var box=qs('#sc2-box'),l=qs('#sc2-l');
-  function draw(){l.innerHTML=I.map(function(i){var k=i[0],ok=st[k];return '<div class="audit '+(ok?'ok':'bad')+'"><span><b>'+i[1]+'</b><small>'+(ok?'Fixed':i[2])+'</small></span>'+(ok?ic('check'):'<button class="btn" data-k="'+k+'">'+i[3]+'</button>')+'</div>'}).join('');
-    var n=Object.keys(st).filter(function(k){return st[k]}).length,p=n*25;qs('#sc2-r').style.setProperty('--p',p);qs('#sc2-n').textContent=p+'%';var m=qs('#sc2-m');m.className='msg '+(p===100?'good':'');m.textContent=p===100?'Fully protected.':(4-n)+' problem'+(4-n>1?'s':'')+' left.';if(p===100)award('checkup',20,'Security checkup')}
-  l.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');
-    if(k==='pw'){box.innerHTML='<label for="sc2-p" class="hint">New password or passphrase</label><input type="text" id="sc2-p" class="pwin" autocomplete="off" spellcheck="false"><p class="msg" id="sc2-pm"></p><button class="btn primary" id="sc2-s" style="margin-top:.4rem">Save password</button>';var pi=qs('#sc2-p');pi.addEventListener('keydown',function(ev){ev.stopPropagation()});pi.addEventListener('input',function(){var x=crackSec(pi.value),pm=qs('#sc2-pm');pm.className='msg '+(x>3.15e9?'good':'bad');pm.textContent=pi.value?fmtSec(x)+' to crack':''});
-      qs('#sc2-s').addEventListener('click',function(){if(crackSec(pi.value)>3.15e9){st.pw=1;box.innerHTML='';draw()}else{qs('#sc2-pm').className='msg bad';qs('#sc2-pm').textContent='Needs to take over 100 years to crack. Use four random words.'}})}
-    else{st[k]=1;box.innerHTML='';draw()}});
-  draw();
-})();
-
-
-/* ---------- PHISH FLAGS ---------- */
-(function(){
-  var F={sender:['Sender address','The name says Banglapay but the domain is banglapay-secure.example. Real companies use their own exact domain.'],subject:['Urgency and threats','Scammers rush you so you do not think. Real banks do not threaten to close accounts in 24 hours.'],greet:['Generic greeting','"Dear Customer" means a mass email. Your real bank uses your name.'],cred:['Asks for secrets','No genuine bank asks for your password or PIN by email. Ever.'],spell:['Spelling mistakes','"Imediatly" and "do the needful" suggest a careless or foreign mass mailer.'],link:['Suspicious link','The button goes to banglapay-verify.example, not the official site.'],attach:['Dangerous attachment','A file ending .pdf.exe is a program disguised as a PDF. Never open it.']};
-  var found={},e=qs('#ph-e'),L=qs('#ph-l'),m=qs('#ph-m');
-  e.addEventListener('click',function(ev){var h=ev.target.closest('.hot');if(!h)return;var k=h.getAttribute('data-f');
-    if(k==='ok'){h.classList.add('okp');m.className='msg';m.textContent='That part looks normal. A date or company footer proves nothing either way.';return}
-    if(found[k])return;found[k]=1;h.classList.add('found');var n=Object.keys(found).length;qs('#ph-n').textContent=n+' / 7';
-    if(n===1)L.innerHTML='';L.insertAdjacentHTML('beforeend','<div class="flagrow"><b>'+F[k][0]+'</b><span>'+F[k][1]+'</span></div>');
-    m.className='msg'+(n===7?' good':'');m.textContent=n===7?'All seven found. When in doubt, do not click: open the official site yourself.':'';if(n===7)award('phish',20,'Phishing spotter')});
-})();
-/* ---------- LINK DETECTIVE ---------- */
-(function(){
-  var D=[['Google','google.com','"Reset your password"','https://accounts.google.com.','security-check.example','/reset',0,'Everything before security-check.example is just decoration. The owner is security-check.example, not Google.'],['ExamplePost','examplepost.example','"Track your parcel"','https://tracking.','examplepost.example','/parcel/BD48',1,'The owner is examplepost.example, matching the official site. Subdomains like tracking. are fine.'],['ExamplePost','examplepost.example','"Claim your reward"','http://','examplepost-rewards.example','/win',0,'Adding a word with a dash makes a different website. Rewards you never entered for are always a trap.'],['ExampleBank','examplebank.example','"Log in to view your statement"','https://www.','examp1ebank.example','/login',0,'Look closely: the l in examplebank was swapped for the number 1. Lookalike spellings are a classic trick.'],['ExampleBank','examplebank.example','"Download your statement"','https://','examplebank.example','/statements',1,'The domain matches the official one exactly and the connection uses https.']];
-  var i=0,sc=0,shown=false,lock=false;
-  function show(){var d=D[i];shown=false;lock=false;qs('#lk-n').textContent='Link '+(i+1)+' of '+D.length;qs('#lk-s').textContent='Correct: '+sc;qs('#lk-c').innerHTML='Message from <b>'+d[0]+'</b>. Official site: <span class="mono">'+d[1]+'</span><br>Link text: <b>'+esc(d[2])+'</b>';qs('#lk-u').hidden=true;qs('#lk-m').textContent='';qs('#lk-m').className='msg';qs('#lk-show').disabled=false}
-  qs('#lk-show').addEventListener('click',function(){var d=D[i],u=qs('#lk-u');u.hidden=false;u.innerHTML=esc(d[3])+'<b>'+esc(d[4])+'</b>'+esc(d[5]);shown=true;qs('#lk-show').disabled=true});
-  qs('[aria-label="Fake link detective"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;var d=D[i],m=qs('#lk-m');
-    if(!shown){m.className='msg bad';m.textContent='Check the real address first. That is the whole skill.';return}lock=true;var ok=+b.getAttribute('data-a')===d[6];if(ok)sc++;
-    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Correct. ':'Not quite. ')+d[7]+' <button class="btn" id="lk-x" style="margin-left:.4rem">'+(i<D.length-1?'Next link':'Finish')+'</button>';
-    qs('#lk-x').addEventListener('click',function(){if(i<D.length-1){i++;show()}else{qs('#lk-c').textContent='You judged '+sc+' of '+D.length+' correctly.';qs('#lk-u').hidden=true;qs('#lk-show').hidden=true;m.className='msg good';m.innerHTML=(sc>=4?'Sharp eyes. ':'Practise reading the domain. ')+'<button class="btn" id="lk-a" style="margin-left:.4rem">Again</button>';if(sc>=4)award('links',15,'Link detective');qs('#lk-a').addEventListener('click',function(){i=0;sc=0;qs('#lk-show').hidden=false;show()})}})});
-  show();
-})();
-/* ---------- SCAM MESSAGES ---------- */
-(function(){
-  var M=[['Unknown number','Congratulations! You won 50,000 Taka in the Dhaka Lucky Draw. Send your bKash PIN to claim your prize.',0,'You never entered a draw, and nobody legitimate asks for your PIN.'],['ExampleBank','Your OTP is 482913. Do not share this code with anyone. It expires in 5 minutes.',1,'You just asked to sign in, it asks for nothing, and it warns you not to share it. Never read an OTP out to a caller.'],['Unknown number','Hi, it\'s your cousin. I lost my phone, this is my new number. Send 5,000 Taka urgently, I will explain later.',0,'Impersonation plus urgency. Call the old number or ask a question only your cousin could answer.'],['ExamplePost','Your parcel is held. Pay 99 Taka at http://examplepost-fee.example to release it.',0,'A small fee and a lookalike link. Go to the official site yourself.'],['Mr. Karim','Class reminder: Chemistry practical moved to 10 AM tomorrow. Bring your lab coat.',1,'Known sender, useful information, and no request for money or secrets.'],['Unknown number','We are hiring! Earn 20,000 Taka a day from home. Pay a 1,000 Taka registration fee to start.',0,'Real jobs never charge you to start, and no easy job pays this much.']];
+/* ---------- MCQ HELPER ---------- */
+function mcq(root,items,need,onPass,doneText){
   var i=0,sc=0,lock=false;
-  function show(){var m=M[i];lock=false;qs('#sm-n').textContent='Message '+(i+1)+' of '+M.length;qs('#sm-s').textContent='Correct: '+sc;qs('#sm-b').innerHTML='<small>'+esc(m[0])+'</small>'+esc(m[1]);qs('#sm-m').textContent='';qs('#sm-m').className='msg'}
-  qs('[aria-label="Real or scam message"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;lock=true;var m=M[i],ok=+b.getAttribute('data-a')===m[2],o=qs('#sm-m');if(ok)sc++;
-    o.className='msg '+(ok?'good':'bad');o.innerHTML=(ok?'Correct. ':'Not quite. ')+m[3]+' <button class="btn" id="sm-x" style="margin-left:.4rem">'+(i<M.length-1?'Next':'Finish')+'</button>';
-    qs('#sm-x').addEventListener('click',function(){if(i<M.length-1){i++;show()}else{qs('#sm-b').textContent='You judged '+sc+' of '+M.length+' correctly.';o.className='msg good';o.innerHTML=(sc>=5?'Scam-proof. ':'Slow down and look for pressure and requests for money or secrets. ')+'<button class="btn" id="sm-a" style="margin-left:.4rem">Again</button>';if(sc>=5)award('scammsg',15,'Scam messages');qs('#sm-a').addEventListener('click',function(){i=0;sc=0;show()})}})});
+  function show(){lock=false;var q=items[i];root.innerHTML='<div class="row" style="justify-content:space-between"><span class="chip">Question '+(i+1)+' of '+items.length+'</span><span class="chip">Correct: '+sc+'</span></div>'+(q[4]?'<div class="email">'+q[4]+'</div>':'')+'<p style="font-size:1.02rem;font-weight:600">'+esc(q[0])+'</p><div style="display:flex;flex-direction:column;gap:.5rem">'+q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'</div><p class="msg" aria-live="polite"></p>';pop(root)}
+  root.addEventListener('click',function(e){var b=e.target.closest('.opt'),a=e.target.closest('[data-again]');if(a){i=0;sc=0;show();return}if(!b||lock||i>=items.length)return;lock=true;var q=items[i],k=+b.getAttribute('data-k'),ok=k===q[2],m=qs('.msg',root);if(ok)sc++;
+    qsa('.opt',root).forEach(function(x,n){x.disabled=true;if(n===q[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');
+    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+esc(q[3])+' <button class="btn" data-nx style="margin-left:.4rem">'+(i<items.length-1?'Next':'Finish')+'</button>';
+    qs('[data-nx]',m).addEventListener('click',function(){if(i<items.length-1){i++;show()}else{i=items.length;root.innerHTML='<h3>You got '+sc+' of '+items.length+'</h3><p>'+(doneText||'')+'</p><div class="row"><button class="btn" data-again>Try again</button></div>';pop(root);if(sc>=need)onPass(sc)}})});
   show();
-})();
-
-
-/* ---------- UPDATES + SECURITY ---------- */
-(function(){
-  var U=['Security update for Windows','Update for Microsoft Defender','Cumulative update (monthly)'];
-  var f={},busy=false;
-  function chk(){qsa('#up-todo li').forEach(function(li){li.classList.toggle('done',!!f[li.getAttribute('data-f')])});if(f.chk&&f.rst&&f.scan)award('updates',20,'Update and scan')}
-  qs('#up-l').innerHTML=U.map(function(u,i){return '<div class="updrow"><span>'+u+'</span><div class="meter"><i id="up-b'+i+'"></i></div></div>'}).join('');
-  qs('#up-go').addEventListener('click',function(){if(busy||f.chk)return;busy=true;qs('#up-go').disabled=true;qs('#up-st').className='msg';qs('#up-st').textContent='Downloading and installing ...';
-    U.forEach(function(u,i){setTimeout(function(){qs('#up-b'+i).style.width='100%'},300+i*1100)});
-    setTimeout(function(){busy=false;f.chk=1;qs('#up-st').className='msg bad';qs('#up-st').textContent='Restart required to finish installing.';qs('#up-rs').hidden=false;chk()},300+U.length*1100)});
-  qs('#up-rs').addEventListener('click',function(){var rb=qs('#up-rb');rb.classList.add('on');var n=0;qs('#up-rbt').textContent='Restarting ... save your work first next time';setTimeout(function(){rb.classList.remove('on');f.rst=1;qs('#up-rs').hidden=true;qs('#up-st').className='msg good';qs('#up-st').textContent='You are up to date.';chk()},2400)});
-  var FILES=['C:\\Windows\\System32\\drivers\\etc','C:\\Users\\Student\\Documents\\Notes.docx','C:\\Users\\Student\\Pictures\\Lab-photo.jpg','C:\\Program Files\\Browser\\app.dll','C:\\Users\\Student\\Downloads\\FreeReader-setup.exe','C:\\Users\\Student\\Desktop\\Report.docx'];
-  var sbusy=false;
-  qs('#av-go').addEventListener('click',function(){if(sbusy)return;sbusy=true;qs('#av-t').innerHTML='';qs('#av-m').style.width='0';var p=0,iv=setInterval(function(){p+=4;qs('#av-m').style.width=Math.min(p,100)+'%';qs('#av-f').textContent='Scanning '+FILES[Math.floor(p/100*FILES.length*0.999)%FILES.length];
-      if(p>=100){clearInterval(iv);qs('#av-f').textContent='';sbusy=false;qs('#av-st').className='msg bad';qs('#av-st').textContent='1 threat found.';
-        qs('#av-t').innerHTML='<div class="threat"><b>Trojan:Win32/FakeInstaller</b><span class="hint" style="color:var(--ink)">C:\\Users\\Student\\Downloads\\FreeReader-setup.exe</span><div class="row"><button class="btn primary" data-t="rm">Remove</button><button class="btn" data-t="al">Allow on device</button></div></div>'}},120)});
-  qs('#av-t').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    if(b.getAttribute('data-t')==='rm'){qs('#av-t').innerHTML='';qs('#av-st').className='msg good';qs('#av-st').textContent='Threat removed. Your device is protected.';f.scan=1;chk()}else{qs('#av-st').className='msg bad';qs('#av-st').textContent='Never allow a threat. Choose Remove.'}});
-  chk();
-})();
-/* ---------- DISASTER DAY ---------- */
-(function(){
-  var S=[['No backup'],['USB drive in my laptop bag'],['Cloud copy + USB drive at home']];
-  var D=[['Laptop stolen from a bus',[0,0,1],['Everything on the laptop is gone.','The USB was in the same bag, so it was stolen too.','The cloud copy is untouched.']],['Laptop dropped, disk broken',[0,1,1],['The only copy was on the broken disk.','The USB drive was not damaged.','Cloud and USB both fine.']],['Ransomware locks every file',[0,1,1],['Files are locked and you cannot open them.','The USB was unplugged, so it was not infected.','Restore an earlier version from the cloud.']],['Bag lost with laptop and USB',[0,0,1],['Nothing left.','Laptop and USB were together. Both gone.','The cloud and the USB at home survive.']]];
-  var cur=0,ran={};
-  qs('#ds-s').innerHTML=S.map(function(s,i){return '<button class="btn'+(i===0?' on':'')+'" data-s="'+i+'">'+s[0]+'</button>'}).join('');
-  function draw(){qs('#ds-l').innerHTML=D.map(function(d,i){var r=ran[cur+'-'+i];return '<div class="drow'+(r===undefined?'':r?' safe':' lost')+'"><span><b>'+d[0]+'</b></span>'+(r===undefined?'<button class="btn" data-d="'+i+'">Trigger</button>':'<span class="chip '+(r?'ok':'no')+'">'+(r?'File survives':'File lost')+'</span>')+(r===undefined?'':'<span class="why">'+d[2][cur]+'</span>')+'</div>'}).join('');
-    var all=[0,1,2,3].every(function(i){return ran['2-'+i]!==undefined});var m=qs('#ds-m');
-    if(all){m.className='msg good';m.textContent='With a cloud copy and a USB at home, nothing took your assignment. That is the 3-2-1 idea.';award('disaster',15,'Disaster day')}else{m.className='msg';m.textContent='Try each disaster with each backup strategy. Then run all four with the cloud and USB option.'}}
-  qs('#ds-s').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.getAttribute('data-s');qsa('#ds-s .btn').forEach(function(x){x.classList.toggle('on',x===b)});draw()});
-  qs('#ds-l').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;var i=+b.getAttribute('data-d');ran[cur+'-'+i]=D[i][1][cur];draw()});
-  draw();
-})();
-/* ---------- PRIVACY ---------- */
-(function(){
-  var st={ph:1,bd:1,lc:1,fd:1,p:'pub',m:'all'};
-  function draw(){var risk=0;[st.ph,st.bd,st.lc,st.fd].forEach(function(x){if(x)risk++});if(st.p==='pub')risk++;if(st.m==='all')risk++;
-    var h='<div class="row"><div class="av">AR</div><div><b>Ayesha R.</b><br><span class="hint">Stranger\'s view</span></div></div>';
-    h+='<div class="line'+(st.p==='pub'?' risk':'')+'">'+(st.p==='pub'?'Posts visible: "Outside my college gate this morning"':'Posts hidden. Only friends can see them.')+'</div>';
-    h+='<div class="line'+(st.lc?' risk':'')+'">'+(st.lc?(st.p==='pub'?'Location on posts: Barishal University Road':'Location is added to posts, but only friends see them'):'No location on posts.')+'</div>';
-    h+='<div class="line'+(st.ph?' risk':'')+'">'+(st.ph?'Phone: 017XX-XXXXXX':'Phone number hidden')+'</div>';
-    h+='<div class="line'+(st.bd?' risk':'')+'">'+(st.bd?'Birthday: 12 March 2005':'Birthday hidden')+'</div>';
-    h+='<div class="line'+(st.fd?' risk':'')+'">'+(st.fd?'Anyone with her number can find this profile':'Cannot be found by phone number')+'</div>';
-    h+='<div class="line'+(st.m==='all'?' risk':'')+'">'+(st.m==='all'?'Any stranger can send her messages':'Only friends can message her')+'</div>';
-    qs('#pv-v').innerHTML=h;var safe=6-risk,p=Math.round(safe/6*100);qs('#pv-r').style.setProperty('--p',p);qs('#pv-n').textContent=p+'%';var m=qs('#pv-msg');m.className='msg '+(p===100?'good':'');
-    m.textContent=p===100?'Locked down. Friends still see everything; strangers see almost nothing.':risk+' risky setting'+(risk>1?'s':'')+' left. Red lines are what a stranger can use.';if(p===100)award('privacy',15,'Privacy settings')}
-  qsa('[aria-label="Social media privacy"] .tg-btn').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k'),on=b.classList.toggle('on');b.setAttribute('aria-checked',on);st[k]=on?1:0;draw()})});
-  qs('#pv-p').addEventListener('change',function(){st.p=this.value;draw()});qs('#pv-m').addEventListener('change',function(){st.m=this.value;draw()});
-  draw();
-})();
-
-
+}
 /* ---------- RIBBON ---------- */
 (function(){
   var T={Home:[['Clipboard','Cut, Copy, Paste'],['Font','Bold, italic, underline, size, colour'],['Paragraph','Bullets, alignment, line spacing'],['Styles','Headings and normal text']],Insert:[['Pages','Cover page, page break'],['Tables','Insert a table'],['Illustrations','Pictures and shapes'],['Header and footer','Page numbers']],Layout:[['Page setup','Margins, orientation, size'],['Paragraph','Spacing before and after'],['Arrange','Position pictures']],References:[['Table of contents','Auto-built contents page'],['Citations and bibliography','Sources and reference list'],['Captions','Label tables and figures']],Review:[['Proofing','Spelling and grammar, word count'],['Comments','Notes in the margin'],['Tracking','Track changes']],View:[['Views','Print layout, read mode'],['Zoom','Make the page bigger or smaller'],['Show','Ruler, navigation pane']]};
@@ -1592,157 +1350,137 @@ function meterW(x){var L=Math.log10(Math.max(x,0.001));return Math.max(4,Math.mi
 })();
 
 
-/* ---------- CLOUD SYNC ---------- */
-(function(){
-  var online=true,ver=0,f={},busy=false,pend=false,nd;
-  var N=[['laptop','Laptop'],['file','Cloud'],['speaker','Phone']];
-  var box=qs('#cs-n');box.insertAdjacentHTML('beforeend',N.map(function(n,i){return '<div class="nd" id="cs-d'+i+'">'+ic(n[0])+n[1]+'<span class="fl2" id="cs-f'+i+'"></span></div>'}).join(''));
-  var pk=qs('#cs-pk'),m=qs('#cs-m');
-  function say(t,c){m.textContent=t;m.className='msg '+(c||'')}
-  function at(i){pk.style.left=((i+.5)/3*100)+'%'}
-  function lit(i){[0,1,2].forEach(function(k){qs('#cs-d'+k).classList.toggle('lit',k===i)})}
-  function show(i,t){qs('#cs-f'+i).textContent=t}
-  function chk(){qsa('#cs-todo li').forEach(function(li){li.classList.toggle('done',!!f[li.getAttribute('data-f')])});if(f.up&&f.ed&&f.off)award('cloud',15,'Cloud sync')}
-  function run(from,v,done){busy=true;var path=from===0?[0,1,2]:[2,1,0];at(path[0]);lit(path[0]);
-    setTimeout(function(){at(path[1]);lit(path[1]);show(1,'Assignment v'+v);say('The file reaches the cloud.','')},800);
-    setTimeout(function(){at(path[2]);lit(path[2]);show(path[2],'Assignment v'+v);say('Synced to every device.','good');busy=false;if(done)done();lit(-1)},1700)}
-  qs('#cs-up').addEventListener('click',function(){if(busy||ver)return;if(!online){say('No internet. The file waits on the laptop until you are back online.','bad');return}ver=1;show(0,'Assignment v1');run(0,1,function(){f.up=1;chk()})});
-  qs('#cs-ed').addEventListener('click',function(){if(busy)return;if(!ver){say('Upload the file first.','');return}ver++;show(2,'Assignment v'+ver);
-    if(!online){pend=true;say('Edited on the phone, but there is no internet. Your change is waiting to sync.','bad');return}run(2,ver,function(){f.ed=1;chk()})});
-  qs('#cs-wf').addEventListener('click',function(){if(busy)return;online=!online;this.textContent='Internet: '+(online?'on':'off');[0,1,2].forEach(function(k){qs('#cs-d'+k).classList.toggle('off',!online&&k===1)});
-    if(online&&pend){pend=false;say('Back online. Syncing your waiting change ...','');run(2,ver,function(){f.off=1;f.ed=1;chk()})}else if(!online){say('Internet is off. Edits are saved on the device and sync later.','')}else say('Internet is on.','good')});
-  show(0,'');at(0);
-})();
-/* ---------- DRIVE ---------- */
-(function(){
-  var ROOT={n:'My Drive',t:'folder',k:[]},path=[ROOT],sel=null,f={},share=null;
-  var uid=0;function mk(n,t){return {id:++uid,n:n,t:t,k:[],ppl:[],acc:'restricted'}}
-  var cur=function(){return path[path.length-1]};
-  function chk(){var k=0;qsa('#dr-todo li').forEach(function(li){var d=!!f[li.getAttribute('data-f')];li.classList.toggle('done',d);if(d)k++});qs('#dr-p').textContent=k+' / 3';if(k===3){qs('#dr-m').className='msg good';qs('#dr-m').textContent='Done. Your teacher can edit the file; nobody else can open it. That is safe sharing.';award('drive',20,'Upload and share')}}
-  function draw(){qs('#dr-c').innerHTML=path.map(function(p,i){return '<button data-p="'+i+'">'+esc(p.n)+'</button>'+(i<path.length-1?'<span>›</span>':'')}).join('');
-    qs('#dr-i').innerHTML=cur().k.length?cur().k.map(function(x){return '<button class="it '+x.t+(sel===x.id?' sel':'')+'" data-id="'+x.id+'">'+ic(x.t,34)+'<span>'+esc(x.n)+'</span></button>'}).join(''):'<div class="hint" style="grid-column:1/-1;padding:.8rem">This folder is empty.</div>';
-    var s=cur().k.filter(function(x){return x.id===sel})[0];qs('#dr-sh').disabled=!(s&&s.t==='file')}
-  qs('#dr-c').addEventListener('click',function(e){var b=e.target.closest('button');if(b){path=path.slice(0,+b.getAttribute('data-p')+1);sel=null;share=null;qs('#dr-s').innerHTML='';draw()}});
-  qs('#dr-i').addEventListener('click',function(e){var b=e.target.closest('.it');sel=b?+b.getAttribute('data-id'):null;draw()});
-  qs('#dr-i').addEventListener('dblclick',function(e){var b=e.target.closest('.it.folder');if(!b)return;var x=cur().k.filter(function(y){return y.id===+b.getAttribute('data-id')})[0];path.push(x);sel=null;draw()});
-  qs('#dr-nf').addEventListener('click',function(){var box=qs('#dr-s');box.innerHTML='<div class="shd"><label for="dr-fn" class="hint">Folder name</label><input type="text" id="dr-fn" autocomplete="off" placeholder="Assignments"><div class="row"><button class="btn primary" id="dr-fc">Create</button></div></div>';var i=qs('#dr-fn');i.focus();i.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')qs('#dr-fc').click()});
-    qs('#dr-fc').addEventListener('click',function(){var v=i.value.trim();if(!v)return;cur().k.push(mk(v,'folder'));if(/assign/i.test(v)&&path.length===1)f.fold=1;box.innerHTML='';draw();chk()})});
-  qs('#dr-up').addEventListener('click',function(){var x=mk('Chemistry-Acids-Report-v1.pdf','file');cur().k.push(x);if(path.length>1&&/assign/i.test(cur().n))f.up=1;draw();chk()});
-  qs('#dr-sh').addEventListener('click',function(){var x=cur().k.filter(function(y){return y.id===sel})[0];if(!x)return;share=x;sd()});
-  function sd(){var x=share;qs('#dr-s').innerHTML='<div class="shd"><b>Share "'+esc(x.n)+'"</b><div class="row"><input type="text" id="sh-e" placeholder="mr.karim@school.example" style="flex:1;min-width:150px" autocomplete="off"><select id="sh-r" style="width:auto"><option value="Viewer">Viewer</option><option value="Commenter">Commenter</option><option value="Editor">Editor</option></select><button class="btn" id="sh-a">Add</button></div><div style="display:flex;flex-direction:column;gap:.3rem">'+(x.ppl.length?x.ppl.map(function(p){return '<div class="ppl"><span>'+esc(p[0])+'</span><span class="chip">'+p[1]+'</span></div>'}).join(''):'<span class="hint">Only you have access.</span>')+'</div><label for="sh-g" class="hint">General access</label><select id="sh-g"><option value="restricted"'+(x.acc==='restricted'?' selected':'')+'>Restricted: only people added</option><option value="link"'+(x.acc==='link'?' selected':'')+'>Anyone with the link</option></select><div class="row"><button class="btn primary" id="sh-d">Done</button></div></div>';
-    var e=qs('#sh-e');e.addEventListener('keydown',function(ev){ev.stopPropagation()});
-    qs('#sh-a').addEventListener('click',function(){var v=e.value.trim();if(!v)return;x.ppl.push([v,qs('#sh-r').value]);sd()});
-    qs('#sh-g').addEventListener('change',function(){x.acc=this.value});
-    qs('#sh-d').addEventListener('click',function(){var ok=x.ppl.some(function(p){return /karim/i.test(p[0])&&p[1]==='Editor'})&&x.acc==='restricted';
-      if(x.acc==='link'){qs('#dr-m').className='msg bad';qs('#dr-m').textContent='"Anyone with the link" means anyone who gets the link can open it. Use Restricted.'}else if(!ok){qs('#dr-m').className='msg';qs('#dr-m').textContent='Add Mr. Karim (mr.karim@school.example) with the Editor role.'}
-      if(ok)f.share=1;qs('#dr-s').innerHTML='';chk()})}
-  draw();
-})();
-/* ---------- PERMISSIONS ---------- */
-(function(){
-  var Q=[['Your teacher should read your report and add feedback, but not rewrite it.','comment','Commenter lets the teacher leave comments and suggestions without changing your text.'],['Your classmates should be able to read your revision notes. They should not change them.','view','Viewer is enough. They can read and nothing more.'],['You and two partners are writing a group report together.','edit','All three need to change the document, so each partner needs Editor.'],['A stranger on social media asks you for the link to your assignment.','none','Do not share it. Keep access restricted to the people you chose.'],['You made a poster and want anyone with the link to see it, but nobody to change it.','view','Set general access to "Anyone with the link" as Viewer. Never Editor for the public.']];
-  var i=0,sc=0,lock=false;
-  function show(){lock=false;qs('#pm-n').textContent='Situation '+(i+1)+' of '+Q.length;qs('#pm-s').textContent='Correct: '+sc;qs('#pm-q').textContent=Q[i][0];qs('#pm-m').textContent='';qs('#pm-m').className='msg'}
-  qs('[aria-label="Sharing permissions"]').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||lock)return;lock=true;var ok=b.getAttribute('data-a')===Q[i][1],m=qs('#pm-m');if(ok)sc++;
-    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+Q[i][2]+' <button class="btn" id="pm-x" style="margin-left:.4rem">'+(i<Q.length-1?'Next':'Finish')+'</button>';
-    qs('#pm-x').addEventListener('click',function(){if(i<Q.length-1){i++;show()}else{qs('#pm-q').textContent='You chose correctly '+sc+' of '+Q.length+' times.';m.className='msg good';m.innerHTML='Least access that does the job. <button class="btn" id="pm-a" style="margin-left:.4rem">Again</button>';if(sc>=4)award('perm',15,'Permissions');qs('#pm-a').addEventListener('click',function(){i=0;sc=0;show()})}})});
-  show();
-})();
+/* ---------- L3 ---------- */
 
 
-/* ---------- PHONE TO PC ---------- */
+
+/* ---------- COMPARE ---------- */
 (function(){
-  var Q=[['You photographed 40 pages of notes. You want them on your laptop at home, and your Wi-Fi works.',['Email each photo to yourself','Upload them to Drive or OneDrive','Retype everything'],1,'The cloud app uploads all of them at once, and they appear on the laptop.'],['There is no internet. You need to move a 1.2 GB video from your phone to your laptop.',['Email it to yourself','Upload it to the cloud','Use a USB cable'],2,'A cable needs no internet and handles big files fast.'],['You must send one PDF to your teacher in two minutes.',['Email it with the PDF attached','Plug in a USB cable','Print it and scan it'],0,'Email with an attachment goes straight to the teacher.'],['You want to move a long web link from your laptop to your phone.',['Send it to yourself in a chat app','Type it out by hand','Take a photo of the screen'],0,'Message yourself in a chat app. Open the chat on the phone and tap the link.']];
-  var i=0,sc=0,lock=false;
-  function show(){lock=false;var q=Q[i];qs('#pp2-n').textContent='Situation '+(i+1)+' of '+Q.length;qs('#pp2-s').textContent='Correct: '+sc;qs('#pp2-q').textContent=q[0];qs('#pp2-o').innerHTML=q[1].map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('');qs('#pp2-m').textContent='';qs('#pp2-m').className='msg'}
-  qs('#pp2-o').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||lock)return;lock=true;var k=+b.getAttribute('data-k'),q=Q[i],ok=k===q[2],m=qs('#pp2-m');if(ok)sc++;
-    qsa('.opt',this).forEach(function(x,n){x.disabled=true;if(n===q[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');
-    m.className='msg '+(ok?'good':'bad');m.innerHTML=(ok?'Right. ':'Not quite. ')+q[3]+' <button class="btn" id="pp2-x" style="margin-left:.4rem">'+(i<Q.length-1?'Next':'Finish')+'</button>';
-    qs('#pp2-x').addEventListener('click',function(){if(i<Q.length-1){i++;show()}else{qs('#pp2-q').textContent='You chose the best method '+sc+' of '+Q.length+' times.';qs('#pp2-o').innerHTML='';m.className='msg good';m.innerHTML='<button class="btn" id="pp2-a">Again</button>';if(sc>=3)award('p2pc',15,'Phone to PC');qs('#pp2-a').addEventListener('click',function(){i=0;sc=0;show()})}})});
-  show();
+  mcq(qs('#cp-box'),[['No internet at home and a long, formatted assignment to write.',['Google Docs, online only','MS Word installed on your laptop','Neither'],1,'Word works offline and handles long formatted documents well.'],['Three classmates must write one report together, at the same time.',['Email the file back and forth','Google Docs: everyone edits the same document','Print it'],1,'Docs lets all of you edit live and keeps one copy.'],['Your teacher wants a .docx file but you wrote in Google Docs.',['Impossible','Use File, Download, Microsoft Word (.docx)','Retype it'],1,'Docs exports to .docx, and to PDF.'],['You need to type on a friend\'s computer with no software installed.',['Google Docs in the browser','Buy Word','Ask him to install Word'],0,'Docs only needs a browser and your Google account.']],3,function(){award('compare',10,'Word or Docs')},'Both are good. Use the one that fits the situation.');
 })();
-/* ---------- SCAN ---------- */
+/* ---------- SETTINGS ---------- */
 (function(){
-  var box=qs('#sc3'),m=qs('#sc3-m'),st=0;
-  function en(sel,on){qsa(sel).forEach(function(b){b.disabled=!on})}
-  qs('#sc3-1').addEventListener('click',function(){if(st)return;st=1;box.classList.add('edges');m.className='msg';m.textContent='The app found the four corners of the page.';qs('#sc3-1').disabled=true;en('#sc3-2',true)});
-  qs('#sc3-2').addEventListener('click',function(){if(st!==1)return;st=2;box.classList.add('flat');m.textContent='Cropped and straightened. Now the page looks flat.';qs('#sc3-2').disabled=true;en('[data-fl]',true)});
-  qs('[aria-label="Scan with your phone"]').addEventListener('click',function(e){var b=e.target.closest('[data-fl]');if(!b||b.disabled)return;st=3;box.classList.remove('doc','board');box.classList.add('clean',b.getAttribute('data-fl'));m.textContent=b.getAttribute('data-fl')==='doc'?'Document filter: black and white, high contrast, easy to read and a small file.':'Colour boost: better for photos and diagrams, bigger file.';en('#sc3-4',true)});
-  qs('#sc3-4').addEventListener('click',function(){if(st<3)return;qs('#sc3-f').innerHTML='<div class="file">'+ic('file')+' Scan-notes.pdf <span class="hint">96 KB</span></div>';m.className='msg good';m.textContent='Saved as a PDF in your Drive. Send it to your computer or your teacher.';qs('#sc3-4').disabled=true;award('scan',15,'Phone scan')});
+  var T='Photosynthesis is the process by which green plants make food using sunlight, water and carbon dioxide. It takes place mainly in the leaves, inside tiny structures called chloroplasts. The food made is a sugar called glucose, and oxygen is released as a by-product.';
+  var C=[['Font is readable (Times New Roman or Calibri)',function(v){return v.f==='Times New Roman'||v.f==='Calibri'}],['Size is 12 pt',function(v){return v.z==='12'}],['Line spacing is 1.15 or 1.5',function(v){return v.l==='1.15'||v.l==='1.5'}],['Margins are normal (1 inch)',function(v){return v.m==='o'}],['Alignment is left or justified',function(v){return v.a==='left'||v.a==='justify'}]];
+  function v(){return {f:qs('#st-f').value,z:qs('#st-z').value,l:qs('#st-l').value,m:qs('#st-m').value,a:qs('#st-a').value}}
+  function draw(){var x=v(),pad={n:'.3rem',o:'1.3rem',w:'2.6rem'}[x.m],n=0;
+    qs('#st-p').innerHTML='<p style="margin:0;padding:'+pad+';font-family:\''+x.f+'\',Carlito,serif;font-size:'+(+x.z*0.9)+'px;line-height:'+x.l+';text-align:'+x.a+';transition:all .3s">'+T+'</p>';
+    qs('#st-c').innerHTML=C.map(function(c){var ok=c[1](x);if(ok)n++;return '<div class="'+(ok?'pass':'')+'">'+ic('check')+c[0]+'</div>'}).join('');
+    var m=qs('#st-msg');if(n===C.length){m.className='msg good';m.textContent='A clean, readable assignment page. Set these once before you start writing.';award('settings',15,'Page setup')}else{m.className='msg';m.textContent=n+' of '+C.length+' correct.'}}
+  qsa('select',qs('[aria-label="Assignment settings"]')).forEach(function(e){e.addEventListener('change',draw)});draw();
 })();
-/* ---------- VERSION HISTORY ---------- */
+/* ---------- RIGHT WAY ---------- */
 (function(){
-  var V=[['Today 9:10','Sohan (partner)','Deleted the Results paragraph',['Introduction','Method','','Conclusion'],'current'],['Today 8:55','You','Added the Conclusion',['Introduction','Method','Results','Conclusion']],['Yesterday 7:30','You','Wrote the Results paragraph',['Introduction','Method','Results','']],['Mon 4:10 PM','You','First draft',['Introduction','Method','','']]];
-  var P={Introduction:'Introduction: acids and bases are everywhere, from lemons to soap.',Method:'Method: we added litmus paper to five liquids and recorded the colours.',Results:'Results: vinegar and lemon juice turned blue litmus red. Soap turned red litmus blue.',Conclusion:'Conclusion: the litmus test sorts liquids into acids and bases.'};
-  var sel=0,curv=0,done=false;
-  function draw(){qs('#vs-l').innerHTML=V.map(function(v,i){return '<button class="vh'+(i===sel?' sel':'')+(i===curv?' cur':'')+'" data-i="'+i+'"><b>'+v[0]+(i===curv?' (current)':'')+'</b><small>'+v[1]+': '+v[2]+'</small></button>'}).join('');
-    var d=V[sel][3];qs('#vs-d').innerHTML=['Introduction','Method','Results','Conclusion'].map(function(k,i){return d[i]?'<p>'+esc(P[k])+'</p>':'<p class="miss">'+k+' is missing in this version</p>'}).join('');qs('#vs-t').textContent=V[sel][0]+(sel===curv?' · current':'');qs('#vs-r').disabled=sel===curv}
-  qs('#vs-l').addEventListener('click',function(e){var b=e.target.closest('.vh');if(b){sel=+b.getAttribute('data-i');draw()}});
-  qs('#vs-r').addEventListener('click',function(){var m=qs('#vs-m');if(sel===1){curv=1;m.className='msg good';m.textContent='Restored. Results is back and your Conclusion is safe. Cloud tools keep the other versions too.';if(!done){done=true;award('versions',15,'Version history')}}
-    else if(sel===0){return}else{m.className='msg bad';m.textContent='Results is back, but you lose the Conclusion you wrote later. Choose the newest version that still has Results.'}draw()});
+  mcq(qs('#rw-box'),[['You want the title lower on the page.',['Press Enter ten times','Type spaces','Use paragraph spacing (Spacing Before)'],2,'Spacing settings stay correct when text changes. Blank lines do not.'],['You want text moved to the right.',['Press the spacebar many times','Use Tab, an indent or the alignment buttons','Retype it'],1,'Tab and indent move text neatly and consistently.'],['You want Results to start on a new page.',['Press Enter until it moves','Press the spacebar','Insert a page break with Ctrl+Enter'],2,'A page break keeps Results at the top of a new page, whatever you edit above.'],['You want a heading.',['Apply the Heading 1 style','Make it bold and bigger','Underline it'],0,'Only a real style makes a heading that Word can use for the contents.']],3,function(){award('rightway',10,'Right tools')},'Tools stay correct when you edit. Fake formatting breaks.');
+})();
+/* ---------- STYLES + NAV ---------- */
+(function(){
+  var S={Introduction:'Acids and bases are everywhere.',Method:'We tested five liquids with litmus paper.',Results:'Vinegar turned blue litmus red.',Conclusion:'Litmus sorts acids from bases.'};
+  var order=['Introduction','Results','Method','Conclusion'],sz=21,col='#0D1A24',sel=null,styled=false,fixed=false;
+  var ideal=['Introduction','Method','Results','Conclusion'];
+  function draw(){
+    qs('#sn-d').innerHTML='<h1 style="font-size:'+(sz*.75+6)+'px;margin:0 0 .3rem">Acids and Bases Lab</h1>'+order.map(function(k){return '<div class="snsec'+(sel===k?' sel':'')+'"><div style="font:700 '+sz+'px var(--display);color:'+col+'">'+k+'</div><p>'+esc(S[k])+'</p></div>'}).join('');
+    qs('#sn-n').innerHTML=order.map(function(k,i){return '<div class="nvr"><span data-k="'+k+'">'+k+'</span><button class="btn" data-u="'+i+'" aria-label="Move '+k+' up"'+(i?'':' disabled')+'>&uarr;</button><button class="btn" data-d="'+i+'" aria-label="Move '+k+' down"'+(i<order.length-1?'':' disabled')+'>&darr;</button></div>'}).join('');
+    fixed=order.join()===ideal.join();var L=qsa('#sn-todo li');L[0].classList.toggle('done',styled);L[1].classList.toggle('done',fixed);if(styled&&fixed)award('styles',20,'Styles and navigation')}
+  qs('#sn-z').addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b)return;sz=+b.getAttribute('data-z');styled=true;qsa('#sn-z button').forEach(function(x){x.classList.toggle('on',x===b)});draw()});
+  qs('#sn-c').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;col=b.getAttribute('data-c');styled=true;qsa('#sn-c .swatch').forEach(function(x){x.classList.toggle('on',x===b)});draw()});
+  qs('#sn-n').addEventListener('click',function(e){var u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]'),k=e.target.closest('[data-k]');
+    if(u){var i=+u.getAttribute('data-u');if(i>0){var t=order[i];order[i]=order[i-1];order[i-1]=t}}else if(d){var j=+d.getAttribute('data-d');if(j<order.length-1){var t2=order[j];order[j]=order[j+1];order[j+1]=t2}}else if(k){sel=k.getAttribute('data-k')}draw()});
   draw();
+})();
+/* ---------- LAYOUT ---------- */
+(function(){
+  mcq(qs('#ly-box'),[['Which paper size is standard for assignments in Bangladesh?',['Letter','A4','Legal'],1,'A4 is the standard. Set it in Layout, then Size.'],['You need Results to start on a new page.',['Press the spacebar','Press Enter many times','Insert a Page Break (Ctrl+Enter)'],2,'A page break is exact and survives edits.'],['One wide table does not fit the portrait page.',['Use Landscape for that page or section','Make the font tiny','Delete columns'],0,'Landscape gives a wider page for that section only.'],['What margin do most assignments use?',['0 inches','5 inches','About 1 inch (2.54 cm)'],2,'One inch on all sides is the standard unless your teacher says otherwise.']],3,function(){award('layout',10,'Page layout')},'Layout tab: Margins, Orientation, Size and Breaks.');
 })();
 
 
 /* ---------- QUIZ ---------- */
 (function(){
-  var Q=[['Which password would take longest to crack?',['ali2008','P@ssw0rd!','purple-tiger-drinks-cold-tea'],2,'Length wins. Four random words beat short passwords with symbols.'],['What does two-factor authentication add?',['A second proof, such as a code from your phone','A faster login','A longer password'],0,'Even if a thief has your password, they still need your phone.'],['A message says your account closes in 24 hours unless you verify your PIN. What do you do?',['Click quickly before it closes','Ignore the message and visit the official site yourself','Reply with your PIN'],1,'Urgency and requests for PINs are scam signs. Go to the official site on your own.'],['Which Word feature builds an automatic table of contents?',['Bold text','Heading styles','Page breaks'],1,'Word reads your Heading styles to build the table.'],['When should you add a citation?',['Only for direct quotes','Whenever you use someone else\'s idea, number or words','Never in science'],1,'Quotes, statistics and paraphrased ideas all need a source.'],['Why export an assignment as a PDF?',['It looks the same on every device','It checks spelling','It makes the font smaller'],0,'A PDF keeps your layout. A .docx can shift if fonts are missing.'],['Classmates should read your notes but not change them. Which permission?',['Viewer','Editor','Owner'],0,'Viewer is the least access that does the job.'],['What best protects an assignment from a stolen laptop?',['Saving it in Downloads','Keeping a cloud copy','Renaming the file'],1,'A cloud copy lives away from the laptop. This is the 1 in the 3-2-1 rule.']];
-  var qi=0,score=0;
-  function bar(){qs('#qz-prog').innerHTML=Q.map(function(x,i){return '<i class="'+(i<qi?'d':'')+'"></i>'}).join('')}
-  function draw(){bar();var box=qs('#qz-box');
-    if(qi>=Q.length){award('quiz',30,'Week 2 quiz');box.innerHTML='<span class="tag">Finished</span><h3>You scored '+score+' out of '+Q.length+'</h3><p>'+(score>=7?'Great work. You are ready for Week 3.':score>=5?'Good start. Revisit the slides for the questions you missed.':'Go through the sessions once more, then try again.')+'</p><div class="row"><button class="btn primary" id="qz-again">Try again</button></div>';qs('#qz-again').addEventListener('click',function(){qi=0;score=0;draw()});pop(box);return}
-    var q=Q[qi];box.innerHTML='<span class="chip" style="width:max-content">Question '+(qi+1)+' of '+Q.length+'</span><h3>'+esc(q[0])+'</h3><div style="display:flex;flex-direction:column;gap:.5rem">'+q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div><p class="msg" id="qz-fb" aria-live="polite"></p>';pop(box);
-    qsa('.opt',box).forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');qsa('.opt',box).forEach(function(x){x.disabled=true});var f=qs('#qz-fb');
-      if(i===q[2]){score++;b.classList.add('right');f.className='msg good';f.textContent='Correct. '+q[3]}else{b.classList.add('wrong');qs('.opt[data-i="'+q[2]+'"]',box).classList.add('right');f.className='msg bad';f.textContent='Not quite. '+q[3]}
-      setTimeout(function(){qi++;draw()},1900)})})}
-  draw();
+  mcq(qs('#qz-box'),[['Which shortcut applies Heading 1?',['Ctrl+Alt+1','Ctrl+B','Ctrl+Shift+T'],0,'Ctrl+Alt+1 applies Heading 1 in Word and in Google Docs.'],['Why use heading styles instead of bold text?',['They look prettier','Word can build a contents page and navigation pane from them','They are faster to type'],1,'Only real styles can be used by the table of contents and the Navigation Pane.'],['How do you start a new page?',['Press Enter many times','Insert a page break with Ctrl+Enter','Use the spacebar'],1,'A page break is exact and does not move when you edit above it.'],['How should the cover page look for page numbers?',['The same as every page','Without a page number, using Different First Page','Number it 100'],1,'Turn on Different First Page so the cover has no number.'],['After you edit headings, what must you do to the table of contents?',['Nothing','Update it','Retype it'],1,'Right-click and choose Update Field, or press F9.'],['Which needs a citation?',['Water boils at 100 degrees Celsius','A statistic or a quote from a website','Your own opinion'],1,'Statistics and quotes come from a source, so cite it.'],['Why submit a PDF?',['It is smaller than a photo','The layout looks the same on every device','It cannot be opened'],1,'A PDF keeps fonts and layout fixed.'],['You export the PDF. What is the last thing to do?',['Send it immediately','Open it and check every page','Delete the Word file'],1,'Always open the PDF and check it. Keep the .docx too.']],6,function(){award('quiz',30,'Lecture 03 quiz')},'Great work. Revisit the slides for any questions you missed.');
 })();
 /* ---------- BOSS ---------- */
 (function(){
-  var S=[{t:'type',q:'Type exactly: Four random words make a strong passphrase.',a:'Four random words make a strong passphrase.'},{t:'c',q:'Which sign in an email is a red flag?',o:['A greeting that uses your name','A threat to close your account in 24 hours','A company address in the footer'],a:1},{t:'c',q:'Which Word tab holds the table of contents?',o:['Home','References','View'],a:1},{t:'c',q:'Which style should a main section title use?',o:['Normal','Heading 1','Bold only'],a:1},{t:'c',q:'A public poster should be shared as "Anyone with the link" with which role?',o:['Editor','Viewer','Owner'],a:1},{t:'c',q:'A partner deleted your paragraph in a cloud document. What do you open first?',o:['Retype it','Version history','Delete the document'],a:1},{t:'type',q:'Type exactly: Please find my report attached.',a:'Please find my report attached.'}];
-  var box=qs('#bs-box'),i,ok,t0;
-  function start(){i=0;ok=0;t0=0;show()}
-  function show(){var s=S[i];var h='<div class="row" style="justify-content:space-between"><span class="chip">Task '+(i+1)+' of '+S.length+'</span><span class="chip">'+(t0?Math.round((Date.now()-t0)/1000):0)+' s</span></div><div class="qprog">'+S.map(function(x,k){return '<i class="'+(k<i?'d':'')+'"></i>'}).join('')+'</div><h3>'+esc(s.q)+'</h3>';
-    if(s.t==='type'){h+='<input type="text" id="bs-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the sentence"><div class="row"><button class="btn primary" id="bs-go">Submit</button></div>'}
-    else{s.ord=shuffle(s.o.map(function(o,k){return [o,k===s.a]}));h+='<div style="display:flex;flex-direction:column;gap:.5rem">'+s.ord.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o[0])+'</button>'}).join('')+'</div>'}
-    box.innerHTML=h+'<p class="msg" id="bs-m" aria-live="polite"></p>';pop(box);
-    var inp=qs('#bs-in');if(inp){inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')qs('#bs-go').click()});qs('#bs-go').addEventListener('click',function(){done(inp.value===s.a)})}}
-  function done(good){if(!t0)t0=Date.now();if(good)ok++;var m=qs('#bs-m');m.className='msg '+(good?'good':'bad');m.textContent=good?'Correct.':'Missed that one.';qsa('#bs-box .opt,#bs-box .btn,#bs-box input').forEach(function(x){x.disabled=true});setTimeout(function(){i++;if(i>=S.length)end();else show()},700)}
-  box.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||b.disabled)return;var s=S[i],k=+b.getAttribute('data-k');if(!t0)t0=Date.now();var good=s.ord[k][1];b.classList.add(good?'right':'wrong');if(!good)qsa('.opt',box).forEach(function(x,n){if(s.ord[n][1])x.classList.add('right')});done(good)});
-  function end(){var sec=Math.round((Date.now()-t0)/1000),st=ok>=7&&sec<=120?3:ok>=6?2:ok>=4?1:0;
-    box.innerHTML='<span class="tag">Finished</span><div class="stars" aria-label="'+st+' of 3 stars">'+'★'.repeat(st)+'<span style="opacity:.25">'+'★'.repeat(3-st)+'</span></div><h3>'+ok+' of '+S.length+' correct in '+sec+' seconds</h3><p class="hint">'+(st===3?'Perfect run. You are ready for Week 3.':st>=2?'Strong result. Replay for three stars: seven correct under two minutes.':'Review the earlier slides, then try again.')+'</p><div class="row"><button class="btn primary" id="bs-a">Play again</button></div>';
-    qs('#bs-a').addEventListener('click',start);if(ok>=6)award('boss',30,'Boss level cleared')}
-  start();
+  mcq(qs('#bs-box'),[['8:00 PM. You open a blank document. What do you do first?',['Make everything bold','Set A4, 1-inch margins, 12 pt font and 1.5 spacing','Type headings in huge letters'],1,'Set up the page once, then write.'],['8:30 PM. You need a heading for Method.',['Type it, make it bold and 16 pt','Apply the Heading 1 style','Underline it'],1,'A real style lets Word build the contents page.'],['9:00 PM. Your results table is too wide for the page.',['Make the text tiny','Put that page in landscape or resize the columns','Delete half the data'],1,'Landscape or narrower columns keep the table readable.'],['9:30 PM. You quote a website\'s statistic.',['Leave it uncited','Add an in-text citation and list the source in References','Say an AI told you'],1,'Cite the real source, not the AI that summarized it.'],['10:00 PM. You add a new section. The contents page looks old.',['Retype the contents by hand','Update the table of contents field','Ignore it'],1,'The contents is automatic. Update it before you export.'],['10:30 PM. The assignment is finished.',['Send the Word file to the teacher without checking','Export to PDF, open it, check every page, then submit','Take a photo of the screen'],1,'Export, check, then submit. Keep the .docx too.']],5,function(){award('boss',30,'Boss level')},'You finished the assignment like a professional.');
 })();
 /* ---------- BADGES ---------- */
 (function(){
-  var B=[['crack','Crack Timer',15],['phrase','Passphrase Pro',15],['2fa','Two-Lock Guard',20],['checkup','Account Doctor',20],['phish','Phish Spotter',20],['links','Link Detective',15],['scammsg','Scam-Proof',15],['updates','Patch Master',20],['disaster','Disaster Ready',15],['privacy','Privacy Pro',15],['ribbon','Ribbon Explorer',15],['saveas','Save Smart',10],['format','Format Fan',20],['spell','Proofreader',15],['headings','Style Setter',20],['lists','List Maker',10],['table','Table Builder',15],['picture','Picture Perfect',15],['pagenum','Page Numbers',15],['cover','Cover Designer',15],['toc','Contents Creator',15],['cite','Citation Champ',15],['structure','Structure Sage',15],['pdf','PDF Publisher',15],['checklist','Ready to Submit',10],['cloud','Cloud Walker',15],['drive','Drive Sharer',20],['perm','Permission Wise',15],['p2pc','Phone to PC',15],['scan','Scanner',15],['versions','Time Traveller',15],['quiz','Quiz Champ',30],['boss','Boss Slayer',30]];
-  var tot=B.reduce(function(a,b){return a+b[2]},0),LV=[[0,'Rookie'],[100,'Learner'],[220,'Skilled'],[350,'Pro'],[470,'Master']];
+  var B=[['compare','Tool Chooser',10],['ribbon','Ribbon Explorer',15],['saveas','Save Smart',10],['settings','Page Setup',15],['format','Format Fan',20],['rightway','Right Tools',10],['spell','Proofreader',15],['headings','Style Setter',20],['styles','Style Boss',20],['lists','List Maker',10],['table','Table Builder',15],['picture','Picture Perfect',15],['pagenum','Page Numbers',15],['layout','Layout Pro',10],['cover','Cover Designer',15],['toc','Contents Creator',15],['cite','Citation Champ',15],['structure','Structure Sage',15],['pdf','PDF Publisher',15],['checklist','Ready to Submit',10],['quiz','Quiz Champ',30],['boss','Boss Slayer',30]];
+  var tot=B.reduce(function(a,b){return a+b[2]},0),LV=[[0,'Rookie'],[60,'Learner'],[130,'Skilled'],[220,'Pro'],[300,'Master']];
   qs('#bd-g').innerHTML=B.map(function(b){return '<div class="bdg" id="bd-'+b[0]+'">'+ic('check')+'<b>'+b[1]+'</b><small>'+b[2]+' XP</small></div>'}).join('');
   function draw(){B.forEach(function(b){qs('#bd-'+b[0]).classList.toggle('on',!!BCS.done[b[0]])});
     var l=0;LV.forEach(function(x,i){if(BCS.xp>=x[0])l=i});qs('#bd-lvl').textContent='Level '+(l+1)+': '+LV[l][1];qs('#bd-xp').textContent=BCS.xp;qs('#bd-of').textContent='of '+tot+' XP';
     qs('#bd-next').textContent=l<LV.length-1?(LV[l+1][0]-BCS.xp)+' XP to '+LV[l+1][1]:'Top level reached';qs('#bd-m').style.width=Math.min(100,BCS.xp/tot*100)+'%'}
   document.addEventListener('xp',draw);draw();
   qs('#bd-reset').addEventListener('click',function(){var b=qs('#bd-reset');if(b.getAttribute('data-c')!=='1'){b.setAttribute('data-c','1');b.textContent='Tap again to confirm reset';setTimeout(function(){b.removeAttribute('data-c');b.textContent='Reset all progress'},3000);return}
-    BCS.xp=0;BCS.done={};try{localStorage.removeItem('bcs2-xp')}catch(e){}b.removeAttribute('data-c');b.textContent='Reset all progress';xpDraw()});
+    BCS.xp=0;BCS.done={};try{localStorage.removeItem('l3-xp')}catch(e){}b.removeAttribute('data-c');b.textContent='Reset all progress';xpDraw()});
 })();
 /* ---------- WRAP-UP ---------- */
 (function(){
-  var L=['Build a passphrase and turn on two-factor authentication','Spot phishing signs in an email, link or message','Update Windows and run a security scan','Save, name and format a Word document','Use heading styles, lists, tables and pictures','Build a cover page, contents, citations and page numbers','Export a document to PDF and check it','Upload to the cloud, share with the right permission and scan with a phone'];
-  var KEY='bcs2-wrap',on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){on={}}
+  var L=['Set up a page: A4, margins, font, size and spacing','Format text and use the tools, not the spacebar','Use Heading styles and the Navigation Pane','Build a table and add a picture with a caption','Add page numbers, a header and page breaks','Create a cover page and an automatic table of contents','Cite sources and make a reference list','Export to PDF and check every page'];
+  var KEY='l3-wrap',on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){on={}}
   var wrap=qs('#wr-list');wrap.innerHTML=L.map(function(t,i){return '<button class="tick'+(on[i]?' on':'')+'" data-i="'+i+'" aria-pressed="'+(!!on[i])+'"><span class="box">'+ic('check')+'</span><span>'+t+'</span></button>'}).join('');
   wrap.addEventListener('click',function(e){var b=e.target.closest('.tick');if(!b)return;var i=b.getAttribute('data-i');on[i]=!on[i];b.classList.toggle('on',!!on[i]);b.setAttribute('aria-pressed',!!on[i]);try{localStorage.setItem(KEY,JSON.stringify(on))}catch(er){}});
 })();
-
-
 /* ---------- TEACHER NOTES ---------- */
 (function(){
-  var N={"Title": [2, "Recap Week 1 in one question. Explain that this week covers staying safe and producing a real assignment."], "Roadmap": [3, "Walk through the six sessions. Stress that Session 11 produces something he can actually submit."], "Password crack timer": [8, "Let him type his own style of password, never a real one. Ask why length beats complexity. Show 123456 versus a long passphrase."], "Passphrase builder": [7, "Four random words, easy to remember, hard to guess. Explain a password manager as one strong key to a safe."], "Two-factor login": [7, "Second lock: something you have. Show that a stolen password alone fails. Mention authenticator apps over SMS."], "Account security checkup": [8, "Practice task: he replaces one weak password and turns on 2FA on his own email, with you beside him."], "Spot the phishing email": [8, "Clues: urgency, odd sender address, generic greeting, link mismatch. Ask him to find each clue himself."], "Fake link detective": [6, "Teach hovering before clicking and reading the domain from the right of the first slash backwards."], "Real or scam message": [6, "Fake prizes and fee requests. Rule: real prizes never ask you to pay or share a code."], "Updates and antivirus": [6, "Updates fix holes. Show Windows Update and Windows Security on his laptop."], "Disaster day": [6, "Revisit the 3-2-1 rule from Week 1 with four disaster scenarios."], "Social media privacy": [7, "Open his real privacy settings together. Discuss what strangers can learn from public posts."], "Word ribbon": [7, "Tour the tabs and Quick Access bar. Open Word for real and compare."], "Save As dialog": [5, "Where and what name. Practice: Subject-Topic-Version naming. Mention AutoSave."], "Formatting lab": [10, "He formats a half page about himself. Cover font, size, bold, alignment and line spacing."], "Spell check and proofreading": [6, "Spell check misses real-word errors. Teach reading aloud to proofread."], "Headings and styles": [8, "Use Styles instead of big bold text. Explain that this enables the table of contents later."], "Bullets and numbering": [5, "Bullets for unordered items, numbers for steps."], "Table builder": [8, "Insert a table, add rows, header row, borders. Practice task with real data."], "Pictures and layout": [8, "Insert, resize with corner handles, wrap text, add caption and alt text."], "Page numbers and header": [6, "Insert page numbers and a header. Different first page for the cover."], "Cover page designer": [8, "Title, name, roll, department, date. Keep it clean and consistent."], "Table of contents": [7, "Built from headings. Teach Update Field after edits."], "Citations and references": [10, "When to cite, and a simple reference format. Cite the real source, never the AI."], "Assignment structure": [7, "Introduction, method, results, discussion, conclusion, references."], "Save as PDF": [5, "Export to PDF so the layout is safe. Open the PDF and check it."], "Submission checklist": [5, "Run the checklist before every submission. Practice: export the two-page science assignment."], "What is the cloud": [6, "Someone else's computer, reached through the internet. Compare to a bank for files."], "Drive simulator": [8, "Upload, create folders, rename. Then do it on a real Drive or OneDrive."], "Sharing permissions": [8, "Viewer, commenter, editor. Prefer named people over anyone with the link."], "Phone to PC": [6, "Cable, cloud, nearby share, WhatsApp web. Let him choose by file size."], "Scan with your phone": [7, "Flat light, edges visible, one page at a time, save as PDF. Practice: scan a page and send it to the PC."], "Version history": [6, "Rescue a document from a mistake. Restore the right version."], "Week 2 quiz": [8, "Let him answer alone. Review wrong answers by doing them on the laptop."], "Boss level": [10, "A mixed challenge. Do not hint unless he is stuck for a full minute."], "Badges and XP": [3, "Celebrate progress. Point out which badges are still missing."], "Wrap-up": [5, "Ask him to teach back one thing. Preview Week 3."]};
+  var N={"Building a clean page": [3, "Replay it and ask him to name each setting before the caption appears."], "How headings become a map": [3, "Pause on step 3 and show the real Navigation Pane in Word."], "Building the assignment": [3, "Ask him which page he would write last, and why."], "Why a PDF looks the same": [3, "Ask what could go wrong if he sent the .docx to a teacher with different fonts."], "Page before and after": [3, "Drag slowly and ask him to list the five differences."], "Headings before and after": [3, "Ask why only the right side works with the Navigation Pane."],"Title": [2, "Ask what he has written in Word or Docs before. Preview the goal: a complete, submittable assignment."], "Roadmap": [2, "Four parts: basics, headings and tables, the assignment toolkit, export. Stress write first, format second."], "Word or Google Docs": [4, "Show both on his laptop. Explain that the ideas are identical, only menu names differ."], "Word ribbon": [5, "Open real Word beside the slideshow and point at each tab."], "Save As dialog": [4, "Teach Ctrl+S and F12. Practise the naming pattern Subject-Topic-Name-Version."], "Assignment settings": [5, "Do the same settings in real Word: A4, 1-inch margins, 12 pt, 1.15 or 1.5 spacing."], "Formatting lab": [8, "He formats a short paragraph about himself. Check alignment and spacing together."], "Use the tools not the spacebar": [4, "Ask him to explain why each fake method breaks. Show it happening in real Word."], "Spell check and proofreading": [5, "Spell check misses real words. Teach reading aloud and reading on paper."], "Headings and styles": [7, "Show the Navigation Pane after he applies styles. This enables the contents page later."], "Styles and Navigation Pane": [6, "Change a style once and watch every heading update. Drag sections in the real Navigation Pane."], "Bullets and numbering": [4, "Bullets for unordered points, numbers for steps. Tab for sub-points."], "Table builder": [7, "Insert a table, shade the header row and add a caption."], "Pictures and layout": [7, "Use In Line with Text, resize from a corner, add a caption and alt text."], "Page numbers and header": [5, "Insert page numbers and use Different First Page so the cover stays clean."], "Page layout": [4, "A4, margins, page break and landscape for one wide table."], "Cover page designer": [6, "Keep it simple. Title, name, roll, department, course, date."], "Table of contents": [6, "It only works with real heading styles. Practise Update Field after editing."], "Citations and references": [8, "Cite the real source, never the AI. Add a source in Word using References, then Insert Citation."], "Assignment structure": [5, "Introduction, method, results, discussion, conclusion, references."], "Save as PDF": [4, "Export, then open the PDF and check every page. Keep the .docx too."], "Submission checklist": [4, "Run the checklist before every submission."], "Lecture 03 quiz": [6, "Let him answer alone and review wrong answers in real Word."], "Boss level": [6, "No hints unless he is stuck for a minute."], "Badges and XP": [2, "Check missing badges and revisit those slides."], "Wrap-up": [4, "Ask him to teach back one skill. Assign the homework."]};
   var np=qs('#notes'),nb=qs('#notesbtn');
   function draw(){var lab=slides[cur].getAttribute('aria-label'),n=N[lab];np.innerHTML='<div class="row" style="justify-content:space-between"><b>'+esc(lab)+'</b><span class="chip">'+(n?n[0]:5)+' min</span></div><p style="margin-top:.45rem">'+esc(n?n[1]:'Let him try it himself while you watch.')+'</p><p class="hint" style="margin-top:.45rem">Teacher notes. Tap the button again to hide.</p>'}
   nb.addEventListener('click',function(){np.hidden=!np.hidden;nb.setAttribute('aria-expanded',!np.hidden);if(!np.hidden)draw()});
   document.addEventListener('slidechange',function(){if(!np.hidden)draw()});
 })();
+
+
+/* ---------- UPGRADE: FX, SCENES, SLIDERS, JOURNEY ---------- */
+var PART_C={1:'#0A7A74',2:'#2563EB',3:'#C2570C',4:'#7C3AED',5:'#1B8A4B'};
+document.addEventListener('slidechange',function(){var sn=+slides[cur].getAttribute('data-s'),c=PART_C[sn],r=document.documentElement;if(c)r.style.setProperty('--part',c);else r.style.removeProperty('--part')});
+var fxc=document.createElement('canvas');fxc.setAttribute('aria-hidden','true');fxc.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70';document.body.appendChild(fxc);
+function confetti(n){if(reduce)return;var w=fxc.width=innerWidth,h=fxc.height=innerHeight,g=fxc.getContext('2d'),P=[],cols=['#0A7A74','#E8837A','#F2B84B','#7FBF5A','#4FA3D9','#9B7BD8','#B85C0C'];for(var i=0;i<n;i++)P.push({x:w/2+(Math.random()-.5)*w*.25,y:h*.7,vx:(Math.random()-.5)*11,vy:-7-Math.random()*9,r:3+Math.random()*4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4});var t0=performance.now();(function f(t){g.clearRect(0,0,w,h);P.forEach(function(p){p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore()});if(t-t0<1900)requestAnimationFrame(f);else g.clearRect(0,0,w,h)})(t0)}
+var LVN=[[0,'Rookie'],[60,'Learner'],[130,'Skilled'],[220,'Pro'],[300,'Master']];
+function lvIdx(x){var l=0;LVN.forEach(function(a,i){if(x>=a[0])l=i});return l}
+var lastX=BCS.xp,lastL=lvIdx(BCS.xp);
+document.addEventListener('xp',function(){if(BCS.xp>lastX){confetti(BCS.xp-lastX>=20?130:70);var l=lvIdx(BCS.xp);if(l>lastL){var d=document.createElement('div');d.className='lvlup';d.innerHTML='<small>Level up</small>Level '+(l+1)+': '+LVN[l][1];document.body.appendChild(d);setTimeout(function(){d.remove()},2500)}lastL=l}else if(BCS.xp<lastX){lastL=lvIdx(BCS.xp)}lastX=BCS.xp});
+(function(){var b=qs('#bigbtn'),on=false;if(!b)return;b.addEventListener('click',function(){on=!on;document.documentElement.style.fontSize=on?'118%':'';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)})})();
+function scene(id,steps){var root=qs('#'+id),stg=qs('.stg',root),cap=qs('.cap',root),dots=qs('.sdots',root),sl=root.closest('.slide'),k=-1,tm=null;
+  dots.innerHTML=steps.map(function(){return '<i></i>'}).join('');
+  function show(n){k=Math.max(0,Math.min(steps.length-1,n));var c=steps[k][0];cap.textContent=typeof c==='function'?c(stg):c;if(steps[k][1])steps[k][1](stg,k);qsa('i',dots).forEach(function(d,i){d.classList.toggle('on',i<=k)});cap.classList.remove('pop');void cap.offsetWidth;cap.classList.add('pop')}
+  function stop(){clearTimeout(tm);tm=null}
+  function auto(){stop();if(reduce)return;tm=setTimeout(function(){if(k<steps.length-1){show(k+1);auto()}},2700)}
+  function start(){show(0);auto()}
+  qs('[data-sc="next"]',root).addEventListener('click',function(){stop();show(k+1)});
+  qs('[data-sc="back"]',root).addEventListener('click',function(){stop();show(k-1)});
+  qs('[data-sc="replay"]',root).addEventListener('click',start);
+  document.addEventListener('slidechange',function(){if(slides[cur]===sl)start();else stop()});
+  show(0)}
+function routeScene(id,nodes,route,caps,hook){var stg=qs('.stg',qs('#'+id)),n=nodes.length;
+  stg.innerHTML='<div class="rl"><div class="rline"></div>'+nodes.map(function(nd,i){return '<div class="rn" style="left:'+(12+i*76/(n-1))+'%">'+ic(nd[1])+'<span>'+nd[0]+'</span>'+(nd[2]||'')+'</div>'}).join('')+'<div class="rp"></div></div>';
+  scene(id,caps.map(function(c,k){return [c,function(s){qs('.rp',s).style.left=(12+route[k]*76/(n-1))+'%';qsa('.rn',s).forEach(function(e,i){e.classList.toggle('on',i===route[k])});if(hook)hook(s,k)}]}))}
+qsa('.cmpx').forEach(function(c){var i=qs('input',c);i.addEventListener('input',function(){c.style.setProperty('--pos',i.value+'%')})});
+function journey(map){var box=qs('#jn');if(!box)return;
+  function draw(){var prev=true;box.innerHTML=map.map(function(m){var d=m[3].filter(function(x){return BCS.done[x]}).length,p=Math.round(d/m[3].length*100),full=d===m[3].length,h='<div class="j'+(prev&&d>0?' lit':'')+(full?' full':'')+'"><div class="rg2" style="--p:'+p+'"><span>'+(full?'&#10003;':d+'/'+m[3].length)+'</span></div>'+esc(m[1])+'<br><span class="hint">'+esc(m[2])+'</span></div>';prev=full;return h}).join('');
+    map.forEach(function(m){var b=qs('.chips button[data-s="'+m[0]+'"]');if(b)b.classList.toggle('fin',m[3].every(function(x){return BCS.done[x]}))})}
+  document.addEventListener('xp',draw);draw()}
+
+
+/* ---------- L3 SCENES ---------- */
+(function(){
+  qs('#sc-fmt .stg').innerHTML='<div class="paper pa" id="fm-p"><p class="t">Photosynthesis is the process by which green plants make food using sunlight, water and carbon dioxide. It happens mainly in the leaves, inside tiny structures called chloroplasts.</p></div>';
+  function f(k){qs('#fm-p').className='paper pa'+[1,2,3,4].filter(function(i){return k>=i}).map(function(i){return ' f'+i}).join('')}
+  scene('sc-fmt',[['A messy page: odd font, huge text, wide spacing, tiny margins, centred.',function(){f(0)}],['Fix the font and size: Times New Roman or Calibri, 12 pt.',function(){f(1)}],['Set the line spacing to 1.5.',function(){f(2)}],['Set normal margins of 1 inch.',function(){f(3)}],['Align left or justify. Now it looks like a real assignment.',function(){f(4)}]]);
+  qs('#sc-hd .stg').innerHTML='<div class="hd" id="hd-x"><div class="ds"><div class="l">Introduction</div><div class="l">Method</div><div class="l">Results</div><div class="x tb"></div><div class="x pc"></div><div class="l">Conclusion</div></div><div class="pane"><b>Navigation</b><div>Introduction</div><div>Method</div><div>Results</div><div>Conclusion</div></div></div>';
+  function h(k){qs('#hd-x').className='hd'+[1,2,3,4].filter(function(i){return k>=i}).map(function(i){return ' s'+i}).join('')}
+  scene('sc-hd',[['These lines are only bold text. Word cannot tell they are headings.',function(){h(0)}],['Apply Heading styles. Now they are real headings.',function(){h(1)}],['The Navigation Pane appears, and a contents page can be built from it.',function(){h(2)}],['Add a table with a caption under Results.',function(){h(3)}],['Add a picture. The headings keep everything organised.',function(){h(4)}]]);
+  var PG=[['Cover',0],['Contents',1],['Introduction',2],['Method, Results',2],['References',3]];
+  qs('#sc-pg .stg').innerHTML='<div class="pgs" id="pg-x">'+PG.map(function(p,i){return '<div class="paper mpg"><b>'+p[0]+'</b><i></i><i></i><i></i><i></i>'+(i?'<span class="pn">'+(i)+'</span>':'')+'</div>'}).join('')+'</div>';
+  function pgs(n,nums){qsa('#pg-x .mpg').forEach(function(e,i){e.classList.toggle('in',i<n)});qs('#pg-x').classList.toggle('nums',!!nums)}
+  scene('sc-pg',[['Start with a cover page: title, name, roll, course and date.',function(){pgs(1)}],['Add a table of contents. It builds itself from your headings.',function(){pgs(2)}],['Write the body: introduction, method, results, discussion.',function(){pgs(4)}],['End with References: every source you cited.',function(){pgs(5)}],['Turn on page numbers. The cover page stays clean.',function(){pgs(5,1)}],['Your assignment is complete and ready to export.',function(){pgs(5,1)}]]);
+  var dv=function(n,c){return '<div class="dv '+c+'"><div class="paper"><i></i><i></i><i></i><i></i><i></i></div>'+n+'<span class="tk">&#10003; same</span></div>'};
+  qs('#sc-pdf .stg').innerHTML='<div class="fl3"><span id="fx1">.docx</span><span id="fx2">.pdf</span></div><div class="dvs" id="dv-x">'+dv('Phone','d1')+dv('Old PC','d2')+dv('Your laptop','d3')+'</div>';
+  function d(k){qs('#dv-x').className='dvs'+(k===1?' shift':'')+(k>=3?' pdf':'');qs('#fx1').classList.toggle('on',k<2);qs('#fx2').classList.toggle('on',k>=2)}
+  scene('sc-pdf',[['Your .docx file opens fine on your own laptop.',function(){d(0)}],['On another phone or an older PC, fonts and layout can shift.',function(){d(1)}],['Export to PDF: File, Save As, choose PDF.',function(){d(2)}],['The PDF looks identical on every device. Check it, then submit.',function(){d(3)}]]);
+})();
+journey([[1,'Part 1','Basics',['compare','ribbon','saveas','settings','format','rightway','spell']],[2,'Part 2','Headings and tables',['headings','styles','lists','table','picture','pagenum','layout']],[3,'Part 3','Toolkit',['cover','toc','cite','structure']],[4,'Part 4','Export',['pdf','checklist']],[5,'Final','Quiz and boss',['quiz','boss']]]);
+
 
 setCur(0);
 })();

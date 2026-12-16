@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basic Computer Skills — All Lectures</title>
+<meta name="description" content="Homepage for the Basic Computer Skills course: interactive lectures from computer basics to PDFs, spreadsheets, cloud, safety, AI and CV skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Theme variables copied from the lecture decks (Lecture 04) so the homepage matches. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --surface2:#F4F7F8; --ink:#0D1A24; --muted:#546772; --line:#D2DBE0;
+  --accent:#0A7A74; --accent-ink:#FFFFFF; --accent-soft:#D6EEEC; --warm:#B85C0C; --warm-soft:#FBE6D2;
+  --good:#1B8A4B; --good-soft:#D9F0E2; --bad:#C0392B; --bad-soft:#F8DAD6;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A1319; --surface:#121E27; --surface2:#182732; --ink:#E7EFF3; --muted:#93A6B1;
+    --line:#273842; --accent:#3FCFC3; --accent-ink:#052725; --accent-soft:#12403F; --warm:#F0A24E; --warm-soft:#42301A;
+    --good:#4CC58A; --good-soft:#143A28; --bad:#FF7A66; --bad-soft:#44201C; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+p{margin:0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
+
+/* header (same bar as the decks) */
+.bar{display:flex;align-items:center;gap:.9rem;padding:.55rem max(16px,env(safe-area-inset-right,0px)) .55rem max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{font:700 1rem var(--display);letter-spacing:.01em;white-space:nowrap}
+.brand small{font:500 .75rem var(--body);color:var(--muted);margin-left:.5rem}
+.who{margin-left:auto;font-size:.78rem;color:var(--muted);text-align:right;line-height:1.25;white-space:nowrap}
+.who b{color:var(--ink);font-weight:600}
+
+.wrap{max-width:1080px;margin:0 auto;padding:1.6rem max(16px,env(safe-area-inset-right,0px)) 2.4rem max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:2.2rem}
+.kicker{margin:0;font:600 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.06rem;color:var(--muted);max-width:62ch}
+.hero{display:flex;flex-direction:column;gap:.7rem}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:700;letter-spacing:-.02em}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.chip{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem;font-size:.85rem;font-weight:600;background:var(--surface);color:var(--ink)}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip .n{font-family:var(--mono);font-weight:700;color:var(--accent);margin-right:.35rem}
+
+.sh{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.sh h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem}
+.lec{display:flex;flex-direction:column;gap:.55rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.15rem;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+a.lec:hover{border-color:var(--accent);transform:translateY(-2px)}
+.lec .top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.num{font:700 .8rem var(--mono);padding:.25rem .65rem;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag{font:600 .68rem var(--body);letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem;border-radius:99px;background:var(--good-soft);color:var(--good);white-space:nowrap}
+.lec h3{font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
+.lec .desc{color:var(--muted);font-size:.95rem}
+.lec .meta{font:500 .78rem var(--mono);color:var(--muted)}
+.lec .start{margin-top:auto;padding-top:.4rem;font-weight:700;font-size:.95rem;color:var(--accent)}
+.lec.soon{background:var(--surface2);border:1.5px dashed var(--line);cursor:not-allowed}
+.lec.soon .num{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.lec.soon .tag{background:var(--warm-soft);color:var(--warm)}
+.lec.soon .start{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:1.1rem max(16px,env(safe-area-inset-right,0px)) 1.4rem max(16px,env(safe-area-inset-left,0px))}
+.foot{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important} a.lec:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">Basic Computer Skills<small>All lectures</small></div>
+  <div class="who"><b>Taminul Islam</b><br><span>Dept. of CSE, University of Barishal</span></div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">Basic Computer Skills · Course homepage</p>
+    <h1>From zero to confident everyday computer use.</h1>
+    <p class="lead">Interactive lectures (with XP to earn) for a complete beginner: the computer itself, typing, files, the internet, Word, presentations — and more coming soon. Pick a lecture below to start. Use the arrow keys, buttons, or swipe inside each lecture to move between slides.</p>
+    <div class="row">
+      <a class="chip" href="#available"><span class="n">05</span> lectures ready</a>
+      <a class="chip" href="#coming-soon"><span class="n">11</span> coming soon</a>
+      <span class="chip">Windows · Microsoft Office or Google apps</span>
+    </div>
+  </section>
+
+  <section id="available" aria-label="Available lectures">
+    <div class="sh">
+      <p class="kicker">Start here</p>
+      <h2>Available lectures</h2>
+      <p class="lead">Work through them in order if you are new — each lecture opens full-screen and needs nothing but a browser.</p>
+    </div>
+    <div class="grid">
+
+      <a class="lec" href="lectures/lecture-00-basic-computer.html">
+        <span class="top"><span class="num">Lecture 00</span><span class="tag">Ready</span></span>
+        <h3>Basic Computer</h3>
+        <p class="desc">Meet the computer: hardware vs software, typing and the Windows desktop, files and folders, shortcuts, smart searching and email.</p>
+        <p class="meta">46 slides · Sessions 1–6 · Week 1</p>
+        <span class="start">Start lecture →</span>
+      </a>
+
+      <a class="lec" href="lectures/lecture-01-safe-browsing.html">
+        <span class="top"><span class="num">Lecture 01</span><span class="tag">Ready</span></span>
+        <h3>Safe Browsing, Word &amp; Cloud</h3>
+        <p class="desc">Passwords and two-factor security, spotting scams, writing a proper assignment in Word, and keeping files in the cloud.</p>
+        <p class="meta">37 slides · Sessions 7–12 · Week 2</p>
+        <span class="start">Start lecture →</span>
+      </a>
+
+      <a class="lec" href="lectures/lecture-02-internet-and-communication.html">
+        <span class="top"><span class="num">Lecture 02</span><span class="tag">Ready</span></span>
+        <h3>Internet &amp; Communication</h3>
+        <p class="desc">Browser tabs, bookmarks and safe downloads, smart searching, professional email, and joining online classes and calls.</p>
+        <p class="meta">32 slides · 4 parts + quiz &amp; boss level</p>
+        <span class="start">Start lecture →</span>
+      </a>
+
+      <a class="lec" href="lectures/lecture-03-word-processing.html">
+        <span class="top"><span class="num">Lecture 03</span><span class="tag">Ready</span></span>
+        <h3>Word Processing</h3>
+        <p class="desc">Format, structure and submit a real assignment: cover page, headings, tables, pictures, page numbers, citations and PDF export.</p>
+        <p class="meta">32 slides · 4 parts + quiz &amp; boss level</p>
+        <span class="start">Start lecture →</span>
+      </a>
+
+      <a class="lec" href="lectures/lecture-04-presentations.html">
+        <span class="top"><span class="num">Lecture 04</span><span class="tag">Ready</span></span>
+        <h3>Presentations</h3>
+        <p class="desc">Plan, design and deliver a clear presentation in PowerPoint or Google Slides — strong titles, clean slides, calmer presenting.</p>
+        <p class="meta">29 slides · 4 parts + quiz &amp; boss level</p>
+        <span class="start">Start lecture →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="coming-soon" aria-label="Coming soon lectures">
+    <div class="sh">
+      <p class="kicker">On the way</p>
+      <h2>Coming soon</h2>
+      <p class="lead">These lectures are being prepared. Their cards will light up as soon as each lecture is ready.</p>
+    </div>
+    <div class="grid">
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 05</span><span class="tag">Coming soon</span></span>
+        <h3>Working with PDFs</h3>
+        <p class="desc">Read, highlight, merge and split PDF files — with Adobe Reader or your browser.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 06</span><span class="tag">Coming soon</span></span>
+        <h3>Spreadsheets Essentials</h3>
+        <p class="desc">Cells, rows and columns, basic formulas (SUM, AVERAGE), simple charts and sorting — in Excel or Google Sheets.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 07</span><span class="tag">Coming soon</span></span>
+        <h3>Cloud Storage &amp; Files</h3>
+        <p class="desc">Store, organise, share and back up your files with cloud storage, on any device.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 08</span><span class="tag">Coming soon</span></span>
+        <h3>Online Safety &amp; Security</h3>
+        <p class="desc">Strong passwords, spotting scams and phishing, updates, backups and privacy habits.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 09</span><span class="tag">Coming soon</span></span>
+        <h3>Note-Taking Apps</h3>
+        <p class="desc">Keep tidy, findable notes with OneNote, Notion or Google Keep.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 10</span><span class="tag">Coming soon</span></span>
+        <h3>References &amp; Citations</h3>
+        <p class="desc">Collect sources and cite them properly with Zotero (free) or Word's built-in citation tool.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 11</span><span class="tag">Coming soon</span></span>
+        <h3>Calendar &amp; Reminders</h3>
+        <p class="desc">Use Google Calendar to track deadlines and never miss a submission again.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 12</span><span class="tag">Coming soon</span></span>
+        <h3>Learning Platforms</h3>
+        <p class="desc">Get the most from Google Classroom, Moodle and YouTube tutorials.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 13</span><span class="tag">Coming soon</span></span>
+        <h3>CV &amp; LinkedIn</h3>
+        <p class="desc">Write a clean one-page CV and build a professional LinkedIn profile.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 14</span><span class="tag">Coming soon</span></span>
+        <h3>Responsible AI Use</h3>
+        <p class="desc">Use AI assistants to understand topics — then check the facts and cite real sources.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+      <div class="lec soon" aria-disabled="true">
+        <span class="top"><span class="num">Lecture 15</span><span class="tag">Coming soon</span></span>
+        <h3>Basic Troubleshooting</h3>
+        <p class="desc">Restart, check the cables, close heavy apps, and check your free disk space.</p>
+        <span class="start">Coming soon</span>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <span><b>Taminul Islam</b> · Dept. of CSE, University of Barishal</span>
+    <span>Basic Computer Skills — interactive lectures for complete beginners</span>
+  </div>
+</footer>
+
+</body>
+</html>
