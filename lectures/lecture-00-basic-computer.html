@@ -438,6 +438,89 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* === MOBILE RESPONSIVE (shared across all decks - keep in sync) === */
+@media (max-width:760px){
+  .app{height:100vh;height:100dvh}
+  *{-webkit-tap-highlight-color:transparent}
+  .slide{padding-block:1rem 1.4rem;overscroll-behavior-y:contain}
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  h1{font-size:clamp(1.9rem,9vw,2.6rem)}
+  h2{font-size:clamp(1.35rem,6vw,2rem)}
+  .hero{padding-top:.4rem}
+  .card{padding:.85rem .95rem}
+  .hint{font-size:.85rem}
+  .kicker{font-size:.8rem}
+  input[type=text],input[type=password],input[type=email],input[type=number],input:not([type]),textarea,select{font-size:16px}
+  .notes{max-height:60vh;max-height:60dvh;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px))}
+  .toast{max-width:92vw;text-align:center}
+  .lvlup{font-size:1.15rem;padding:.8rem 1.2rem;max-width:90vw}
+  .fw-stage{height:230px}
+  .mon{min-height:190px;padding:.8rem}
+  .smenu{width:min(230px,72vw)}
+  .cmpx{min-height:300px}
+  .cmpx .layer{font-size:.84rem;padding:.8rem}
+  .cmpx .before p{font-size:.8rem!important;line-height:1.45!important}
+  .hd{grid-template-columns:1fr}
+  .rl{height:200px}
+  .rn{min-width:60px;font-size:.68rem;padding:.45rem .3rem}
+  .rc{white-space:normal;text-align:center}
+  .cmp{font-size:.8rem}
+  .cmp th,.cmp td{padding:.35rem .45rem;overflow-wrap:break-word}
+  .wtab{display:block;overflow-x:auto;max-width:100%}
+  .wtab td{min-width:2.5rem}
+  .dicon{width:54px;font-size:.66rem}
+  #ms-stage,#ms-target{-webkit-touch-callout:none}
+}
+@media (max-width:560px){
+  .bar{gap:.5rem}
+  .brand{font-size:.9rem}
+  .brand small{display:none}
+  .who{display:none}
+  .xpchip{padding:.3rem .6rem}
+  .nav{flex-wrap:wrap;row-gap:.4rem}
+  #prev{order:1}
+  .chips{order:2;flex:1 1 30%;min-width:0}
+  #next{order:3}
+  #bigbtn{order:4;display:block;flex:1 1 28%}
+  #notesbtn{order:5;flex:1 1 38%}
+  .count{order:6;display:block;flex:0 0 auto;min-width:2.6rem;text-align:center;align-self:center;font-size:.72rem}
+  .nav .arrow{width:44px;height:44px}
+  .chips button{min-height:44px}
+  .notesbtn{min-height:44px}
+  .notes{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:400px){
+  .brand{font-size:.85rem}
+  #bigbtn{flex:1 1 26%;font-size:.8rem}
+  #notesbtn{flex:1 1 36%;font-size:.8rem;padding-inline:.35rem}
+}
+@media (pointer:coarse){
+  .btn,.opt,.notesbtn,#bigbtn,.chips button,.tool button,.bit button,.seg button,.tg-btn,.swatch,.tick{min-height:44px}
+  .tool button{min-width:44px}
+  .swatch{min-width:44px}
+  .bit button{min-width:44px}
+  .btn:hover{transform:none}
+  .opt:hover:not(:disabled){border-color:var(--line)}
+  .nav .arrow:hover:not(:disabled){border-color:var(--line);background:var(--surface)}
+  .cmpx input{touch-action:none}
+  #ms-target{touch-action:manipulation;min-width:104px;min-height:104px}
+  .target.card2{height:104px}
+  button,.opt,.btn,.tick,.chips button{touch-action:manipulation}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .bar{padding-block:.3rem}
+  .slide{padding-block:.6rem 1rem}
+  .hero{padding-top:0}
+  .nav{flex-wrap:nowrap}
+  .chips{flex:1 1 auto}
+  #bigbtn{display:inline-block;flex:0 0 auto}
+  #notesbtn{flex:0 0 auto}
+  .count{display:block;flex:0 0 auto}
+  .notes{bottom:calc(62px + env(safe-area-inset-bottom,0px));max-height:72vh;max-height:72dvh}
+  .toast{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 
 <div class="app">
@@ -1348,19 +1431,22 @@ qs('#pw-play').addEventListener('click',function(){
 
 /* ---------- S1: MOUSE ---------- */
 (function(){
-var stage=qs('#ms-stage'),t=qs('#ms-target'),msg=qs('#ms-msg'),task=0,count=0,menu=null;
+var stage=qs('#ms-stage'),t=qs('#ms-target'),msg=qs('#ms-msg'),task=0,count=0,menu=null,lastTap=0,skipDbl=0,lpT=null;
 var steps=qsa('#ms-steps .chip');
-var CFG=[{cls:'target',txt:'Click me',need:3,m:'Task 1: click the circle three times.'},{cls:'target folder',txt:'Double-click',need:2,m:'Task 2: double-click the orange folder twice.'},{cls:'target card2',txt:'Right-click me',need:1,m:'Task 3: right-click the card, then choose Copy.'}];
+var CFG=[{cls:'target',txt:'Click me',need:3,m:'Task 1: click the circle three times.'},{cls:'target folder',txt:'Double-click',need:2,m:'Task 2: double-click the orange folder twice.'},{cls:'target card2',txt:'Right-click me (long-press)',need:1,m:'Task 3: right-click the card - on a phone, long-press it - then choose Copy.'}];
 function place(){var w=stage.clientWidth,h=stage.clientHeight,tw=t.offsetWidth||92,th=t.offsetHeight||92;t.style.left=Math.round(Math.random()*(w-tw-20)+10)+'px';t.style.top=Math.round(Math.random()*(h-th-20)+10)+'px'}
 function setup(){t.className=CFG[task].cls;t.textContent=CFG[task].txt;count=0;msg.className='msg';msg.textContent=CFG[task].m;steps.forEach(function(s,i){s.className='chip'+(i<task?' ok':'')});place()}
 function adv(){task++;if(task>=3){award('mouse',15,'Mouse skills');t.hidden=true;steps.forEach(function(s){s.className='chip ok'});msg.className='msg good';msg.innerHTML='All three mouse skills unlocked. <button class="btn" id="ms-again" style="margin-left:.5rem">Play again</button>';qs('#ms-again').addEventListener('click',function(){task=0;t.hidden=false;setup()});return}setup()}
-t.addEventListener('click',function(){if(task===0){count++;if(count>=CFG[0].need)adv();else{msg.textContent='Clicked '+count+' of 3. Nice.';place()}}});
-t.addEventListener('dblclick',function(e){if(task===1){count++;if(count>=CFG[1].need)adv();else{msg.textContent='Double-clicked '+count+' of 2.';place()}}});
+t.addEventListener('click',function(){if(task===0){count++;if(count>=CFG[0].need)adv();else{msg.textContent='Clicked '+count+' of 3. Nice.';place()}}else if(task===1){var now=Date.now();if(now-lastTap<450){lastTap=0;skipDbl=now;count++;if(count>=CFG[1].need)adv();else{msg.textContent='Double-clicked '+count+' of 2.';place()}}else lastTap=now}});
+t.addEventListener('dblclick',function(e){if(Date.now()-skipDbl<600)return;if(task===1){count++;if(count>=CFG[1].need)adv();else{msg.textContent='Double-clicked '+count+' of 2.';place()}}});
 t.addEventListener('contextmenu',function(e){e.preventDefault();if(task!==2)return;closeMenu();var r=stage.getBoundingClientRect();menu=document.createElement('div');menu.className='ctx';menu.style.left=Math.min(e.clientX-r.left,stage.clientWidth-150)+'px';menu.style.top=Math.min(e.clientY-r.top,stage.clientHeight-120)+'px';
   menu.innerHTML='<button data-m="copy">Copy</button><button data-m="paste">Paste</button><button data-m="rename">Rename</button>';stage.appendChild(menu);
   menu.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;closeMenu();if(b.getAttribute('data-m')==='copy')adv();else{msg.className='msg bad';msg.textContent='That works too, but this task needs Copy. Right-click again.'}})});
 function closeMenu(){if(menu){menu.remove();menu=null}}
 document.addEventListener('click',function(e){if(menu&&!menu.contains(e.target))closeMenu()});
+function openCtx(){var er=t.getBoundingClientRect();t.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:Math.round(er.left+er.width/2),clientY:Math.round(er.top+er.height/2)}))}
+t.addEventListener('pointerdown',function(e){if(task!==2)return;clearTimeout(lpT);lpT=setTimeout(openCtx,550)});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){t.addEventListener(ev,function(){clearTimeout(lpT)})});
 setup();
 })();
 
@@ -1441,6 +1527,7 @@ function makeKb(el){
   function open(k){if(k&&k.type==='folder'){path.push(k);sel=null;flags.opened=true;draw()}}
   qs('#x-body').addEventListener('click',function(e){var b=e.target.closest('.it');sel=b?b.getAttribute('data-id'):null;if(!ren)draw()});
   qs('#x-body').addEventListener('dblclick',function(e){var b=e.target.closest('.it');if(!b)return;open(cur().kids.filter(function(k){return k.id===b.getAttribute('data-id')})[0])});
+  var xLast=null,xLastT=0;qs('#x-body').addEventListener('click',function(e){var b=e.target.closest('.it');if(!b)return;var id=b.getAttribute('data-id'),now=Date.now();if(id===xLast&&now-xLastT<450){xLast=null;open(cur().kids.filter(function(k){return k.id===id})[0])}else{xLast=id;xLastT=now}});
   qs('#x-new').addEventListener('click',function(){var f=mk(uniq('New folder'),'folder');cur().kids.push(f);sel=f.id;ren=f.id;flags.made=true;if(path.length>1)flags.nested=true;draw()});
   qs('#x-open').addEventListener('click',function(){open(cur().kids.filter(function(k){return k.id===sel})[0])});
   qs('#x-ren').addEventListener('click',function(){if(sel){ren=sel;draw()}});
@@ -1465,7 +1552,7 @@ function makeKb(el){
   var Q=[['You want to duplicate a selected sentence.','c','Copy'],['Now place the copied sentence somewhere else.','v','Paste'],['You want to move a paragraph, not copy it.','x','Cut'],['You made a mistake. Take it back.','z','Undo'],['You need to highlight everything on the page.','a','Select all'],['Protect your work before a break.','s','Save'],['Find the word "force" inside a long page.','f','Find']];
   var i=0,streak=0,locked=false;
   function show(){var q=Q[i];qs('#sc-n').textContent=(i+1)+' of '+Q.length;qs('#sc-streak').textContent='Streak '+streak;qs('#sc-prompt').textContent=q[0];
-    qs('#sc-keys').innerHTML='<span class="keycap">Ctrl</span><span class="plus">+</span><span class="keycap" id="sc-q">?</span>';qs('#sc-msg').className='msg';qs('#sc-msg').textContent='Press the shortcut now.';locked=false}
+    qs('#sc-keys').innerHTML='<span class="keycap">Ctrl</span><span class="plus">+</span><span class="keycap" id="sc-q">?</span>';qs('#sc-msg').className='msg';qs('#sc-msg').textContent='Press the shortcut now - on a phone, tap a pad button below.';locked=false}
   function ok(){locked=true;streak++;var q=Q[i];qs('#sc-keys').innerHTML='<span class="keycap go">Ctrl</span><span class="plus">+</span><span class="keycap go">'+q[1].toUpperCase()+'</span>';qs('#sc-streak').textContent='Streak '+streak;var m=qs('#sc-msg');m.className='msg good';m.textContent='Correct: Ctrl + '+q[1].toUpperCase()+' is '+q[2]+'.';setTimeout(next,1100)}
   function next(){i++;if(i>=Q.length){award('short',20,'Shortcut trainer');qs('#sc-prompt').textContent='All seven done.';qs('#sc-keys').innerHTML='<span class="keycap go">Ctrl</span><span class="plus">+</span><span class="keycap go">C V X Z A S F</span>';var m=qs('#sc-msg');m.className='msg good';m.innerHTML='Final streak: '+streak+'. <button class="btn" id="sc-again" style="margin-left:.4rem">Practice again</button>';qs('#sc-again').addEventListener('click',function(){i=0;streak=0;show()});locked=true;return}show()}
   document.addEventListener('keydown',function(e){
@@ -1475,6 +1562,7 @@ function makeKb(el){
   });
   qs('#sc-show').addEventListener('click',function(){if(locked)return;var q=Q[i];streak=0;qs('#sc-keys').innerHTML='<span class="keycap">Ctrl</span><span class="plus">+</span><span class="keycap go">'+q[1].toUpperCase()+'</span>';var m=qs('#sc-msg');m.className='msg';m.textContent='Answer: Ctrl + '+q[1].toUpperCase()+' ('+q[2]+').'});
   qs('#sc-skip').addEventListener('click',function(){if(!locked||Q[i]){streak=0;next()}});
+  var pad=document.createElement('div');pad.className='row';pad.style.marginTop='.6rem';pad.setAttribute('aria-label','Tap a shortcut letter');'cvxzasf'.split('').forEach(function(l){var b=document.createElement('button');b.type='button';b.className='btn keycap';b.textContent='Ctrl + '+l.toUpperCase();b.setAttribute('aria-label','Ctrl plus '+l);b.addEventListener('click',function(){if(locked)return;if(l===Q[i][1])ok();else{streak=0;qs('#sc-streak').textContent='Streak 0';var m=qs('#sc-msg');m.className='msg bad';m.textContent='That was Ctrl + '+l.toUpperCase()+'. Try again.'}});pad.appendChild(b)});qs('#sc-keys').parentNode.insertBefore(pad,qs('#sc-keys').nextSibling);
   show();
 })();
 
