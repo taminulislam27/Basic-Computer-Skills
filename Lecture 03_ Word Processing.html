@@ -602,6 +602,45 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .nvr{display:flex;gap:.3rem;align-items:center}.nvr .btn{padding:.15rem .5rem}.nvr span{flex:1;font-size:.88rem;cursor:pointer}
 .cp-doc select{margin-left:.3rem}
 
+
+/* --- upgrade: part colours, scenes, sliders, journey, fx --- */
+.prog i{background:var(--part,var(--accent))}.kicker{color:var(--part,var(--accent))}
+.chips button.fin::after{content:" \2713";font-weight:700}
+.sc-card{display:flex;flex-direction:column;gap:.8rem}
+.stg{position:relative;min-height:190px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.capline{min-height:2.7em;font:600 1.02rem var(--body);text-align:center;margin:0}
+.sdots{display:flex;gap:.35rem;justify-content:center}.sdots i{width:.6rem;height:.6rem;border-radius:50%;background:var(--line);transition:all .3s}.sdots i.on{background:var(--part,var(--accent));transform:scale(1.25)}
+.rl{position:relative;height:230px}.rline{position:absolute;left:12%;right:12%;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.rn{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.76rem;font-weight:600;padding:.6rem .5rem;border-radius:14px;background:var(--surface);border:2px solid var(--line);transition:all .4s;min-width:78px;text-align:center}
+.rn .ic{width:26px;height:26px}
+.rn.on{border-color:var(--part,var(--accent));box-shadow:0 0 0 6px color-mix(in srgb,var(--part,var(--accent)) 22%,transparent);transform:translate(-50%,-50%) scale(1.08)}
+.rp{position:absolute;top:50%;left:12%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--part,var(--accent));box-shadow:0 0 14px var(--part,var(--accent));transition:left .9s cubic-bezier(.5,0,.2,1);z-index:2}
+.rp.lag{animation:lagp .5s infinite}@keyframes lagp{50%{transform:translateX(-12px);opacity:.35}}
+.rc{display:block;white-space:nowrap;font-size:.7rem;padding:.1rem .45rem;border-radius:99px;border:1px solid var(--line);opacity:.4;transition:all .3s}.rc.on{opacity:1;background:var(--accent-soft);border-color:var(--part,var(--accent))}.rc.hid{border-style:dashed}
+.fd{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding:1rem}.fd i{aspect-ratio:1;border-radius:50%;background:var(--part,var(--accent));opacity:.85;transition:all .6s}.fd i.off{opacity:.07;transform:scale(.45)}.fd i.hit{background:var(--good);opacity:1;box-shadow:0 0 12px var(--good);transform:scale(1.25)}
+.paper{background:#fff;color:#14202a;border:1px solid #c9d1d6;box-shadow:0 8px 22px #0003;border-radius:4px;transition:all .6s;overflow:hidden}
+.pa{width:min(100%,380px);height:200px;margin:1rem auto}.pa .t{margin:0;padding:.2rem;font:22px/2.5 Papyrus,fantasy;text-align:center;transition:all .7s}.pa.f1 .t{font:15px/2.5 Georgia,'Times New Roman',serif}.pa.f2 .t{line-height:1.5}.pa.f3 .t{padding:1.3rem}.pa.f4 .t{text-align:justify}
+.hd{display:grid;grid-template-columns:1fr 150px;gap:1rem;padding:1rem;align-items:start}.hd .ds{display:flex;flex-direction:column;gap:.45rem}.hd .l{font:700 14px var(--body);transition:all .6s}.hd.s1 .l{font:700 21px var(--display);color:var(--part,var(--accent))}
+.hd .pane{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:.5rem;font-size:.78rem;opacity:0;transform:translateX(24px);transition:all .6s}.hd.s2 .pane{opacity:1;transform:none}.hd .pane div{padding:.15rem 0}
+.hd .x{max-height:0;opacity:0;overflow:hidden;transition:all .6s;border-radius:8px}.hd.s3 .x.tb{max-height:70px;opacity:1}.hd.s4 .x.pc{max-height:70px;opacity:1}
+.hd .tb{background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 22px),var(--surface);border:1px solid var(--line);height:64px}.hd .pc{background:linear-gradient(135deg,var(--accent-soft),var(--warm-soft));height:64px}
+.pgs{padding:1.2rem 1rem;display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.mpg{width:74px;height:100px;padding:.4rem;display:flex;flex-direction:column;gap:.25rem;opacity:0;transform:translateY(18px) scale(.9);position:relative;font-size:.52rem;font-weight:700}.mpg.in{opacity:1;transform:none}.mpg i{height:3px;background:#c4ccd1;border-radius:2px}.mpg b{font-size:.55rem;text-align:center}.mpg .pn{position:absolute;bottom:3px;right:6px;font-size:.55rem;opacity:0;transition:opacity .5s}.pgs.nums .mpg .pn{opacity:1}
+.dvs{display:flex;gap:1rem;justify-content:center;align-items:flex-end;padding:1.2rem 1rem;flex-wrap:wrap}.dv{border:3px solid var(--ink);border-radius:12px;padding:.4rem;background:var(--surface);display:flex;flex-direction:column;gap:.3rem;align-items:center;font-size:.7rem}.dv .paper{width:78px;height:96px;padding:.4rem;display:flex;flex-direction:column;gap:.25rem}.dv .paper i{height:4px;background:#c4ccd1;border-radius:2px;transition:all .7s}.dv .paper i:first-child{width:60%;background:#14202a}.dv .tk{color:var(--good);font-weight:700;opacity:0;transition:opacity .5s}.dvs.pdf .tk{opacity:1}.dvs.shift .dv.d1 .paper i:nth-child(2){width:40%;margin-left:30%}.dvs.shift .dv.d2 .paper i{height:7px}.dvs.shift .dv.d3 .paper i:nth-child(3){width:30%}.dvs.shift .dv .paper{transform:rotate(-2deg)}.dvs.shift .dv.d1 .paper{transform:rotate(3deg)}
+.fl3{display:flex;justify-content:center;gap:.6rem;padding-top:1rem;font-weight:700}.fl3 span{padding:.3rem .8rem;border-radius:8px;border:2px solid var(--line);transition:all .5s}.fl3 span.on{border-color:var(--part,var(--accent));background:var(--accent-soft)}
+.cmpx{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:340px;background:var(--surface);--pos:50%;user-select:none}
+.cmpx .layer{position:absolute;inset:0;padding:1rem;overflow:hidden;display:flex;flex-direction:column;gap:.45rem;font-size:.9rem}
+.cmpx .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);background:var(--bad-soft)}.cmpx .after{background:var(--good-soft);padding-left:54%}.cmpx .before{padding-right:54%}
+.cmpx input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.cmpx .hdl{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:var(--part,var(--accent));z-index:2}.cmpx .hdl::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--part,var(--accent));color:#fff;display:grid;place-items:center;font-weight:700}
+.cmpx .tg{position:absolute;top:.5rem;z-index:2;font:700 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:99px;background:var(--surface);border:1px solid var(--line)}.cmpx .tg.b{left:.5rem;color:var(--bad)}.cmpx .tg.a{right:.5rem;color:var(--good)}
+.cmpx .layer h4{margin:1.4rem 0 .2rem;font-size:1rem}
+.jn{display:flex;align-items:flex-start;overflow-x:auto;padding:.6rem 0 .2rem}.jn .j{flex:1;min-width:84px;text-align:center;position:relative;font-size:.78rem;font-weight:600}.jn .j::before{content:"";position:absolute;top:26px;left:-50%;width:100%;height:4px;background:var(--line);z-index:0;transition:background .6s}.jn .j:first-child::before{display:none}.jn .j.lit::before{background:var(--good)}
+.rg2{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;margin:0 auto .3rem;display:grid;place-items:center;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--line) 0);transition:all .6s}.rg2 span{width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 .78rem var(--mono)}.j.full .rg2{box-shadow:0 0 0 4px var(--good-soft)}
+.lvlup{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:75;background:var(--ink);color:var(--bg);padding:1rem 1.8rem;border-radius:18px;font:700 1.5rem var(--display);text-align:center;animation:lvu 2.4s both;pointer-events:none}.lvlup small{display:block;font:600 .8rem var(--body);opacity:.8;letter-spacing:.1em;text-transform:uppercase}
+@keyframes lvu{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}20%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+#bigbtn{display:inline-block}@media (max-width:640px){#bigbtn{display:none}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -636,6 +675,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     </section>
 
     
+    <section class="slide" data-s="1" aria-label="Building a clean page">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>From messy page to clean page</h2><p class="lead">Watch five settings turn a messy page into a proper assignment page.</p></div>
+        <div class="card sc-card" id="sc-fmt"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
     <section class="slide" data-s="1" aria-label="Word or Google Docs">
       <div class="wrap">
         <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>Word or Google Docs?</h2><p class="lead">Both can do everything in this lecture. Learn the idea once, then use either tool.</p></div>
@@ -680,6 +726,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 
     
+    <section class="slide" data-s="1" aria-label="Page before and after">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>Same words, two pages</h2><p class="lead">Drag the handle. Same text, very different impression.</p></div>
+        <div class="cmpx" id="cx-pg"><div class="layer after"><h4>Page 1</h4><p style="font:15px/1.5 Georgia,'Times New Roman',serif;text-align:justify;margin:0">Photosynthesis is how green plants make food using sunlight and water. It happens mainly in the leaves, inside tiny structures called chloroplasts.</p><p class="hint">Times New Roman 12 pt, 1.5 spacing, 1-inch margins, justified.</p></div><div class="layer before"><h4>Page 1</h4><p style="font:22px/2.4 Papyrus,fantasy;text-align:center;margin:0">Photosynthesis is how green plants make food using sunlight and water.</p><p class="hint">Odd font, huge text, wide spacing, centred, no margins.</p></div><span class="tg b">Before</span><span class="tg a">After</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+      </div>
+    </section>
+
     <section class="slide" data-s="1" aria-label="Assignment settings">
       <div class="wrap">
         <div class="sh"><p class="kicker">Part 1 · Basics and formatting</p><h2>Set up an assignment page</h2><p class="lead">This page is a mess. Change the settings until every check turns green.</p></div>
@@ -738,6 +791,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </section>
 
+    <section class="slide" data-s="2" aria-label="How headings become a map">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Headings, tables, images</p><h2>How headings become a map</h2><p class="lead">Real heading styles unlock the Navigation Pane and the contents page.</p></div>
+        <div class="card sc-card" id="sc-hd"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
     <section class="slide" data-s="2" aria-label="Headings and styles">
       <div class="wrap">
         <div class="sh"><p class="kicker">Part 2 · Structure</p><h2>Headings and styles</h2><p class="lead">Styles tell Word what each line is. Real headings build a navigation pane and, later, an automatic table of contents. Give every line its style, then check.</p></div>
@@ -765,6 +825,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </section>
     <!-- styles -->
+    <section class="slide" data-s="2" aria-label="Headings before and after">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 2 · Headings, tables, images</p><h2>Fake headings or real headings?</h2><p class="lead">They look similar. Only one of them works with the Navigation Pane.</p></div>
+        <div class="cmpx" id="cx-hd"><div class="layer after"><h4>Real headings (Heading 1)</h4><p style="font:700 21px var(--display);color:var(--part,var(--accent));margin:0">Introduction</p><p style="margin:0">Acids and bases are everywhere.</p><p style="font:700 21px var(--display);color:var(--part,var(--accent));margin:0">Method</p><p style="margin:0">We tested five liquids.</p><p class="hint">Navigation Pane lists every heading. The contents page builds itself.</p></div><div class="layer before"><h4>Fake headings (bold text)</h4><p style="font-weight:700;margin:0">Introduction</p><p style="margin:0">Acids and bases are everywhere.</p><p style="font-weight:700;margin:0">Method</p><p style="margin:0">We tested five liquids.</p><p class="hint">Navigation Pane: empty. No automatic contents page.</p></div><span class="tg b">Before</span><span class="tg a">After</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+      </div>
+    </section>
+
     <section class="slide" data-s="2" aria-label="Bullets and numbering">
       <div class="wrap">
         <div class="sh"><p class="kicker">Part 2 · Lists</p><h2>Bullets or numbers?</h2><p class="lead">Use numbers when order matters. Use bullets when it does not. Use plain paragraphs when you are explaining. Try the list tool, then sort the examples.</p></div>
@@ -826,6 +893,13 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
     <!-- layout -->
+    <section class="slide" data-s="3" aria-label="Building the assignment">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 3 · Assignment toolkit</p><h2>Building the assignment</h2><p class="lead">See the pages of a complete assignment arrive in order.</p></div>
+        <div class="card sc-card" id="sc-pg"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
     <section class="slide" data-s="3" aria-label="Cover page designer">
       <div class="wrap">
         <div class="sh"><p class="kicker">Part 3 · The assignment</p><h2>Design the cover page</h2><p class="lead">Teachers see the cover first. Fill in all six details and watch the page build. In Word, use Insert, then Cover Page.</p></div>
@@ -886,6 +960,13 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
       </div>
     </section>
 
+    <section class="slide" data-s="4" aria-label="Why a PDF looks the same">
+      <div class="wrap">
+        <div class="sh"><p class="kicker">Part 4 · Export and submit</p><h2>Why a PDF looks the same everywhere</h2><p class="lead">The same document can look different on different computers. A PDF cannot.</p></div>
+        <div class="card sc-card" id="sc-pdf"><div class="stg"></div><p class="capline cap" aria-live="polite"></p><div class="sdots"></div><div class="row" style="justify-content:center"><button class="btn" data-sc="back">Back</button><button class="btn primary" data-sc="next">Next</button><button class="btn" data-sc="replay">Replay</button></div></div>
+      </div>
+    </section>
+
     <section class="slide" data-s="4" aria-label="Save as PDF">
       <div class="wrap">
         <div class="sh"><p class="kicker">Part 4 · Submitting</p><h2>Export to PDF</h2><p class="lead">A .docx can look different on another device if fonts are missing. A PDF looks identical everywhere. Export your file, then compare how the teacher sees each version.</p></div>
@@ -933,6 +1014,7 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
           <div class="row" style="justify-content:space-between"><div><div class="lvl" id="bd-lvl"></div><div class="hint" id="bd-next"></div></div><div class="stat"><b id="bd-xp">0</b><small id="bd-of">XP</small></div></div>
           <div class="meter"><i id="bd-m"></i></div>
         </div>
+        <div class="card"><h3>Your journey</h3><div class="jn" id="jn"></div></div>
         <div class="grid3" id="bd-g"></div>
         <div class="row"><button class="btn" id="bd-reset">Reset all progress</button></div>
       </div>
@@ -962,6 +1044,7 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
   <nav class="nav" aria-label="Slide navigation">
     <button class="arrow" id="prev" aria-label="Previous slide"><i data-ic="back"></i></button>
     <div class="chips" id="chips"></div>
+    <button class="notesbtn" id="bigbtn" aria-pressed="false">Big text</button>
     <button class="notesbtn" id="notesbtn" aria-expanded="false" aria-controls="notes">Teacher notes</button>
     <span class="count" id="count">1 / 21</span>
     <button class="arrow" id="next" aria-label="Next slide"><i data-ic="fwd"></i></button>
@@ -1339,12 +1422,64 @@ function mcq(root,items,need,onPass,doneText){
 })();
 /* ---------- TEACHER NOTES ---------- */
 (function(){
-  var N={"Title": [2, "Ask what he has written in Word or Docs before. Preview the goal: a complete, submittable assignment."], "Roadmap": [2, "Four parts: basics, headings and tables, the assignment toolkit, export. Stress write first, format second."], "Word or Google Docs": [4, "Show both on his laptop. Explain that the ideas are identical, only menu names differ."], "Word ribbon": [5, "Open real Word beside the slideshow and point at each tab."], "Save As dialog": [4, "Teach Ctrl+S and F12. Practise the naming pattern Subject-Topic-Name-Version."], "Assignment settings": [5, "Do the same settings in real Word: A4, 1-inch margins, 12 pt, 1.15 or 1.5 spacing."], "Formatting lab": [8, "He formats a short paragraph about himself. Check alignment and spacing together."], "Use the tools not the spacebar": [4, "Ask him to explain why each fake method breaks. Show it happening in real Word."], "Spell check and proofreading": [5, "Spell check misses real words. Teach reading aloud and reading on paper."], "Headings and styles": [7, "Show the Navigation Pane after he applies styles. This enables the contents page later."], "Styles and Navigation Pane": [6, "Change a style once and watch every heading update. Drag sections in the real Navigation Pane."], "Bullets and numbering": [4, "Bullets for unordered points, numbers for steps. Tab for sub-points."], "Table builder": [7, "Insert a table, shade the header row and add a caption."], "Pictures and layout": [7, "Use In Line with Text, resize from a corner, add a caption and alt text."], "Page numbers and header": [5, "Insert page numbers and use Different First Page so the cover stays clean."], "Page layout": [4, "A4, margins, page break and landscape for one wide table."], "Cover page designer": [6, "Keep it simple. Title, name, roll, department, course, date."], "Table of contents": [6, "It only works with real heading styles. Practise Update Field after editing."], "Citations and references": [8, "Cite the real source, never the AI. Add a source in Word using References, then Insert Citation."], "Assignment structure": [5, "Introduction, method, results, discussion, conclusion, references."], "Save as PDF": [4, "Export, then open the PDF and check every page. Keep the .docx too."], "Submission checklist": [4, "Run the checklist before every submission."], "Lecture 03 quiz": [6, "Let him answer alone and review wrong answers in real Word."], "Boss level": [6, "No hints unless he is stuck for a minute."], "Badges and XP": [2, "Check missing badges and revisit those slides."], "Wrap-up": [4, "Ask him to teach back one skill. Assign the homework."]};
+  var N={"Building a clean page": [3, "Replay it and ask him to name each setting before the caption appears."], "How headings become a map": [3, "Pause on step 3 and show the real Navigation Pane in Word."], "Building the assignment": [3, "Ask him which page he would write last, and why."], "Why a PDF looks the same": [3, "Ask what could go wrong if he sent the .docx to a teacher with different fonts."], "Page before and after": [3, "Drag slowly and ask him to list the five differences."], "Headings before and after": [3, "Ask why only the right side works with the Navigation Pane."],"Title": [2, "Ask what he has written in Word or Docs before. Preview the goal: a complete, submittable assignment."], "Roadmap": [2, "Four parts: basics, headings and tables, the assignment toolkit, export. Stress write first, format second."], "Word or Google Docs": [4, "Show both on his laptop. Explain that the ideas are identical, only menu names differ."], "Word ribbon": [5, "Open real Word beside the slideshow and point at each tab."], "Save As dialog": [4, "Teach Ctrl+S and F12. Practise the naming pattern Subject-Topic-Name-Version."], "Assignment settings": [5, "Do the same settings in real Word: A4, 1-inch margins, 12 pt, 1.15 or 1.5 spacing."], "Formatting lab": [8, "He formats a short paragraph about himself. Check alignment and spacing together."], "Use the tools not the spacebar": [4, "Ask him to explain why each fake method breaks. Show it happening in real Word."], "Spell check and proofreading": [5, "Spell check misses real words. Teach reading aloud and reading on paper."], "Headings and styles": [7, "Show the Navigation Pane after he applies styles. This enables the contents page later."], "Styles and Navigation Pane": [6, "Change a style once and watch every heading update. Drag sections in the real Navigation Pane."], "Bullets and numbering": [4, "Bullets for unordered points, numbers for steps. Tab for sub-points."], "Table builder": [7, "Insert a table, shade the header row and add a caption."], "Pictures and layout": [7, "Use In Line with Text, resize from a corner, add a caption and alt text."], "Page numbers and header": [5, "Insert page numbers and use Different First Page so the cover stays clean."], "Page layout": [4, "A4, margins, page break and landscape for one wide table."], "Cover page designer": [6, "Keep it simple. Title, name, roll, department, course, date."], "Table of contents": [6, "It only works with real heading styles. Practise Update Field after editing."], "Citations and references": [8, "Cite the real source, never the AI. Add a source in Word using References, then Insert Citation."], "Assignment structure": [5, "Introduction, method, results, discussion, conclusion, references."], "Save as PDF": [4, "Export, then open the PDF and check every page. Keep the .docx too."], "Submission checklist": [4, "Run the checklist before every submission."], "Lecture 03 quiz": [6, "Let him answer alone and review wrong answers in real Word."], "Boss level": [6, "No hints unless he is stuck for a minute."], "Badges and XP": [2, "Check missing badges and revisit those slides."], "Wrap-up": [4, "Ask him to teach back one skill. Assign the homework."]};
   var np=qs('#notes'),nb=qs('#notesbtn');
   function draw(){var lab=slides[cur].getAttribute('aria-label'),n=N[lab];np.innerHTML='<div class="row" style="justify-content:space-between"><b>'+esc(lab)+'</b><span class="chip">'+(n?n[0]:5)+' min</span></div><p style="margin-top:.45rem">'+esc(n?n[1]:'Let him try it himself while you watch.')+'</p><p class="hint" style="margin-top:.45rem">Teacher notes. Tap the button again to hide.</p>'}
   nb.addEventListener('click',function(){np.hidden=!np.hidden;nb.setAttribute('aria-expanded',!np.hidden);if(!np.hidden)draw()});
   document.addEventListener('slidechange',function(){if(!np.hidden)draw()});
 })();
+
+
+/* ---------- UPGRADE: FX, SCENES, SLIDERS, JOURNEY ---------- */
+var PART_C={1:'#0A7A74',2:'#2563EB',3:'#C2570C',4:'#7C3AED',5:'#1B8A4B'};
+document.addEventListener('slidechange',function(){var sn=+slides[cur].getAttribute('data-s'),c=PART_C[sn],r=document.documentElement;if(c)r.style.setProperty('--part',c);else r.style.removeProperty('--part')});
+var fxc=document.createElement('canvas');fxc.setAttribute('aria-hidden','true');fxc.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70';document.body.appendChild(fxc);
+function confetti(n){if(reduce)return;var w=fxc.width=innerWidth,h=fxc.height=innerHeight,g=fxc.getContext('2d'),P=[],cols=['#0A7A74','#E8837A','#F2B84B','#7FBF5A','#4FA3D9','#9B7BD8','#B85C0C'];for(var i=0;i<n;i++)P.push({x:w/2+(Math.random()-.5)*w*.25,y:h*.7,vx:(Math.random()-.5)*11,vy:-7-Math.random()*9,r:3+Math.random()*4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4});var t0=performance.now();(function f(t){g.clearRect(0,0,w,h);P.forEach(function(p){p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore()});if(t-t0<1900)requestAnimationFrame(f);else g.clearRect(0,0,w,h)})(t0)}
+var LVN=[[0,'Rookie'],[60,'Learner'],[130,'Skilled'],[220,'Pro'],[300,'Master']];
+function lvIdx(x){var l=0;LVN.forEach(function(a,i){if(x>=a[0])l=i});return l}
+var lastX=BCS.xp,lastL=lvIdx(BCS.xp);
+document.addEventListener('xp',function(){if(BCS.xp>lastX){confetti(BCS.xp-lastX>=20?130:70);var l=lvIdx(BCS.xp);if(l>lastL){var d=document.createElement('div');d.className='lvlup';d.innerHTML='<small>Level up</small>Level '+(l+1)+': '+LVN[l][1];document.body.appendChild(d);setTimeout(function(){d.remove()},2500)}lastL=l}else if(BCS.xp<lastX){lastL=lvIdx(BCS.xp)}lastX=BCS.xp});
+(function(){var b=qs('#bigbtn'),on=false;if(!b)return;b.addEventListener('click',function(){on=!on;document.documentElement.style.fontSize=on?'118%':'';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)})})();
+function scene(id,steps){var root=qs('#'+id),stg=qs('.stg',root),cap=qs('.cap',root),dots=qs('.sdots',root),sl=root.closest('.slide'),k=-1,tm=null;
+  dots.innerHTML=steps.map(function(){return '<i></i>'}).join('');
+  function show(n){k=Math.max(0,Math.min(steps.length-1,n));var c=steps[k][0];cap.textContent=typeof c==='function'?c(stg):c;if(steps[k][1])steps[k][1](stg,k);qsa('i',dots).forEach(function(d,i){d.classList.toggle('on',i<=k)});cap.classList.remove('pop');void cap.offsetWidth;cap.classList.add('pop')}
+  function stop(){clearTimeout(tm);tm=null}
+  function auto(){stop();if(reduce)return;tm=setTimeout(function(){if(k<steps.length-1){show(k+1);auto()}},2700)}
+  function start(){show(0);auto()}
+  qs('[data-sc="next"]',root).addEventListener('click',function(){stop();show(k+1)});
+  qs('[data-sc="back"]',root).addEventListener('click',function(){stop();show(k-1)});
+  qs('[data-sc="replay"]',root).addEventListener('click',start);
+  document.addEventListener('slidechange',function(){if(slides[cur]===sl)start();else stop()});
+  show(0)}
+function routeScene(id,nodes,route,caps,hook){var stg=qs('.stg',qs('#'+id)),n=nodes.length;
+  stg.innerHTML='<div class="rl"><div class="rline"></div>'+nodes.map(function(nd,i){return '<div class="rn" style="left:'+(12+i*76/(n-1))+'%">'+ic(nd[1])+'<span>'+nd[0]+'</span>'+(nd[2]||'')+'</div>'}).join('')+'<div class="rp"></div></div>';
+  scene(id,caps.map(function(c,k){return [c,function(s){qs('.rp',s).style.left=(12+route[k]*76/(n-1))+'%';qsa('.rn',s).forEach(function(e,i){e.classList.toggle('on',i===route[k])});if(hook)hook(s,k)}]}))}
+qsa('.cmpx').forEach(function(c){var i=qs('input',c);i.addEventListener('input',function(){c.style.setProperty('--pos',i.value+'%')})});
+function journey(map){var box=qs('#jn');if(!box)return;
+  function draw(){var prev=true;box.innerHTML=map.map(function(m){var d=m[3].filter(function(x){return BCS.done[x]}).length,p=Math.round(d/m[3].length*100),full=d===m[3].length,h='<div class="j'+(prev&&d>0?' lit':'')+(full?' full':'')+'"><div class="rg2" style="--p:'+p+'"><span>'+(full?'&#10003;':d+'/'+m[3].length)+'</span></div>'+esc(m[1])+'<br><span class="hint">'+esc(m[2])+'</span></div>';prev=full;return h}).join('');
+    map.forEach(function(m){var b=qs('.chips button[data-s="'+m[0]+'"]');if(b)b.classList.toggle('fin',m[3].every(function(x){return BCS.done[x]}))})}
+  document.addEventListener('xp',draw);draw()}
+
+
+/* ---------- L3 SCENES ---------- */
+(function(){
+  qs('#sc-fmt .stg').innerHTML='<div class="paper pa" id="fm-p"><p class="t">Photosynthesis is the process by which green plants make food using sunlight, water and carbon dioxide. It happens mainly in the leaves, inside tiny structures called chloroplasts.</p></div>';
+  function f(k){qs('#fm-p').className='paper pa'+[1,2,3,4].filter(function(i){return k>=i}).map(function(i){return ' f'+i}).join('')}
+  scene('sc-fmt',[['A messy page: odd font, huge text, wide spacing, tiny margins, centred.',function(){f(0)}],['Fix the font and size: Times New Roman or Calibri, 12 pt.',function(){f(1)}],['Set the line spacing to 1.5.',function(){f(2)}],['Set normal margins of 1 inch.',function(){f(3)}],['Align left or justify. Now it looks like a real assignment.',function(){f(4)}]]);
+  qs('#sc-hd .stg').innerHTML='<div class="hd" id="hd-x"><div class="ds"><div class="l">Introduction</div><div class="l">Method</div><div class="l">Results</div><div class="x tb"></div><div class="x pc"></div><div class="l">Conclusion</div></div><div class="pane"><b>Navigation</b><div>Introduction</div><div>Method</div><div>Results</div><div>Conclusion</div></div></div>';
+  function h(k){qs('#hd-x').className='hd'+[1,2,3,4].filter(function(i){return k>=i}).map(function(i){return ' s'+i}).join('')}
+  scene('sc-hd',[['These lines are only bold text. Word cannot tell they are headings.',function(){h(0)}],['Apply Heading styles. Now they are real headings.',function(){h(1)}],['The Navigation Pane appears, and a contents page can be built from it.',function(){h(2)}],['Add a table with a caption under Results.',function(){h(3)}],['Add a picture. The headings keep everything organised.',function(){h(4)}]]);
+  var PG=[['Cover',0],['Contents',1],['Introduction',2],['Method, Results',2],['References',3]];
+  qs('#sc-pg .stg').innerHTML='<div class="pgs" id="pg-x">'+PG.map(function(p,i){return '<div class="paper mpg"><b>'+p[0]+'</b><i></i><i></i><i></i><i></i>'+(i?'<span class="pn">'+(i)+'</span>':'')+'</div>'}).join('')+'</div>';
+  function pgs(n,nums){qsa('#pg-x .mpg').forEach(function(e,i){e.classList.toggle('in',i<n)});qs('#pg-x').classList.toggle('nums',!!nums)}
+  scene('sc-pg',[['Start with a cover page: title, name, roll, course and date.',function(){pgs(1)}],['Add a table of contents. It builds itself from your headings.',function(){pgs(2)}],['Write the body: introduction, method, results, discussion.',function(){pgs(4)}],['End with References: every source you cited.',function(){pgs(5)}],['Turn on page numbers. The cover page stays clean.',function(){pgs(5,1)}],['Your assignment is complete and ready to export.',function(){pgs(5,1)}]]);
+  var dv=function(n,c){return '<div class="dv '+c+'"><div class="paper"><i></i><i></i><i></i><i></i><i></i></div>'+n+'<span class="tk">&#10003; same</span></div>'};
+  qs('#sc-pdf .stg').innerHTML='<div class="fl3"><span id="fx1">.docx</span><span id="fx2">.pdf</span></div><div class="dvs" id="dv-x">'+dv('Phone','d1')+dv('Old PC','d2')+dv('Your laptop','d3')+'</div>';
+  function d(k){qs('#dv-x').className='dvs'+(k===1?' shift':'')+(k>=3?' pdf':'');qs('#fx1').classList.toggle('on',k<2);qs('#fx2').classList.toggle('on',k>=2)}
+  scene('sc-pdf',[['Your .docx file opens fine on your own laptop.',function(){d(0)}],['On another phone or an older PC, fonts and layout can shift.',function(){d(1)}],['Export to PDF: File, Save As, choose PDF.',function(){d(2)}],['The PDF looks identical on every device. Check it, then submit.',function(){d(3)}]]);
+})();
+journey([[1,'Part 1','Basics',['compare','ribbon','saveas','settings','format','rightway','spell']],[2,'Part 2','Headings and tables',['headings','styles','lists','table','picture','pagenum','layout']],[3,'Part 3','Toolkit',['cover','toc','cite','structure']],[4,'Part 4','Export',['pdf','checklist']],[5,'Final','Quiz and boss',['quiz','boss']]]);
+
 
 setCur(0);
 })();
