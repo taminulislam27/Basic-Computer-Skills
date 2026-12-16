@@ -1,9 +1,67 @@
 # Basic Computer Skills
 
-A hands-on beginner course that takes an HSC science student from zero to confident everyday computer use for college assignments and a future career. Typing speed is built in from the first day.
+A hands-on beginner course that takes an HSC science student from zero to confident everyday computer use — for college assignments now, and a future career later. Typing speed is built in from the first day.
 
 **Instructor:** Taminul Islam
 **Department:** Dept. of CSE, University of Barishal
+
+> **Start learning now:** [**Course homepage → taminulislam27.github.io/Basic-Computer-Skills**](https://taminulislam27.github.io/Basic-Computer-Skills/)
+> No installation needed — just open the link in a browser and pick Lecture 00.
+
+---
+
+## New here? Start in 4 steps
+
+1. **Open the [course homepage](https://taminulislam27.github.io/Basic-Computer-Skills/)** and click **Lecture 00**. Every lecture opens full-screen in your browser.
+2. **You do it, not just watch.** Every slide asks you to click, type or try something — and you earn **XP** for each activity you finish. Finish the quiz and the "boss level" to prove you've got it.
+3. **About an hour a day.** Work through one lecture part at a time, use the arrow keys / buttons / swipe to move between slides, and finish the practice task on your own laptop.
+4. **Type 15 minutes every day** (see the [typing module](#typing-module)) — accuracy first, speed follows. Tick off the wrap-up checklist at the end of each lecture, then move to the next one.
+
+Already know some of it? Take the lecture quiz first — anything you can already do, you can skip.
+
+---
+
+## Your learning journey — 16 lectures, step by step
+
+Work in order: each lecture builds on the ones before it.
+
+### Phase 1 — Foundations: meet the computer and get online
+
+| Step | Lecture | You'll learn to… | Status |
+| --- | --- | --- | --- |
+| 1 | [Lecture 00 — Basic Computer](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-00-basic-computer.html) | Understand hardware vs software, use the Windows desktop, manage files, master essential shortcuts, search smart and write email | **Ready** |
+| 2 | [Lecture 01 — Safe Browsing, Word & Cloud](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-01-safe-browsing.html) | Create strong passwords with 2FA, spot scams, format a proper Word assignment and keep files in the cloud | **Ready** |
+| 3 | [Lecture 02 — Internet & Communication](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-02-internet-and-communication.html) | Use tabs, bookmarks and safe downloads, search like a pro, write professional email and join online classes | **Ready** |
+
+### Phase 2 — Create work that impresses
+
+| Step | Lecture | You'll learn to… | Status |
+| --- | --- | --- | --- |
+| 4 | [Lecture 03 — Word Processing](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-03-word-processing.html) | Build a complete assignment: cover page, headings, tables, pictures, page numbers, citations and PDF export | **Ready** |
+| 5 | [Lecture 04 — Presentations](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-04-presentations.html) | Plan, design and deliver a clear talk in PowerPoint or Google Slides — strong titles, clean slides, calmer presenting | **Ready** |
+| 6 | Lecture 05 — Working with PDFs | Read, highlight, merge and split PDFs with Adobe Reader or your browser | Coming soon |
+| 7 | Lecture 06 — Spreadsheets Essentials | Use cells, SUM and AVERAGE formulas, simple charts and sorting in Excel or Google Sheets | Coming soon |
+
+### Phase 3 — Stay organised, safe and modern
+
+| Step | Lecture | You'll learn to… | Status |
+| --- | --- | --- | --- |
+| 8 | Lecture 07 — Cloud Storage & Files | Store, organise, share and back up files from any device | Coming soon |
+| 9 | Lecture 08 — Online Safety & Security | Strong passwords, spotting phishing, updates, backups and privacy habits | Coming soon |
+| 10 | Lecture 09 — Note-Taking Apps | Keep tidy, findable notes in OneNote, Notion or Google Keep | Coming soon |
+| 11 | Lecture 10 — References & Citations | Collect sources and cite them properly with Zotero (free) or Word's built-in tool | Coming soon |
+| 12 | Lecture 11 — Calendar & Reminders | Track every deadline with Google Calendar and never miss a submission | Coming soon |
+
+### Phase 4 — Learn smarter and launch your future
+
+| Step | Lecture | You'll learn to… | Status |
+| --- | --- | --- | --- |
+| 13 | Lecture 12 — Learning Platforms | Get the most from Google Classroom, Moodle and YouTube tutorials | Coming soon |
+| 14 | Lecture 13 — CV & LinkedIn | Write a clean one-page CV and build a professional LinkedIn profile | Coming soon |
+| 15 | Lecture 14 — Responsible AI Use | Use AI assistants to understand topics — then check the facts and cite real sources | Coming soon |
+| 16 | Lecture 15 — Basic Troubleshooting | Restart, check cables, close heavy apps and check free disk space when things go wrong | Coming soon |
+
+> Lectures 05–15 are being prepared and will appear on the [homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) as they are finished — the greyed-out cards there show exactly what is coming next.
 
 ---
 
@@ -13,6 +71,7 @@ A hands-on beginner course that takes an HSC science student from zero to confid
 | --- | --- |
 | Student | HSC student, science group, complete beginner |
 | Format | In person, one-to-one, hands-on on the student's own laptop |
+| Learn online | [Course homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) — Lectures 00–04 ready now, 05–15 coming soon |
 | Duration | 24 sessions over 4 weeks (6 days a week, 1 rest day) |
 | Session length | 1 hour per day |
 | Platform | Windows |
@@ -24,7 +83,7 @@ If the student falls behind, repeat a session and stretch the course to 5 weeks.
 
 ---
 
-## Daily session routine
+## How each session works
 
 Every session follows the same 60-minute shape.
 
@@ -40,7 +99,9 @@ Every session follows the same 60-minute shape.
 
 ---
 
-## Roadmap
+## The full 24-session roadmap behind the lectures
+
+The interactive lectures group these sessions for teaching: Lectures 00–01 cover Weeks 1–2 session by session, while Lectures 02–04 are topic decks that revisit and deepen parts of the plan.
 
 ### Week 1: Foundations, typing, internet, email (sessions 1-6)
 
@@ -121,8 +182,9 @@ Typing runs through the whole course: a 10-minute warm-up each session plus 15 m
 
 | Material | Description |
 | --- | --- |
-| Teaching plan document | Full plan with the schedule, session tables, typing module, challenges, progress tracker and master skills checklist |
-| Week 1 interactive slideshow | HTML slideshow with simulations for sessions 1-6 (hardware diagram, typing test, desktop tour, File Explorer, shortcut trainer, search builder, email practice), a 7-question quiz and a skills checklist |
+| [Course homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) | Start here online — links to every ready lecture, with coming-soon cards for the rest |
+| Interactive lectures | Lectures 00–04 are live on the homepage (inline simulations, quizzes, boss levels, XP and badges, teacher notes); Lectures 05–15 are in preparation |
+| This teaching plan | The schedule, session tables, typing module, challenges, progress tracker and master skills checklist below |
 
 ---
 
@@ -143,3 +205,11 @@ Typing runs through the whole course: a 10-minute warm-up each session plus 15 m
 - After each session, ask him to explain one thing back in his own words.
 - Keep a notebook of his questions; they show what to revisit.
 - After the course: 15 minutes of typing a day and a monthly check-in for 3 months.
+
+---
+
+## For the instructor: updating the website
+
+- The site is plain static HTML on GitHub Pages — **pushing to `main` publishes automatically**. To preview locally, open `index.html` or run `python -m http.server` in the repo root.
+- Adding a lecture: copy `lectures/lecture-04-presentations.html` as the template → save as `lectures/lecture-NN-<slug>.html` with fresh storage keys (`l5-xp`, `l5-wrap`, …) → flip its coming-soon card in `index.html` into a live link → push.
+- Keep every link relative (`lectures/…`, `../index.html`) so the site works by double-click, on GitHub Pages and on any future host. See `AGENTS.md` for the deck anatomy and wiring checklist.
