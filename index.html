@@ -84,6 +84,60 @@ footer{border-top:1px solid var(--line);padding:1.1rem max(16px,env(safe-area-in
 }
 @media (max-width:400px){.brand small{display:none}}
 @media (pointer:coarse){a.chip{min-height:44px}}
+
+/* === ANIMATED CURSOR (decorative demo + follower; desktop fine-pointer only) === */
+.cursor-demo{position:fixed;left:0;top:0;z-index:80;pointer-events:none;opacity:0;will-change:transform}
+.cursor-arrow{display:block;width:24px;height:24px;transition:transform .15s ease}
+.cursor-arrow path{fill:#fff;stroke:#111;stroke-width:1.5;stroke-linejoin:round}
+.cursor-demo{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.cursor-ring{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--accent);border-radius:50%;opacity:0;transform:scale(.6);transition:transform .25s ease,opacity .25s ease}
+.cursor-demo.following .cursor-ring{opacity:.85}
+.cursor-demo.hot .cursor-ring{transform:scale(1.35)}
+.cursor-demo.press .cursor-arrow{transform:scale(.8)}
+.cursor-rip{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid var(--accent);border-radius:50%;opacity:0}
+.cursor-rip.p{animation:currip .55s ease-out}
+@keyframes currip{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(3.2)}}
+@media (pointer:coarse){.cursor-demo{display:none!important}}
+@media (max-width:640px){#available .lec:first-child .start{animation:curpulse 1.8s ease-in-out infinite}}
+@keyframes curpulse{0%,100%{opacity:1}50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.cursor-demo{display:none!important}#available .lec:first-child .start{animation:none!important}}
+
+/* === CONTACT WIDGET (shared across all pages - keep in sync) === */
+.cw{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;font-family:var(--body)}
+.cw-panel{width:min(360px,calc(100vw - 2rem));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:1rem 1.1rem;box-shadow:0 18px 50px rgba(0,0,0,.35);max-height:calc(100dvh - 140px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(12px) scale(.96);transform-origin:bottom right;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s .22s}
+.cw-panel.show{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s 0s}
+.cw-head{display:flex;align-items:flex-start;gap:.8rem}
+.cw-headtxt{flex:1;min-width:0}
+.cw-title{font:700 1.05rem/1.2 var(--display);margin:0}
+.cw-sub{margin:.25rem 0 0;font-size:.85rem;color:var(--muted)}
+.cw-close{flex:none;width:44px;height:44px;margin:-.4rem -.4rem 0 0;display:grid;place-items:center;background:none;border:0;border-radius:10px;color:var(--muted);cursor:pointer}
+.cw-close:hover{color:var(--ink)}
+.cw-rows{margin-top:.9rem;border:1px solid var(--line);border-radius:16px;background:var(--surface2);overflow:hidden}
+.cw-row{display:flex;align-items:center;gap:.8rem;padding:.7rem .8rem;text-decoration:none;color:var(--ink)}
+.cw-row+.cw-row{border-top:1px solid var(--line)}
+.cw-row:hover{background:var(--surface)}
+.cw-row:focus-visible,.cw-toggle:focus-visible,.cw-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cw-icobg{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.cw-icobg.wa{background:var(--good-soft);color:var(--good)}
+.cw-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cw-rowtxt{flex:1;min-width:0}
+.cw-rowtitle{display:block;font-weight:600;font-size:.95rem}
+.cw-rowsub{display:block;font-size:.82rem;color:var(--muted);margin-top:.1rem}
+.cw-arrow{flex:none;color:var(--accent)}
+.cw-row.wa .cw-arrow{color:var(--good)}
+.cw-foot{margin:.8rem 0 0;text-align:center;font-size:.75rem;color:var(--muted)}
+.cw-copy{margin-top:.35rem;background:none;border:0;color:var(--accent);font:600 .8rem var(--body);cursor:pointer;padding:.35rem .55rem;border-radius:8px}
+.cw-toggle{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .2s ease}
+.cw-toggle:hover{transform:scale(1.05)}
+.cw-toggle:active{transform:scale(.98)}
+.cw-tico{grid-area:1/1;display:grid;place-items:center;transition:opacity .16s ease,transform .16s ease}
+.cw-tico.tico-xico{opacity:0;transform:rotate(-60deg) scale(.7)}
+.cw.open .tico-chat{opacity:0;transform:rotate(60deg) scale(.7)}
+.cw.open .tico-xico{opacity:1;transform:none}
+.cw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.cw-panel,.cw-tico,.cw-toggle{transition:none!important}}
+@media print{.cw{display:none!important}}
+.cw{z-index:90}
 </style>
 </head>
 <body>
@@ -100,9 +154,9 @@ footer{border-top:1px solid var(--line);padding:1.1rem max(16px,env(safe-area-in
     <h1>From zero to confident everyday computer use.</h1>
     <p class="lead">Interactive lectures (with XP to earn) for a complete beginner: the computer itself, typing, files, the internet, Word, presentations, PDFs, spreadsheets and cloud storage — with more coming soon. Pick a lecture below to start. Use the arrow keys, buttons, or swipe inside each lecture to move between slides.</p>
     <div class="row">
-      <a class="chip" href="#available"><span class="n">08</span> lectures ready</a>
+      <a class="chip" href="#available" data-cur="1"><span class="n">08</span> lectures ready</a>
       <a class="chip" href="#coming-soon"><span class="n">08</span> coming soon</a>
-      <span class="chip">Windows · Microsoft Office or Google apps</span>
+      <a class="chip" href="learning-path.html"><span class="n">&#8599;</span> Learning path</a>
     </div>
   </section>
 
@@ -114,7 +168,7 @@ footer{border-top:1px solid var(--line);padding:1.1rem max(16px,env(safe-area-in
     </div>
     <div class="grid">
 
-      <a class="lec" href="lectures/lecture-00-basic-computer.html">
+      <a class="lec" href="lectures/lecture-00-basic-computer.html" data-cur="2">
         <span class="top"><span class="num">Lecture 00</span><span class="tag">Ready</span></span>
         <h3>Basic Computer</h3>
         <p class="desc">Meet the computer: hardware vs software, typing and the Windows desktop, files and folders, shortcuts, smart searching and email.</p>
@@ -257,5 +311,102 @@ footer{border-top:1px solid var(--line);padding:1.1rem max(16px,env(safe-area-in
   </div>
 </footer>
 
+<div class="cursor-demo" id="cursorDemo" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-rip"></span><svg class="cursor-arrow" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z"/></svg></div>
+<script>
+(function(){
+  if(!window.matchMedia('(pointer:fine) and (min-width:761px)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var el=document.getElementById('cursorDemo');if(!el)return;
+  var targets=[].slice.call(document.querySelectorAll('[data-cur]')).sort(function(a,b){return a.getAttribute('data-cur')-b.getAttribute('data-cur')});
+  if(!targets.length)return;
+  var rip=el.querySelector('.cursor-rip');
+  function center(elm){var r=elm.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+  var x=innerWidth/2,y=innerHeight/3,tx=x,ty=y,following=false,raf=null,timers=[];
+  function paint(){el.style.transform='translate3d('+(x-2)+'px,'+(y-2)+'px,0)'}
+  function ripple(){rip.classList.remove('p');void rip.offsetWidth;rip.classList.add('p')}
+  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function stopDemo(){timers.forEach(clearTimeout);timers=[]}
+  function cancelDemo(){if(!following){stopDemo();el.style.opacity='0'}}
+  function tick(){x+=(tx-x)*.18;y+=(ty-y)*.18;paint();raf=requestAnimationFrame(tick)}
+  function onMove(e){tx=e.clientX;ty=e.clientY;var hot=e.target&&e.target.closest&&e.target.closest('a,button,[data-cur]');el.classList.toggle('hot',!!hot)}
+  function startFollow(){if(following)return;following=true;stopDemo();el.classList.add('following');el.style.transition='opacity .35s ease';el.style.opacity='1';document.addEventListener('pointermove',onMove,{passive:true});document.addEventListener('mousedown',function(){el.classList.add('press');ripple()},{passive:true});document.addEventListener('mouseup',function(){el.classList.remove('press')},{passive:true});document.addEventListener('mouseleave',function(){el.style.opacity='0'});document.addEventListener('mouseenter',function(){el.style.opacity='1'});tick()}
+  el.style.transform='translate3d('+(x-2)+'px,'+(y-2)+'px,0)';
+  later(function(){
+    var vis=targets.filter(function(elm){var c=center(elm);return c[0]>=0&&c[0]<=innerWidth&&c[1]>=0&&c[1]<=innerHeight});
+    if(!vis.length)return;
+    el.style.opacity='1';
+    var step=0;
+    function next(){
+      if(step>=vis.length){startFollow();return}
+      var c=center(vis[step++]);tx=c[0];ty=c[1];x=tx;y=ty;paint();later(ripple,860);later(next,1450);
+    }
+    next();
+  },600);
+  document.addEventListener('pointermove',function h(e){document.removeEventListener('pointermove',h);if(!following){tx=e.clientX;ty=e.clientY;x=tx;y=ty;startFollow()}},{passive:true});
+  document.addEventListener('keydown',cancelDemo);
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=null}else if(following&&!raf)tick()});
+  window.addEventListener('pagehide',function(){stopDemo();if(raf)cancelAnimationFrame(raf)});
+})();
+</script>
+<div class="cw" id="contactWidget" data-lecture="Course homepage" data-slide="Homepage">
+  <div class="cw-panel" id="contactPanel" role="dialog" aria-label="Stuck? Ask me">
+    <div class="cw-head">
+      <span class="cw-icobg"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+      <div class="cw-headtxt"><p class="cw-title">Stuck? Ask me!</p><p class="cw-sub">A doubt, a bug, or an idea — pick a channel.</p></div>
+      <button type="button" class="cw-close" id="contactClose" aria-label="Close widget"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="cw-rows">
+      <a class="cw-row" id="contactMail" href="mailto:taminulislam27@gmail.com">
+        <span class="cw-icobg"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span class="cw-rowtxt"><span class="cw-rowtitle">Email me</span><span class="cw-rowsub">Best for bug reports — screenshots welcome</span></span>
+        <span class="cw-arrow" aria-hidden="true"><svg class="cw-ic" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="cw-row wa" id="contactWa" href="https://wa.me/8801784870352" target="_blank" rel="noopener">
+        <span class="cw-icobg wa"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+        <span class="cw-rowtxt"><span class="cw-rowtitle">Chat on WhatsApp</span><span class="cw-rowsub">Quick doubts while you learn</span></span>
+        <span class="cw-arrow" aria-hidden="true"><svg class="cw-ic" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span><span class="cw-sr">(opens in a new tab)</span>
+      </a>
+    </div>
+    <p class="cw-foot">I usually reply within a day — feel free to say hello!<br><button type="button" class="cw-copy" id="contactCopy">Copy email address</button></p>
+  </div>
+  <button type="button" class="cw-toggle" id="contactToggle" aria-expanded="false" aria-controls="contactPanel" aria-label="Let's connect — ask for help"><span class="cw-tico tico-chat"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span class="cw-tico tico-xico x"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('contactWidget');if(!root)return;
+  var toggle=document.getElementById('contactToggle'),panel=document.getElementById('contactPanel'),closeBtn=document.getElementById('contactClose'),mail=document.getElementById('contactMail'),wa=document.getElementById('contactWa');
+  if(!toggle||!panel||!mail||!wa)return;
+  var EMAIL='taminulislam27@gmail.com',WA_NUM='8801784870352';
+  function context(){
+    var lec=root.getAttribute('data-lecture')||document.title;
+    var sl=null,act=document.querySelector('.slide.active');
+    if(act)sl=act.getAttribute('aria-label');
+    if(!sl)sl=root.getAttribute('data-slide')||document.title;
+    return {lec:lec,slide:sl};
+  }
+  function refresh(){
+    var c=context(),lbl=c.lec+(c.slide&&c.slide!==c.lec?' \u00b7 '+c.slide:'');
+    var subject='Basic Computer Skills help \u2014 '+lbl;
+    var body='Hi Taminul,\n\nLecture: '+c.lec+'\nSlide: '+c.slide+'\nPage: '+location.pathname.split('/').pop()+'\n\nMy doubt / what happened:\n\nWhat I tried:\n';
+    mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    var text='Hi Taminul, I\'m learning from Basic Computer Skills.\nLecture: '+c.lec+'\nSlide: '+c.slide+'\nMy doubt: ';
+    wa.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(text);
+  }
+  function open(){var np=document.getElementById('notes'),nb=document.getElementById('notesbtn');if(np&&!np.hidden){np.hidden=true;if(nb)nb.setAttribute('aria-expanded','false')}refresh();root.classList.add('open');panel.classList.add('show');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close widget');var f=panel.querySelector('a');if(f)f.focus({preventScroll:true})}
+  function close(){root.classList.remove('open');panel.classList.remove('show');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Let\'s connect \u2014 ask for help');toggle.focus()}
+  toggle.addEventListener('click',function(){if(root.classList.contains('open'))close();else open()});
+  var copyBtn=document.getElementById('contactCopy');
+  if(copyBtn)copyBtn.addEventListener('click',function(){
+    var done=function(){copyBtn.textContent='Copied!';setTimeout(function(){copyBtn.textContent='Copy email address'},1600)};
+    function fallback(){var ta=document.createElement('textarea');ta.value=EMAIL;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){copyBtn.textContent=EMAIL}ta.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(EMAIL).then(done,fallback);else fallback();
+  });
+  if(closeBtn)closeBtn.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
+  document.addEventListener('pointerdown',function(e){if(root.classList.contains('open')&&!root.contains(e.target))close()});
+  document.addEventListener('slidechange',function(){if(root.classList.contains('open'))refresh()});
+  refresh();
+})();
+</script>
 </body>
 </html>

@@ -794,6 +794,46 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .slide{flex:none;display:block!important;overflow:visible;page-break-after:always;border-bottom:1px solid var(--line)}
   body{background:#fff}
 }
+
+/* === CONTACT WIDGET (shared across all pages - keep in sync) === */
+.cw{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;font-family:var(--body)}
+.cw-panel{width:min(360px,calc(100vw - 2rem));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:1rem 1.1rem;box-shadow:0 18px 50px rgba(0,0,0,.35);max-height:calc(100dvh - 140px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(12px) scale(.96);transform-origin:bottom right;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s .22s}
+.cw-panel.show{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s 0s}
+.cw-head{display:flex;align-items:flex-start;gap:.8rem}
+.cw-headtxt{flex:1;min-width:0}
+.cw-title{font:700 1.05rem/1.2 var(--display);margin:0}
+.cw-sub{margin:.25rem 0 0;font-size:.85rem;color:var(--muted)}
+.cw-close{flex:none;width:44px;height:44px;margin:-.4rem -.4rem 0 0;display:grid;place-items:center;background:none;border:0;border-radius:10px;color:var(--muted);cursor:pointer}
+.cw-close:hover{color:var(--ink)}
+.cw-rows{margin-top:.9rem;border:1px solid var(--line);border-radius:16px;background:var(--surface2);overflow:hidden}
+.cw-row{display:flex;align-items:center;gap:.8rem;padding:.7rem .8rem;text-decoration:none;color:var(--ink)}
+.cw-row+.cw-row{border-top:1px solid var(--line)}
+.cw-row:hover{background:var(--surface)}
+.cw-row:focus-visible,.cw-toggle:focus-visible,.cw-close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cw-icobg{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.cw-icobg.wa{background:var(--good-soft);color:var(--good)}
+.cw-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cw-rowtxt{flex:1;min-width:0}
+.cw-rowtitle{display:block;font-weight:600;font-size:.95rem}
+.cw-rowsub{display:block;font-size:.82rem;color:var(--muted);margin-top:.1rem}
+.cw-arrow{flex:none;color:var(--accent)}
+.cw-row.wa .cw-arrow{color:var(--good)}
+.cw-foot{margin:.8rem 0 0;text-align:center;font-size:.75rem;color:var(--muted)}
+.cw-copy{margin-top:.35rem;background:none;border:0;color:var(--accent);font:600 .8rem var(--body);cursor:pointer;padding:.35rem .55rem;border-radius:8px}
+.cw-toggle{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .2s ease}
+.cw-toggle:hover{transform:scale(1.05)}
+.cw-toggle:active{transform:scale(.98)}
+.cw-tico{grid-area:1/1;display:grid;place-items:center;transition:opacity .16s ease,transform .16s ease}
+.cw-tico.tico-xico{opacity:0;transform:rotate(-60deg) scale(.7)}
+.cw.open .tico-chat{opacity:0;transform:rotate(60deg) scale(.7)}
+.cw.open .tico-xico{opacity:1;transform:none}
+.cw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.cw-panel,.cw-tico,.cw-toggle{transition:none!important}}
+@media print{.cw{display:none!important}}
+.cw{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media (max-width:560px){.cw{bottom:calc(122px + env(safe-area-inset-bottom,0px))}}
+@media (max-height:500px) and (orientation:landscape){.cw{bottom:calc(54px + env(safe-area-inset-bottom,0px))}}
+
 </style>
 
 <div class="app">
@@ -1218,6 +1258,29 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   </nav>
 </div>
 
+<div class="cw" id="contactWidget" data-lecture="Lecture 02 — Internet and Communication">
+  <div class="cw-panel" id="contactPanel" role="dialog" aria-label="Stuck? Ask me">
+    <div class="cw-head">
+      <span class="cw-icobg"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+      <div class="cw-headtxt"><p class="cw-title">Stuck? Ask me!</p><p class="cw-sub">A doubt, a bug, or an idea — pick a channel.</p></div>
+      <button type="button" class="cw-close" id="contactClose" aria-label="Close widget"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="cw-rows">
+      <a class="cw-row" id="contactMail" href="mailto:taminulislam27@gmail.com">
+        <span class="cw-icobg"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span class="cw-rowtxt"><span class="cw-rowtitle">Email me</span><span class="cw-rowsub">Best for bug reports — screenshots welcome</span></span>
+        <span class="cw-arrow" aria-hidden="true"><svg class="cw-ic" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="cw-row wa" id="contactWa" href="https://wa.me/8801784870352" target="_blank" rel="noopener">
+        <span class="cw-icobg wa"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+        <span class="cw-rowtxt"><span class="cw-rowtitle">Chat on WhatsApp</span><span class="cw-rowsub">Quick doubts while you learn</span></span>
+        <span class="cw-arrow" aria-hidden="true"><svg class="cw-ic" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span><span class="cw-sr">(opens in a new tab)</span>
+      </a>
+    </div>
+    <p class="cw-foot">I usually reply within a day — feel free to say hello!<br><button type="button" class="cw-copy" id="contactCopy">Copy email address</button></p>
+  </div>
+  <button type="button" class="cw-toggle" id="contactToggle" aria-expanded="false" aria-controls="contactPanel" aria-label="Let's connect — ask for help"><span class="cw-tico tico-chat"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span class="cw-tico tico-xico x"><svg class="cw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>
+</div>
 <script>
 (function(){
 "use strict";
@@ -1245,7 +1308,10 @@ var ICONS={
  check:'<path d="M5 12l5 5 9-10"/>',
  zip:'<path d="M6 3h8l5 5v13H6z"/><path d="M10 6h2M10 9h2M10 12h2"/><rect x="9" y="14" width="4" height="4" rx="1"/>',
  cloud:'<path d="M7 18h9.5a4 4 0 0 0 .9-7.92A6 6 0 0 0 5.7 12.2 3.6 3.6 0 0 0 7 18z"/>',
- phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.3h2"/>'
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.3h2"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+ x:'<path d="M5 5l14 14M19 5L5 19"/>'
 };
 function ic(n,sz,fill){return '<svg class="ic'+(fill?' fill':'')+'" viewBox="0 0 24 24" aria-hidden="true"'+(sz?' style="width:'+sz+'px;height:'+sz+'px"':'')+'>'+(ICONS[n]||'')+'</svg>'}
 function icons(root){qsa('i[data-ic]',root).forEach(function(el){el.outerHTML=ic(el.getAttribute('data-ic'),el.getAttribute('data-sz'),el.getAttribute('data-fill'))})}
@@ -1654,4 +1720,41 @@ setCur(0);
 })();
 </script>
 
+<script>
+(function(){
+  var root=document.getElementById('contactWidget');if(!root)return;
+  var toggle=document.getElementById('contactToggle'),panel=document.getElementById('contactPanel'),closeBtn=document.getElementById('contactClose'),mail=document.getElementById('contactMail'),wa=document.getElementById('contactWa');
+  if(!toggle||!panel||!mail||!wa)return;
+  var EMAIL='taminulislam27@gmail.com',WA_NUM='8801784870352';
+  function context(){
+    var lec=root.getAttribute('data-lecture')||document.title;
+    var sl=null,act=document.querySelector('.slide.active');
+    if(act)sl=act.getAttribute('aria-label');
+    if(!sl)sl=root.getAttribute('data-slide')||document.title;
+    return {lec:lec,slide:sl};
+  }
+  function refresh(){
+    var c=context(),lbl=c.lec+(c.slide&&c.slide!==c.lec?' \u00b7 '+c.slide:'');
+    var subject='Basic Computer Skills help \u2014 '+lbl;
+    var body='Hi Taminul,\n\nLecture: '+c.lec+'\nSlide: '+c.slide+'\nPage: '+location.pathname.split('/').pop()+'\n\nMy doubt / what happened:\n\nWhat I tried:\n';
+    mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    var text='Hi Taminul, I\'m learning from Basic Computer Skills.\nLecture: '+c.lec+'\nSlide: '+c.slide+'\nMy doubt: ';
+    wa.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(text);
+  }
+  function open(){var np=document.getElementById('notes'),nb=document.getElementById('notesbtn');if(np&&!np.hidden){np.hidden=true;if(nb)nb.setAttribute('aria-expanded','false')}refresh();root.classList.add('open');panel.classList.add('show');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close widget');var f=panel.querySelector('a');if(f)f.focus({preventScroll:true})}
+  function close(){root.classList.remove('open');panel.classList.remove('show');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Let\'s connect \u2014 ask for help');toggle.focus()}
+  toggle.addEventListener('click',function(){if(root.classList.contains('open'))close();else open()});
+  var copyBtn=document.getElementById('contactCopy');
+  if(copyBtn)copyBtn.addEventListener('click',function(){
+    var done=function(){copyBtn.textContent='Copied!';setTimeout(function(){copyBtn.textContent='Copy email address'},1600)};
+    function fallback(){var ta=document.createElement('textarea');ta.value=EMAIL;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){copyBtn.textContent=EMAIL}ta.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(EMAIL).then(done,fallback);else fallback();
+  });
+  if(closeBtn)closeBtn.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
+  document.addEventListener('pointerdown',function(e){if(root.classList.contains('open')&&!root.contains(e.target))close()});
+  document.addEventListener('slidechange',function(){if(root.classList.contains('open'))refresh()});
+  refresh();
+})();
+</script>
 </body></html>
