@@ -1,5 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Basic Computer Skills Week 2</title>
+<meta name="description" content="Basic Computer Skills — Basic Computer Skills Week 2. Interactive lecture with XP, quizzes and practice for complete beginners.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A7A74'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#EDF1F3">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A1319">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8,8 +12,8 @@
 /* Concept: a computer-lab bench. Cool blue-grey paper, ink text, one teal signal colour, amber for "try this". Slides snap sideways like a lab handout deck; every slide has something to touch. */
 :root{
   --bg:#EDF1F3; --surface:#FFFFFF; --surface2:#F4F7F8; --ink:#0D1A24; --muted:#546772; --line:#D2DBE0;
-  --accent:#0A7A74; --accent-ink:#FFFFFF; --accent-soft:#D6EEEC; --warm:#B85C0C; --warm-soft:#FBE6D2;
-  --good:#1B8A4B; --good-soft:#D9F0E2; --bad:#C0392B; --bad-soft:#F8DAD6;
+  --accent:#0A7A74; --accent-ink:#FFFFFF; --accent-soft:#D6EEEC; --warm:#9B4E0A; --warm-soft:#FBE6D2;
+  --good:#16703D; --good-soft:#D9F0E2; --bad:#A73225; --bad-soft:#F8DAD6;
   --c-p:#F4C7BE; --c-r:#F6DCA2; --c-m:#CBE5B5; --c-i:#B4DAF0; --c-t:#D8CBF0;
   --task:#16242D; --task-ink:#E9F1F4; --wall1:#0E8A83; --wall2:#1C3F63;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
@@ -612,7 +616,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .card{padding:.85rem .95rem}
   .hint{font-size:.85rem}
   .kicker{font-size:.8rem}
-  input[type=text],input[type=password],input[type=email],input[type=number],input:not([type]),textarea,select{font-size:16px}
+  input,select,textarea,.xs td input{font-size:16px}
+  [contenteditable]{font-size:16px}
   .notes{max-height:60vh;max-height:60dvh;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px))}
   .toast{max-width:92vw;text-align:center}
   .lvlup{font-size:1.15rem;padding:.8rem 1.2rem;max-width:90vw}
@@ -624,14 +629,19 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .cmpx .before p{font-size:.8rem!important;line-height:1.45!important}
   .hd{grid-template-columns:1fr}
   .rl{height:200px}
-  .rn{min-width:60px;font-size:.68rem;padding:.45rem .3rem}
-  .rc{white-space:normal;text-align:center}
-  .cmp{font-size:.8rem}
-  .cmp th,.cmp td{padding:.35rem .45rem;overflow-wrap:break-word}
+  .rn{min-width:60px}
   .wtab{display:block;overflow-x:auto;max-width:100%}
   .wtab td{min-width:2.5rem}
   .dicon{width:54px;font-size:.66rem}
   #ms-stage,#ms-target{-webkit-touch-callout:none}
+  .stg{min-height:150px}
+  .wmstage{min-height:0;padding:.7rem}
+  .wm table.xs td{min-width:2.6rem}
+  .sheet{padding:.7rem .8rem}
+  .xs th{overflow-wrap:anywhere}
+  svg{max-width:100%}
+  .kb{--ks:clamp(22px,7vw,44px)}
+  .kr{gap:4px}
 }
 @media (max-width:560px){
   .bar{gap:.5rem}
@@ -641,27 +651,35 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .xpchip{padding:.3rem .6rem}
   .nav{flex-wrap:wrap;row-gap:.4rem}
   #prev{order:1}
-  .chips{order:2;flex:1 1 30%;min-width:0}
+  .chips{order:2;flex:1 1 45%;min-width:0}
   #next{order:3}
-  #bigbtn{order:4;display:block;flex:1 1 28%}
-  #notesbtn{order:5;flex:1 1 38%}
-  .count{order:6;display:block;flex:0 0 auto;min-width:2.6rem;text-align:center;align-self:center;font-size:.72rem}
+  #watchbtn{order:4;flex:1 1 28%}
+  #bigbtn{order:5;display:inline-block;flex:1 1 28%}
+  #notesbtn{order:6;flex:1 1 38%}
+  .count{order:7;display:block;flex:0 0 auto;min-width:2.6rem;text-align:center;align-self:center;font-size:.72rem}
+  .nav:has(#watchbtn:not([hidden])) .count{display:none}
   .nav .arrow{width:44px;height:44px}
   .chips button{min-height:44px}
+  .chips button{padding-inline:.45rem}
   .notesbtn{min-height:44px}
   .notes{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:400px){
   .brand{font-size:.85rem}
-  #bigbtn{flex:1 1 26%;font-size:.8rem}
-  #notesbtn{flex:1 1 36%;font-size:.8rem;padding-inline:.35rem}
+  #bigbtn{flex:1 1 24%}
+  #watchbtn{flex:1 1 24%}
+  #notesbtn{flex:1 1 34%}
 }
 @media (pointer:coarse){
   .btn,.opt,.notesbtn,#bigbtn,.chips button,.tool button,.bit button,.seg button,.tg-btn,.swatch,.tick{min-height:44px}
   .tool button{min-width:44px}
   .swatch{min-width:44px}
-  .bit button{min-width:44px}
+  .nav .arrow{width:44px;height:44px;min-width:44px}
+  .bar>a{min-height:44px}
+  input,select,textarea,.xs td input{font-size:16px}
+  .xs td.cl{min-height:44px}
+  .wm .mkbtn{min-height:44px}
   .btn:hover{transform:none}
   .opt:hover:not(:disabled){border-color:var(--line)}
   .nav .arrow:hover:not(:disabled){border-color:var(--line);background:var(--surface)}
@@ -679,8 +697,20 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   #bigbtn{display:inline-block;flex:0 0 auto}
   #notesbtn{flex:0 0 auto}
   .count{display:block;flex:0 0 auto}
+  .fw-stage{height:180px}
+  .stg{min-height:120px}
+  .wmstage{min-height:0}
   .notes{bottom:calc(62px + env(safe-area-inset-bottom,0px));max-height:72vh;max-height:72dvh}
   .toast{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+}
+
+/* === PRINT (stack slides) === */
+@media print{
+  .bar,.nav,.notes,.toast,.lvlup,.wm{display:none!important}
+  .app{display:block;height:auto}
+  .deck{display:block;overflow:visible;height:auto}
+  .slide{flex:none;display:block!important;overflow:visible;page-break-after:always;border-bottom:1px solid var(--line)}
+  body{background:#fff}
 }
 </style>
 
@@ -1235,7 +1265,7 @@ Dropper</textarea><div class="row"><button class="btn on" data-k="none">None</bu
   <nav class="nav" aria-label="Slide navigation">
     <button class="arrow" id="prev" aria-label="Previous slide"><i data-ic="back"></i></button>
     <div class="chips" id="chips"></div>
-    <button class="notesbtn" id="notesbtn" aria-expanded="false" aria-controls="notes">Teacher notes</button>
+    <button class="notesbtn" id="bigbtn" aria-pressed="false">Big text</button> <button class="notesbtn" id="notesbtn" aria-expanded="false" aria-controls="notes">Teacher notes</button>
     <span class="count" id="count">1 / 21</span>
     <button class="arrow" id="next" aria-label="Next slide"><i data-ic="fwd"></i></button>
   </nav>
@@ -1266,7 +1296,9 @@ var ICONS={
  moon:'<path d="M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z"/>',
  restart:'<path d="M20 12a8 8 0 1 1-3-6.200M20 4v5h-5"/>',
  check:'<path d="M5 12l5 5 9-10"/>',
- zip:'<path d="M6 3h8l5 5v13H6z"/><path d="M10 6h2M10 9h2M10 12h2"/><rect x="9" y="14" width="4" height="4" rx="1"/>'
+ zip:'<path d="M6 3h8l5 5v13H6z"/><path d="M10 6h2M10 9h2M10 12h2"/><rect x="9" y="14" width="4" height="4" rx="1"/>',
+ cloud:'<path d="M7 18h9.5a4 4 0 0 0 .9-7.92A6 6 0 0 0 5.7 12.2 3.6 3.6 0 0 0 7 18z"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.3h2"/>'
 };
 function ic(n,sz,fill){return '<svg class="ic'+(fill?' fill':'')+'" viewBox="0 0 24 24" aria-hidden="true"'+(sz?' style="width:'+sz+'px;height:'+sz+'px"':'')+'>'+(ICONS[n]||'')+'</svg>'}
 function icons(root){qsa('i[data-ic]',root).forEach(function(el){el.outerHTML=ic(el.getAttribute('data-ic'),el.getAttribute('data-sz'),el.getAttribute('data-fill'))})}
@@ -1298,7 +1330,7 @@ function setCur(i){
   qs('#count').textContent=(i+1)+' / '+slides.length;
   qs('#prev').disabled=i===0;qs('#next').disabled=i===slides.length-1;
   var sn=+slides[i].getAttribute('data-s');
-  qsa('button',chips).forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===sn)});
+  qsa('button',chips).forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===sn);b.setAttribute('aria-current',+b.getAttribute('data-s')===sn?'true':'false')});
   document.dispatchEvent(new CustomEvent('slidechange',{detail:slides[i].id||i}));
 }
 var st;
@@ -1317,7 +1349,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 
 /* roadmap cards */
 (function(){var h='';SESS.forEach(function(s){h+='<button class="card rm" data-gos="'+s[0]+'"><span class="n">'+s[0]+'</span><h3>'+s[2]+'</h3><p>'+s[3]+'</p></button>'});qs('#roadmap').innerHTML=h})();
-icons(document);
+icons(document); (function(){var b=qs('#bigbtn'),on=false;if(!b)return;b.addEventListener('click',function(){on=!on;document.documentElement.style.fontSize=on?'118%':'';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)})})();
 
 /* ---------- W2 ---------- */
 
@@ -1559,6 +1591,7 @@ function meterW(x){var L=Math.log10(Math.max(x,0.001));return Math.max(4,Math.mi
   for(var r=1;r<=5;r++)for(var c=1;c<=6;c++)h+='<button data-r="'+r+'" data-c="'+c+'" aria-label="'+c+' columns by '+r+' rows"></button>';
   g.innerHTML=h;
   g.addEventListener('mouseover',function(e){var b=e.target.closest('button');if(!b)return;var r=+b.getAttribute('data-r'),c=+b.getAttribute('data-c');qs('#tb-h').textContent='Pick a size: '+c+' x '+r;qsa('button',g).forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-r')<=r&&+x.getAttribute('data-c')<=c)})});
+  g.addEventListener('pointerover',function(e){var b=e.target.closest('button');if(!b)return;var r=+b.getAttribute('data-r'),c=+b.getAttribute('data-c');qs('#tb-h').textContent='Pick a size: '+c+' x '+r;qsa('button',g).forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-r')<=r&&+x.getAttribute('data-c')<=c)})});
   g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=+b.getAttribute('data-r'),c=+b.getAttribute('data-c');qs('#tb-h').textContent='Pick a size: '+c+' x '+r;qsa('button',g).forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-r')<=r&&+x.getAttribute('data-c')<=c)})});
   g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;R=+b.getAttribute('data-r');C=+b.getAttribute('data-c');build(true)});
   function build(fresh){var old=[];if(!fresh)qsa('#tb-t td').forEach(function(td){old.push(td.textContent)});
@@ -1810,7 +1843,7 @@ function meterW(x){var L=Math.log10(Math.max(x,0.001));return Math.max(4,Math.mi
     qs('#bd-next').textContent=l<LV.length-1?(LV[l+1][0]-BCS.xp)+' XP to '+LV[l+1][1]:'Top level reached';qs('#bd-m').style.width=Math.min(100,BCS.xp/tot*100)+'%'}
   document.addEventListener('xp',draw);draw();
   qs('#bd-reset').addEventListener('click',function(){var b=qs('#bd-reset');if(b.getAttribute('data-c')!=='1'){b.setAttribute('data-c','1');b.textContent='Tap again to confirm reset';setTimeout(function(){b.removeAttribute('data-c');b.textContent='Reset all progress'},3000);return}
-    BCS.xp=0;BCS.done={};try{localStorage.removeItem('bcs2-xp')}catch(e){}b.removeAttribute('data-c');b.textContent='Reset all progress';xpDraw()});
+    BCS.xp=0;BCS.done={};try{localStorage.removeItem('bcs2-xp');localStorage.removeItem('bcs2-wrap')}catch(e){}b.removeAttribute('data-c');b.textContent='Reset all progress';xpDraw();setTimeout(function(){location.reload()},350)});
 })();
 /* ---------- WRAP-UP ---------- */
 (function(){

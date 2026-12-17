@@ -39,14 +39,14 @@ Work in order: each lecture builds on the ones before it.
 | --- | --- | --- | --- |
 | 4 | [Lecture 03 — Word Processing](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-03-word-processing.html) | Build a complete assignment: cover page, headings, tables, pictures, page numbers, citations and PDF export | **Ready** |
 | 5 | [Lecture 04 — Presentations](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-04-presentations.html) | Plan, design and deliver a clear talk in PowerPoint or Google Slides — strong titles, clean slides, calmer presenting | **Ready** |
-| 6 | Lecture 05 — Working with PDFs | Read, highlight, merge and split PDFs with Adobe Reader or your browser | Coming soon |
-| 7 | Lecture 06 — Spreadsheets Essentials | Use cells, SUM and AVERAGE formulas, simple charts and sorting in Excel or Google Sheets | Coming soon |
+| 6 | [Lecture 05 — Working with PDFs](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-05-working-with-pdfs.html) | Read, highlight, merge and split PDFs with Adobe Reader or your browser | **Ready** |
+| 7 | [Lecture 06 — Spreadsheets Essentials](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-06-spreadsheets-essentials.html) | Use cells, SUM and AVERAGE formulas, simple charts and sorting in Excel or Google Sheets | **Ready** |
 
 ### Phase 3 — Stay organised, safe and modern
 
 | Step | Lecture | You'll learn to… | Status |
 | --- | --- | --- | --- |
-| 8 | Lecture 07 — Cloud Storage & Files | Store, organise, share and back up files from any device | Coming soon |
+| 8 | [Lecture 07 — Cloud Storage & Files](https://taminulislam27.github.io/Basic-Computer-Skills/lectures/lecture-07-cloud-storage-and-files.html) | Store, organise, share and back up files from any device | **Ready** |
 | 9 | Lecture 08 — Online Safety & Security | Strong passwords, spotting phishing, updates, backups and privacy habits | Coming soon |
 | 10 | Lecture 09 — Note-Taking Apps | Keep tidy, findable notes in OneNote, Notion or Google Keep | Coming soon |
 | 11 | Lecture 10 — References & Citations | Collect sources and cite them properly with Zotero (free) or Word's built-in tool | Coming soon |
@@ -61,7 +61,7 @@ Work in order: each lecture builds on the ones before it.
 | 15 | Lecture 14 — Responsible AI Use | Use AI assistants to understand topics — then check the facts and cite real sources | Coming soon |
 | 16 | Lecture 15 — Basic Troubleshooting | Restart, check cables, close heavy apps and check free disk space when things go wrong | Coming soon |
 
-> Lectures 05–15 are being prepared and will appear on the [homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) as they are finished — the greyed-out cards there show exactly what is coming next.
+> Lectures 08–15 are being prepared and will appear on the [homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) as they are finished — the greyed-out cards there show exactly what is coming next.
 
 ---
 
@@ -71,7 +71,7 @@ Work in order: each lecture builds on the ones before it.
 | --- | --- |
 | Student | HSC student, science group, complete beginner |
 | Format | In person, one-to-one, hands-on on the student's own laptop |
-| Learn online | [Course homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) — Lectures 00–04 ready now, 05–15 coming soon |
+| Learn online | [Course homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) — Lectures 00–07 ready now, 08–15 coming soon |
 | Duration | 24 sessions over 4 weeks (6 days a week, 1 rest day) |
 | Session length | 1 hour per day |
 | Platform | Windows |
@@ -183,7 +183,7 @@ Typing runs through the whole course: a 10-minute warm-up each session plus 15 m
 | Material | Description |
 | --- | --- |
 | [Course homepage](https://taminulislam27.github.io/Basic-Computer-Skills/) | Start here online — links to every ready lecture, with coming-soon cards for the rest |
-| Interactive lectures | Lectures 00–04 are live on the homepage (inline simulations, quizzes, boss levels, XP and badges, teacher notes); Lectures 05–15 are in preparation |
+| Interactive lectures | Lectures 00–07 are live on the homepage (inline simulations, quizzes, boss levels, XP and badges, teacher notes); Lectures 08–15 are in preparation |
 | This teaching plan | The schedule, session tables, typing module, challenges, progress tracker and master skills checklist below |
 
 ---
